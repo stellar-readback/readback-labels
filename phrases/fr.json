@@ -17,7 +17,7 @@
     },
     "Add trustline": {
       "title": "Accepter un actif",
-      "sentence": "Laisser {Account} détenir cet actif"
+      "sentence": "Autoriser {Account} à détenir {Asset}"
     },
     "Swap tokens": {
       "title": "Échanger des jetons",
@@ -93,6 +93,7 @@
     "Expires (ledger)": "Expire (ledger)",
     "Owner": "Propriétaire",
     "Account": "Compte",
+    "Asset": "Actif",
     "You pay": "À payer",
     "Min. received": "Min. reçu",
     "Fee": "Frais",
@@ -159,8 +160,9 @@
   "reasons": {
     "no_descriptor": "Aucun fichier d’étiquettes ne décrit cet appel. Seul l’appel brut est affiché.",
     "invalid_descriptor": "Le fichier d’étiquettes de cet appel contient des erreurs, donc il n’est pas utilisé.",
+    "descriptor_source_failed": "La source d’étiquettes n’a pas répondu, donc cet appel ne peut pas être expliqué.",
     "contract_unresolved": "Le code de ce contrat est introuvable, donc l’appel ne peut pas être expliqué.",
-    "state_changed_since": "Ce contrat a changé après la transaction, donc le fichier d’étiquettes actuel peut ne pas correspondre.",
+    "state_changed_since": "Les données de ce contrat ont changé après la transaction, et son code a peut-être aussi changé.",
     "spec_missing": "Le contrat ne publie pas d’interface lisible, donc son fichier d’étiquettes ne peut pas être contrôlé.",
     "argument_mismatch": "Les valeurs de cet appel ne correspondent pas au fichier d’étiquettes.",
     "decimals_disagree": "Deux sources donnent des échelles différentes pour le jeton, donc le montant n’est pas clair.",

@@ -18,7 +18,7 @@ If a task belongs to a different repo, add it to the roadmap of that repo.
 
 ## Status
 
-Tasks of this repo: 4 done / 23 total. M0 is not in the count.
+Tasks of this repo: 5 done / 23 total. M0 is not in the count.
 
 ## M0: Done
 
@@ -30,7 +30,7 @@ Tasks of this repo: 4 done / 23 total. M0 is not in the count.
 
 A result must not hide a value, and an error must not look like a fact. This comes before new functions.
 
-- [ ] **LABELS-1: Update the phrase packs for the new texts of core**
+- [x] **LABELS-1: Update the phrase packs for the new texts of core**
   - What: Change the reasons and the sentence of "Add trustline" in the three packs.
   - Why: The check demands that the reasons and shared intents are the same as in core. See [B2](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md#121-what-would-break), [B4](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md#121-what-would-break), [E4](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md#122-edge-cases-we-miss), [E7](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md#122-edge-cases-we-miss).
   - Owner: agent. Size: small. Depends on: [CORE-6](https://github.com/stellar-readback/readback-core/blob/main/ROADMAP.md#m1-correct-and-honest-results), [CORE-10](https://github.com/stellar-readback/readback-core/blob/main/ROADMAP.md#m1-correct-and-honest-results), [CORE-7](https://github.com/stellar-readback/readback-core/blob/main/ROADMAP.md#m1-correct-and-honest-results), [CORE-9](https://github.com/stellar-readback/readback-core/blob/main/ROADMAP.md#m1-correct-and-honest-results).
@@ -196,3 +196,4 @@ An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LA
 | 2026-12-30 | LABELS-6, LABELS-7, LABELS-11, LABELS-16, LABELS-20, LABELS-22 | Added scaffold files: draft types, notes and `it.todo` tests. No task is complete, and no behavior changed |
 | 2026-12-30 | LABELS-15, LABELS-20, LABELS-22, LABELS-23 | Done: refused duplicate field labels in one function in `scripts/check.ts` (LABELS-15), implemented `scripts/make-spec.ts` (LABELS-22), and replaced "SPEC section" test comments (LABELS-23). Noted 10 schema gaps in `tests/unit/schema.test.ts` awaiting `LABELS-F9` approval under LABELS-20 |
 | 2026-12-30 | LABELS-20 | Done (approved under LABELS-F9): tightened `schema/descriptor.schema.json` to match `parseDescriptor` and `validateStructure` in core across all 10 structural rules (path first step, 32-bit path indices, decimals 0..38, format-specific required/forbidden keys, non-empty enum values, canonical enum integer keys) |
+| 2026-12-30 | LABELS-1 | Done: updated `phrases/{en,es,fr}.json` with `descriptor_source_failed`, updated `state_changed_since`, `{Asset}` in `Add trustline`, and the `Asset` label; synced `readback-web/data/labels.json` via `npm run labels` |
