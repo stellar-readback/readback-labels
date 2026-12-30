@@ -42,7 +42,7 @@ This is version 0.1.0. It follows a **draft** standard, the Stellar proposal "Co
 
 ## For developers
 
-You need Node 22.12 or later. This repo uses `readback-core` through `file:../readback-core`. Put the two repos in one parent folder. CI does the same: it checks out `readback-core` from the same GitHub owner into a folder beside this one.
+You need Node 22.18 or later. This repo uses `readback-core` through `file:../readback-core`. Put the two repos in one parent folder. CI does the same: it checks out `readback-core` from the same GitHub owner into a folder beside this one.
 
 ```sh
 # in the parent folder of the repos
@@ -56,6 +56,8 @@ cd readback-labels && npm ci && npm run build
 | `npm run typecheck` | Checks the types |
 | `npm run lint` | Checks the code style |
 | `npm test` | Runs the unit and integration tests |
+
+More documents: [roadmap](ROADMAP.md), [project structure](docs/project_structure.md), [constraints for AI agents](docs/Constraints.md), [architecture](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md), [data flow](https://github.com/stellar-readback/readback-core/blob/main/docs/FLOW.md) and [decisions](https://github.com/stellar-readback/readback-core/blob/main/docs/Decision.md).
 
 ## The four repos
 
