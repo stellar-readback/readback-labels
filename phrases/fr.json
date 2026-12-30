@@ -28,56 +28,72 @@
       "sentence": "Échanger jusqu’à {Max. you pay} contre {You receive}"
     },
     "Use a lending pool": {
-      "title": "Utiliser un fonds de prêt"
+      "title": "Utiliser un fonds de prêt",
+      "sentence": "Fonds de prêt : {Action 1} {Amount 1}"
     },
     "Take a flash loan": {
       "title": "Prendre un prêt éclair",
       "sentence": "Emprunter {Flash loan} pour une seule transaction, par {Loan goes to}"
     },
     "Claim lending rewards": {
-      "title": "Récupérer les récompenses de prêt"
+      "title": "Récupérer les récompenses de prêt",
+      "sentence": "Récupérer les récompenses de prêt de {Account} vers {Sends to}"
     },
     "Add liquidity": {
-      "title": "Ajouter de la liquidité"
+      "title": "Ajouter de la liquidité",
+      "sentence": "Ajouter de la liquidité pour {Account}"
     },
     "Remove liquidity": {
-      "title": "Retirer de la liquidité"
+      "title": "Retirer de la liquidité",
+      "sentence": "Retirer {Pool shares (raw units)} parts du fonds pour {Account}"
     },
     "Claim pool rewards": {
-      "title": "Récupérer les récompenses du fonds"
+      "title": "Récupérer les récompenses du fonds",
+      "sentence": "Récupérer les récompenses du fonds pour {Account}"
     },
     "Deposit into a backstop": {
-      "title": "Déposer dans un fonds de garantie"
+      "title": "Déposer dans un fonds de garantie",
+      "sentence": "Déposer {Tokens (raw units)} dans le fonds de garantie de {Lending pool}"
     },
     "Queue a backstop withdrawal": {
-      "title": "Demander un retrait du fonds de garantie"
+      "title": "Demander un retrait du fonds de garantie",
+      "sentence": "Demander le retrait de {Shares (raw units)} parts du fonds de garantie de {Lending pool}"
     },
     "Cancel a queued backstop withdrawal": {
-      "title": "Annuler une demande de retrait du fonds de garantie"
+      "title": "Annuler une demande de retrait du fonds de garantie",
+      "sentence": "Annuler le retrait demandé de {Shares (raw units)} parts de {Lending pool}"
     },
     "Withdraw from a backstop": {
-      "title": "Retirer d’un fonds de garantie"
+      "title": "Retirer d’un fonds de garantie",
+      "sentence": "Retirer {Shares (raw units)} parts du fonds de garantie de {Lending pool}"
     },
     "Claim backstop rewards": {
-      "title": "Récupérer les récompenses du fonds de garantie"
+      "title": "Récupérer les récompenses du fonds de garantie",
+      "sentence": "Récupérer les récompenses du fonds de garantie pour {Account} (min. {Min. pool tokens (raw units)})"
     },
     "Donate to a backstop": {
-      "title": "Faire un don à un fonds de garantie"
+      "title": "Faire un don à un fonds de garantie",
+      "sentence": "Faire un don de {Tokens (raw units)} au fonds de garantie de {Lending pool}"
     },
     "Claim vested tokens": {
-      "title": "Récupérer les jetons débloqués"
+      "title": "Récupérer les jetons débloqués",
+      "sentence": "Récupérer les jetons débloqués pour {Account}"
     },
     "Exchange old tokens for new tokens": {
-      "title": "Échanger d’anciens jetons contre de nouveaux"
+      "title": "Échanger d’anciens jetons contre de nouveaux",
+      "sentence": "Échanger d’anciens jetons contre {New tokens (raw units)} nouveaux jetons ({Account})"
     },
     "Stake tokens in a farm": {
-      "title": "Placer des jetons dans une ferme"
+      "title": "Placer des jetons dans une ferme",
+      "sentence": "Placer {Stake (raw units)} dans une ferme pour {Farmer}"
     },
     "Submit work to a farm": {
-      "title": "Envoyer un travail à une ferme"
+      "title": "Envoyer un travail à une ferme",
+      "sentence": "Envoyer un travail à la ferme pour {Farmer}"
     },
     "Collect tokens from a farm": {
-      "title": "Récolter les jetons d’une ferme"
+      "title": "Récolter les jetons d’une ferme",
+      "sentence": "Récolter des jetons de la ferme pour {Farmer} (tour {Farm round})"
     },
     "Send tokens to another blockchain": {
       "title": "Envoyer des jetons vers une autre blockchain",
