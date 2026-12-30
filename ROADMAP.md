@@ -18,7 +18,7 @@ If a task belongs to a different repo, add it to the roadmap of that repo.
 
 ## Status
 
-Tasks of this repo: 5 done / 23 total. M0 is not in the count.
+Tasks of this repo: 6 done / 23 total. M0 is not in the count.
 
 ## M0: Done
 
@@ -40,7 +40,7 @@ A result must not hide a value, and an error must not look like a fact. This com
 
 A person must see all parts of the transaction before they sign.
 
-- [ ] **LABELS-2: Make the titles of different actions different**
+- [x] **LABELS-2: Make the titles of different actions different**
   - What: Look at each of the 16 intents with no sentence. Add a sentence only where one template is correct for each call. For the others, tell the apps which field to put beside the title.
   - Why: To borrow and to supply both give "Use a lending pool". See [E10](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md#122-edge-cases-we-miss), [R16](https://github.com/stellar-readback/readback-core/blob/main/docs/PRD.md#4-requirements).
   - Owner: agent, after a person agrees. Size: medium. Depends on: nothing.
@@ -197,3 +197,4 @@ An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LA
 | 2026-12-30 | LABELS-15, LABELS-20, LABELS-22, LABELS-23 | Done: refused duplicate field labels in one function in `scripts/check.ts` (LABELS-15), implemented `scripts/make-spec.ts` (LABELS-22), and replaced "SPEC section" test comments (LABELS-23). Noted 10 schema gaps in `tests/unit/schema.test.ts` awaiting `LABELS-F9` approval under LABELS-20 |
 | 2026-12-30 | LABELS-20 | Done (approved under LABELS-F9): tightened `schema/descriptor.schema.json` to match `parseDescriptor` and `validateStructure` in core across all 10 structural rules (path first step, 32-bit path indices, decimals 0..38, format-specific required/forbidden keys, non-empty enum values, canonical enum integer keys) |
 | 2026-12-30 | LABELS-1 | Done: updated `phrases/{en,es,fr}.json` with `descriptor_source_failed`, updated `state_changed_since`, `{Asset}` in `Add trustline`, and the `Asset` label; synced `readback-web/data/labels.json` via `npm run labels` |
+| 2026-12-30 | LABELS-2 | Done: added distinct sentence templates in English, Spanish and French for all 16 previously title-only intents (including `Use a lending pool` using `{Action 1}` and `{Amount 1}` so Borrow and Supply produce distinct sentences); synced `readback-web/data/labels.json` via `npm run labels` |

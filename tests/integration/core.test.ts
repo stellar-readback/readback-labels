@@ -55,3 +55,51 @@ describe.each(FILES)("%s", (hash) => {
     }
   });
 });
+
+describe("LABELS-2: lending pool borrow and supply give different sentences", () => {
+  const BLEND_HASH = "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e";
+
+  it("Blend lending pool v2 produces distinct sentences for Supply and Borrow in en, es, fr", async () => {
+    const found = bundle.labels[BLEND_HASH];
+    if (!found) throw new Error("Blend lending pool v2 is missing from the bundle");
+    const entries = found.spec.map((entry) => xdr.ScSpecEntry.fromXdr(entry, "base64") as xdr.ScSpecEntry);
+    const contract = found.review.contracts[0] ?? "";
+    const account = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
+    const makeCall = (requestType: number) => {
+      const request = xdr.ScVal.fromJson({
+        map: [
+          { key: { symbol: "address" }, val: { address: contract } },
+          { key: { symbol: "amount" }, val: { i128: "100000000" } },
+          { key: { symbol: "request_type" }, val: { u32: requestType } },
+        ],
+      }) as xdr.ScVal;
+      const args = [
+        xdr.ScVal.fromJson({ address: account }) as xdr.ScVal,
+        xdr.ScVal.fromJson({ address: account }) as xdr.ScVal,
+        xdr.ScVal.fromJson({ address: account }) as xdr.ScVal,
+        xdr.ScVal.scvVec([request]),
+      ];
+      return readInvocation({ contract, functionName: "submit", args }, {
+        networkPassphrase: "Public Global Stellar Network ; September 2015",
+        resolver: {
+          contract: async () => ({ kind: "wasm", wasmHash: BLEND_HASH, spec: entries }),
+          token: async () => [{ decimals: 7, symbol: "USDC", source: "curated" }],
+        },
+        descriptors: { find: async (wanted) => (wanted === BLEND_HASH ? JSON.stringify(found.descriptor) : null) },
+      });
+    };
+
+    const supply = await makeCall(0);
+    const borrow = await makeCall(4);
+    if (!supply.described || !borrow.described) throw new Error("expected described calls");
+    for (const locale of ["en", "es", "fr"] as const) {
+      const pack = bundle.phrases[locale];
+      if (!pack) throw new Error(`missing pack ${locale}`);
+      const supplyText = toSentence(supply, pack);
+      const borrowText = toSentence(borrow, pack);
+      expect(supplyText, locale).not.toBe(borrowText);
+      expect(supplyText, locale).toContain("10 USDC");
+      expect(borrowText, locale).toContain("10 USDC");
+    }
+  });
+});

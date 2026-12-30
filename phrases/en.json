@@ -28,56 +28,72 @@
       "sentence": "Swap up to {Max. you pay} for {You receive}"
     },
     "Use a lending pool": {
-      "title": "Use a lending pool"
+      "title": "Use a lending pool",
+      "sentence": "Lending pool: {Action 1} {Amount 1}"
     },
     "Take a flash loan": {
       "title": "Take a flash loan",
       "sentence": "Borrow {Flash loan} for one transaction, through {Loan goes to}"
     },
     "Claim lending rewards": {
-      "title": "Claim lending rewards"
+      "title": "Claim lending rewards",
+      "sentence": "Claim lending rewards for {Account} to {Sends to}"
     },
     "Add liquidity": {
-      "title": "Add liquidity"
+      "title": "Add liquidity",
+      "sentence": "Add liquidity for {Account}"
     },
     "Remove liquidity": {
-      "title": "Remove liquidity"
+      "title": "Remove liquidity",
+      "sentence": "Remove {Pool shares (raw units)} pool shares for {Account}"
     },
     "Claim pool rewards": {
-      "title": "Claim pool rewards"
+      "title": "Claim pool rewards",
+      "sentence": "Claim pool rewards for {Account}"
     },
     "Deposit into a backstop": {
-      "title": "Deposit into a backstop"
+      "title": "Deposit into a backstop",
+      "sentence": "Deposit {Tokens (raw units)} into backstop for {Lending pool}"
     },
     "Queue a backstop withdrawal": {
-      "title": "Queue a backstop withdrawal"
+      "title": "Queue a backstop withdrawal",
+      "sentence": "Queue withdrawal of {Shares (raw units)} backstop shares from {Lending pool}"
     },
     "Cancel a queued backstop withdrawal": {
-      "title": "Cancel a queued backstop withdrawal"
+      "title": "Cancel a queued backstop withdrawal",
+      "sentence": "Cancel queued withdrawal of {Shares (raw units)} backstop shares from {Lending pool}"
     },
     "Withdraw from a backstop": {
-      "title": "Withdraw from a backstop"
+      "title": "Withdraw from a backstop",
+      "sentence": "Withdraw {Shares (raw units)} backstop shares from {Lending pool}"
     },
     "Claim backstop rewards": {
-      "title": "Claim backstop rewards"
+      "title": "Claim backstop rewards",
+      "sentence": "Claim backstop rewards for {Account} (min. {Min. pool tokens (raw units)})"
     },
     "Donate to a backstop": {
-      "title": "Donate to a backstop"
+      "title": "Donate to a backstop",
+      "sentence": "Donate {Tokens (raw units)} to backstop for {Lending pool}"
     },
     "Claim vested tokens": {
-      "title": "Claim vested tokens"
+      "title": "Claim vested tokens",
+      "sentence": "Claim vested tokens for {Account}"
     },
     "Exchange old tokens for new tokens": {
-      "title": "Exchange old tokens for new tokens"
+      "title": "Exchange old tokens for new tokens",
+      "sentence": "Exchange old tokens for {New tokens (raw units)} new tokens ({Account})"
     },
     "Stake tokens in a farm": {
-      "title": "Stake tokens in a farm"
+      "title": "Stake tokens in a farm",
+      "sentence": "Stake {Stake (raw units)} in farm for {Farmer}"
     },
     "Submit work to a farm": {
-      "title": "Submit work to a farm"
+      "title": "Submit work to a farm",
+      "sentence": "Submit farm work for {Farmer}"
     },
     "Collect tokens from a farm": {
-      "title": "Collect tokens from a farm"
+      "title": "Collect tokens from a farm",
+      "sentence": "Collect farm tokens for {Farmer} (round {Farm round})"
     },
     "Send tokens to another blockchain": {
       "title": "Send tokens to another blockchain",
