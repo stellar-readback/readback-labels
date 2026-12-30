@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "0469cfb445bedd87478274f265c8776b32cde1e8840fca4684ffa1dc4d5a750f"
+  ],
+  "functions": {
+    "deposit": {
+      "intent": "Deposit into a backstop",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Tokens (raw units)"
+        },
+        {
+          "path": [
+            "tier"
+          ],
+          "label": "Loss order"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "queue_withdrawal": {
+      "intent": "Queue a backstop withdrawal",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Shares (raw units)"
+        },
+        {
+          "path": [
+            "tier"
+          ],
+          "label": "Loss order"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "dequeue_withdrawal": {
+      "intent": "Cancel a queued backstop withdrawal",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Shares (raw units)"
+        },
+        {
+          "path": [
+            "tier"
+          ],
+          "label": "Loss order"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "withdraw": {
+      "intent": "Withdraw from a backstop",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Shares (raw units)"
+        },
+        {
+          "path": [
+            "tier"
+          ],
+          "label": "Loss order"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Sends to"
+        }
+      ]
+    },
+    "claim": {
+      "intent": "Claim backstop rewards",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "min_lp_tokens_out"
+          ],
+          "label": "Min. pool tokens (raw units)"
+        },
+        {
+          "path": [
+            "tier"
+          ],
+          "label": "Loss order"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "donate": {
+      "intent": "Donate to a backstop",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Tokens (raw units)"
+        },
+        {
+          "path": [
+            "tier"
+          ],
+          "label": "Loss order"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}

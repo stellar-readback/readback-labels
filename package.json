@@ -1,0 +1,35 @@
+{
+  "name": "stellar-readback-labels",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Label files for Stellar contracts, with the evidence for each one.",
+  "license": "Apache-2.0",
+  "author": "readback contributors",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check": "node scripts/check.ts",
+    "bundle": "node scripts/bundle.ts",
+    "build": "npm run bundle",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test": "vitest run tests/unit tests/integration"
+  },
+  "dependencies": {
+    "stellar-readback": "file:../readback-core",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "ajv": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2",
+    "eslint": "^10.17.0",
+    "@eslint/js": "^10.0.0",
+    "typescript-eslint": "^8.79.0"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "c1f4502a757e25c611f5a159bc1ab0eef64085adac6c68123dca66e87faffbc2"
+  ],
+  "functions": {
+    "deposit": {
+      "intent": "Deposit into a backstop",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Tokens (raw units)"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "queue_withdrawal": {
+      "intent": "Queue a backstop withdrawal",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Shares (raw units)"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "dequeue_withdrawal": {
+      "intent": "Cancel a queued backstop withdrawal",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Shares (raw units)"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "withdraw": {
+      "intent": "Withdraw from a backstop",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Shares (raw units)"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "claim": {
+      "intent": "Claim backstop rewards",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "min_lp_tokens_out"
+          ],
+          "label": "Min. pool tokens (raw units)"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "donate": {
+      "intent": "Donate to a backstop",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Tokens (raw units)"
+        },
+        {
+          "path": [
+            "pool_address"
+          ],
+          "label": "Lending pool"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}

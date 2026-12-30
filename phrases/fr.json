@@ -1,0 +1,178 @@
+{
+  "locale": "fr",
+  "name": "Français",
+  "reviewed": false,
+  "intents": {
+    "Send tokens": {
+      "title": "Envoyer des jetons",
+      "sentence": "Envoyer {Amount} à {Recipient}"
+    },
+    "Approve token spending": {
+      "title": "Autoriser la dépense de jetons",
+      "sentence": "Laisser {Spender} dépenser jusqu’à {Allowance} depuis {Owner}"
+    },
+    "Burn tokens": {
+      "title": "Détruire des jetons",
+      "sentence": "Détruire {Amount} de {From}"
+    },
+    "Add trustline": {
+      "title": "Accepter un actif",
+      "sentence": "Laisser {Account} détenir cet actif"
+    },
+    "Swap tokens": {
+      "title": "Échanger des jetons",
+      "sentence": "Échanger {You pay} contre au moins {Min. received}"
+    },
+    "Swap for an exact amount": {
+      "title": "Échanger contre un montant exact",
+      "sentence": "Échanger jusqu’à {Max. you pay} contre {You receive}"
+    },
+    "Use a lending pool": {
+      "title": "Utiliser un fonds de prêt"
+    },
+    "Take a flash loan": {
+      "title": "Prendre un prêt éclair",
+      "sentence": "Emprunter {Flash loan} pour une seule transaction, par {Loan goes to}"
+    },
+    "Claim lending rewards": {
+      "title": "Récupérer les récompenses de prêt"
+    },
+    "Add liquidity": {
+      "title": "Ajouter de la liquidité"
+    },
+    "Remove liquidity": {
+      "title": "Retirer de la liquidité"
+    },
+    "Claim pool rewards": {
+      "title": "Récupérer les récompenses du fonds"
+    },
+    "Deposit into a backstop": {
+      "title": "Déposer dans un fonds de garantie"
+    },
+    "Queue a backstop withdrawal": {
+      "title": "Demander un retrait du fonds de garantie"
+    },
+    "Cancel a queued backstop withdrawal": {
+      "title": "Annuler une demande de retrait du fonds de garantie"
+    },
+    "Withdraw from a backstop": {
+      "title": "Retirer d’un fonds de garantie"
+    },
+    "Claim backstop rewards": {
+      "title": "Récupérer les récompenses du fonds de garantie"
+    },
+    "Donate to a backstop": {
+      "title": "Faire un don à un fonds de garantie"
+    },
+    "Claim vested tokens": {
+      "title": "Récupérer les jetons débloqués"
+    },
+    "Exchange old tokens for new tokens": {
+      "title": "Échanger d’anciens jetons contre de nouveaux"
+    },
+    "Stake tokens in a farm": {
+      "title": "Placer des jetons dans une ferme"
+    },
+    "Submit work to a farm": {
+      "title": "Envoyer un travail à une ferme"
+    },
+    "Collect tokens from a farm": {
+      "title": "Récolter les jetons d’une ferme"
+    },
+    "Send tokens to another blockchain": {
+      "title": "Envoyer des jetons vers une autre blockchain",
+      "sentence": "Détruire {Amount} ici et le recréer sur {Destination}"
+    }
+  },
+  "labels": {
+    "Amount": "Montant",
+    "Recipient": "Destinataire",
+    "From": "Depuis",
+    "Spender": "Dépensier",
+    "Allowance": "Limite de dépense",
+    "Expires (ledger)": "Expire (ledger)",
+    "Owner": "Propriétaire",
+    "Account": "Compte",
+    "You pay": "À payer",
+    "Min. received": "Min. reçu",
+    "Fee": "Frais",
+    "Action 1": "Action 1",
+    "Amount 1": "Montant 1",
+    "Action 2": "Action 2",
+    "Amount 2": "Montant 2",
+    "Action 3": "Action 3",
+    "Amount 3": "Montant 3",
+    "Action 4": "Action 4",
+    "Amount 4": "Montant 4",
+    "Action 5": "Action 5",
+    "Amount 5": "Montant 5",
+    "Action 6": "Action 6",
+    "Amount 6": "Montant 6",
+    "Action 7": "Action 7",
+    "Amount 7": "Montant 7",
+    "Action 8": "Action 8",
+    "Amount 8": "Montant 8",
+    "Pays from": "Payé par",
+    "Sends to": "Envoyé à",
+    "Flash loan": "Prêt éclair",
+    "Loan goes to": "Le prêt va à",
+    "Tokens (raw units)": "Jetons (unités brutes)",
+    "Lending pool": "Fonds de prêt",
+    "Shares (raw units)": "Parts (unités brutes)",
+    "Min. pool tokens (raw units)": "Min. de jetons du fonds (unités brutes)",
+    "Loss order": "Ordre des pertes",
+    "New tokens (raw units)": "Nouveaux jetons (unités brutes)",
+    "Max. first token": "Max. du premier jeton",
+    "Max. second token": "Max. du second jeton",
+    "Min. first token": "Min. du premier jeton",
+    "Min. second token": "Min. du second jeton",
+    "Valid until": "Valable jusqu’au",
+    "Pool shares (raw units)": "Parts du fonds (unités brutes)",
+    "Max. you pay": "Max. à payer",
+    "You receive": "À recevoir",
+    "Stake (raw units)": "Mise (unités brutes)",
+    "Farmer": "Fermier",
+    "Proof of work": "Preuve de travail",
+    "Farm round": "Tour de la ferme",
+    "Destination": "Destination",
+    "Recipient (raw bytes)": "Destinataire (octets bruts)",
+    "Max. fee": "Frais max.",
+    "Only this address can finish (raw bytes)": "Seule cette adresse peut terminer (octets bruts)",
+    "Extra instructions (raw bytes)": "Instructions en plus (octets bruts)",
+    "Fee fraction": "Fraction de frais",
+    "Max. token 1": "Max. du jeton 1",
+    "Max. token 2": "Max. du jeton 2",
+    "Max. token 3": "Max. du jeton 3",
+    "Max. token 4": "Max. du jeton 4",
+    "Min. pool shares (raw units)": "Min. de parts (unités brutes)",
+    "Min. token 1": "Min. du jeton 1",
+    "Min. token 2": "Min. du jeton 2",
+    "Min. token 3": "Min. du jeton 3",
+    "Min. token 4": "Min. du jeton 4",
+    "Supply": "Apporter",
+    "Withdraw": "Retirer",
+    "Supply as collateral": "Apporter en garantie",
+    "Withdraw collateral": "Retirer la garantie",
+    "Borrow": "Emprunter",
+    "Repay": "Rembourser"
+  },
+  "reasons": {
+    "no_descriptor": "Aucun fichier d’étiquettes ne décrit cet appel. Seul l’appel brut est affiché.",
+    "invalid_descriptor": "Le fichier d’étiquettes de cet appel contient des erreurs, donc il n’est pas utilisé.",
+    "contract_unresolved": "Le code de ce contrat est introuvable, donc l’appel ne peut pas être expliqué.",
+    "state_changed_since": "Ce contrat a changé après la transaction, donc le fichier d’étiquettes actuel peut ne pas correspondre.",
+    "spec_missing": "Le contrat ne publie pas d’interface lisible, donc son fichier d’étiquettes ne peut pas être contrôlé.",
+    "argument_mismatch": "Les valeurs de cet appel ne correspondent pas au fichier d’étiquettes.",
+    "decimals_disagree": "Deux sources donnent des échelles différentes pour le jeton, donc le montant n’est pas clair.",
+    "bad_symbol": "Le jeton donne un nom avec des caractères non permis.",
+    "bad_timestamp": "Une heure de cet appel n’est pas une date possible.",
+    "enum_unlisted": "Cet appel utilise une option que le fichier d’étiquettes ne contient pas.",
+    "asset_mismatch": "Le contrat dit être un actif Stellar, mais son identifiant ne correspond pas à cet actif.",
+    "sac_function_not_covered": "Readback n’a pas d’explication pour cette fonction d’un actif Stellar.",
+    "no_auth_path": "Le fichier d’étiquettes ne dit pas qui doit approuver cet appel.",
+    "not_authorizer": "Le compte dans cet appel n’est pas le compte qui donne la permission.",
+    "legacy_root_not_described": "Le premier appel de cette permission n’est pas expliqué, donc les appels qui en dépendent ne le sont pas non plus.",
+    "legacy_preimage": "C’est un ancien type de permission qui ne nomme pas le compte, donc il n’est pas expliqué.",
+    "unsupported_credentials": "Readback ne connaît pas ce type de permission."
+  }
+}

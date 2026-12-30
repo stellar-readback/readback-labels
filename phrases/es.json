@@ -1,0 +1,178 @@
+{
+  "locale": "es",
+  "name": "Español",
+  "reviewed": false,
+  "intents": {
+    "Send tokens": {
+      "title": "Enviar tokens",
+      "sentence": "Enviar {Amount} a {Recipient}"
+    },
+    "Approve token spending": {
+      "title": "Permitir el gasto de tokens",
+      "sentence": "Permitir que {Spender} gaste hasta {Allowance} de {Owner}"
+    },
+    "Burn tokens": {
+      "title": "Destruir tokens",
+      "sentence": "Destruir {Amount} de {From}"
+    },
+    "Add trustline": {
+      "title": "Aceptar un activo",
+      "sentence": "Permitir que {Account} tenga este activo"
+    },
+    "Swap tokens": {
+      "title": "Cambiar tokens",
+      "sentence": "Cambiar {You pay} por al menos {Min. received}"
+    },
+    "Swap for an exact amount": {
+      "title": "Cambiar por una cantidad exacta",
+      "sentence": "Cambiar hasta {Max. you pay} por {You receive}"
+    },
+    "Use a lending pool": {
+      "title": "Usar un fondo de préstamos"
+    },
+    "Take a flash loan": {
+      "title": "Pedir un préstamo instantáneo",
+      "sentence": "Pedir prestado {Flash loan} para una sola transacción, por medio de {Loan goes to}"
+    },
+    "Claim lending rewards": {
+      "title": "Cobrar recompensas de préstamos"
+    },
+    "Add liquidity": {
+      "title": "Añadir liquidez"
+    },
+    "Remove liquidity": {
+      "title": "Retirar liquidez"
+    },
+    "Claim pool rewards": {
+      "title": "Cobrar recompensas del fondo"
+    },
+    "Deposit into a backstop": {
+      "title": "Depositar en un fondo de garantía"
+    },
+    "Queue a backstop withdrawal": {
+      "title": "Solicitar un retiro del fondo de garantía"
+    },
+    "Cancel a queued backstop withdrawal": {
+      "title": "Cancelar un retiro solicitado del fondo de garantía"
+    },
+    "Withdraw from a backstop": {
+      "title": "Retirar de un fondo de garantía"
+    },
+    "Claim backstop rewards": {
+      "title": "Cobrar recompensas del fondo de garantía"
+    },
+    "Donate to a backstop": {
+      "title": "Donar a un fondo de garantía"
+    },
+    "Claim vested tokens": {
+      "title": "Cobrar tokens ya liberados"
+    },
+    "Exchange old tokens for new tokens": {
+      "title": "Cambiar tokens antiguos por nuevos"
+    },
+    "Stake tokens in a farm": {
+      "title": "Poner tokens en una granja"
+    },
+    "Submit work to a farm": {
+      "title": "Enviar trabajo a una granja"
+    },
+    "Collect tokens from a farm": {
+      "title": "Recoger tokens de una granja"
+    },
+    "Send tokens to another blockchain": {
+      "title": "Enviar tokens a otra blockchain",
+      "sentence": "Destruir {Amount} aquí y crearlo de nuevo en {Destination}"
+    }
+  },
+  "labels": {
+    "Amount": "Cantidad",
+    "Recipient": "Destinatario",
+    "From": "Desde",
+    "Spender": "Quien gasta",
+    "Allowance": "Límite de gasto",
+    "Expires (ledger)": "Vence (ledger)",
+    "Owner": "Dueño",
+    "Account": "Cuenta",
+    "You pay": "Se paga",
+    "Min. received": "Mín. recibido",
+    "Fee": "Comisión",
+    "Action 1": "Acción 1",
+    "Amount 1": "Cantidad 1",
+    "Action 2": "Acción 2",
+    "Amount 2": "Cantidad 2",
+    "Action 3": "Acción 3",
+    "Amount 3": "Cantidad 3",
+    "Action 4": "Acción 4",
+    "Amount 4": "Cantidad 4",
+    "Action 5": "Acción 5",
+    "Amount 5": "Cantidad 5",
+    "Action 6": "Acción 6",
+    "Amount 6": "Cantidad 6",
+    "Action 7": "Acción 7",
+    "Amount 7": "Cantidad 7",
+    "Action 8": "Acción 8",
+    "Amount 8": "Cantidad 8",
+    "Pays from": "Paga desde",
+    "Sends to": "Envía a",
+    "Flash loan": "Préstamo instantáneo",
+    "Loan goes to": "El préstamo va a",
+    "Tokens (raw units)": "Tokens (unidades sin escala)",
+    "Lending pool": "Fondo de préstamos",
+    "Shares (raw units)": "Participaciones (unidades sin escala)",
+    "Min. pool tokens (raw units)": "Mín. de tokens del fondo (unidades sin escala)",
+    "Loss order": "Orden de pérdidas",
+    "New tokens (raw units)": "Tokens nuevos (unidades sin escala)",
+    "Max. first token": "Máx. del primer token",
+    "Max. second token": "Máx. del segundo token",
+    "Min. first token": "Mín. del primer token",
+    "Min. second token": "Mín. del segundo token",
+    "Valid until": "Válido hasta",
+    "Pool shares (raw units)": "Participaciones del fondo (unidades sin escala)",
+    "Max. you pay": "Máx. que se paga",
+    "You receive": "Se recibe",
+    "Stake (raw units)": "Tokens puestos (unidades sin escala)",
+    "Farmer": "Granjero",
+    "Proof of work": "Prueba de trabajo",
+    "Farm round": "Ronda de la granja",
+    "Destination": "Destino",
+    "Recipient (raw bytes)": "Destinatario (bytes sin formato)",
+    "Max. fee": "Comisión máx.",
+    "Only this address can finish (raw bytes)": "Solo esta dirección puede terminar (bytes sin formato)",
+    "Extra instructions (raw bytes)": "Instrucciones adicionales (bytes sin formato)",
+    "Fee fraction": "Fracción de comisión",
+    "Max. token 1": "Máx. del token 1",
+    "Max. token 2": "Máx. del token 2",
+    "Max. token 3": "Máx. del token 3",
+    "Max. token 4": "Máx. del token 4",
+    "Min. pool shares (raw units)": "Mín. de participaciones (unidades sin escala)",
+    "Min. token 1": "Mín. del token 1",
+    "Min. token 2": "Mín. del token 2",
+    "Min. token 3": "Mín. del token 3",
+    "Min. token 4": "Mín. del token 4",
+    "Supply": "Aportar",
+    "Withdraw": "Retirar",
+    "Supply as collateral": "Aportar como garantía",
+    "Withdraw collateral": "Retirar garantía",
+    "Borrow": "Pedir prestado",
+    "Repay": "Devolver"
+  },
+  "reasons": {
+    "no_descriptor": "Ningún archivo de etiquetas describe esta llamada. Solo se muestra la llamada original.",
+    "invalid_descriptor": "El archivo de etiquetas de esta llamada tiene errores, así que no se usa.",
+    "contract_unresolved": "No se encontró el código de este contrato, así que la llamada no se puede explicar.",
+    "state_changed_since": "Este contrato cambió después de la transacción, así que el archivo de etiquetas actual puede no corresponder.",
+    "spec_missing": "El contrato no publica una interfaz legible, así que no se puede comprobar su archivo de etiquetas.",
+    "argument_mismatch": "Los valores de esta llamada no corresponden al archivo de etiquetas.",
+    "decimals_disagree": "Dos fuentes dan escalas distintas para el token, así que la cantidad no está clara.",
+    "bad_symbol": "El token da un nombre con caracteres que no se permiten.",
+    "bad_timestamp": "Una hora de esta llamada no es una fecha posible.",
+    "enum_unlisted": "Esta llamada usa una opción que el archivo de etiquetas no contiene.",
+    "asset_mismatch": "El contrato dice ser un activo de Stellar, pero su identificador no corresponde a ese activo.",
+    "sac_function_not_covered": "Readback no tiene una explicación para esta función de un activo de Stellar.",
+    "no_auth_path": "El archivo de etiquetas no dice quién debe aprobar esta llamada.",
+    "not_authorizer": "La cuenta de esta llamada no es la cuenta que da el permiso.",
+    "legacy_root_not_described": "La primera llamada de este permiso no tiene explicación, así que las llamadas que dependen de ella tampoco.",
+    "legacy_preimage": "Es un tipo antiguo de permiso que no nombra la cuenta, así que no se explica.",
+    "unsupported_credentials": "Readback no conoce este tipo de permiso."
+  }
+}

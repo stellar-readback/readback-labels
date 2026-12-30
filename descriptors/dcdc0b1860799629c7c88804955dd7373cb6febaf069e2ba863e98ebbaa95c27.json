@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "dcdc0b1860799629c7c88804955dd7373cb6febaf069e2ba863e98ebbaa95c27"
+  ],
+  "functions": {
+    "claim_backfill": {
+      "intent": "Claim vested tokens",
+      "auth": [
+        "user"
+      ],
+      "fields": [
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "claim_grant": {
+      "intent": "Claim vested tokens",
+      "auth": [
+        "user"
+      ],
+      "fields": [
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "swap_blnd_for_blnt": {
+      "intent": "Exchange old tokens for new tokens",
+      "auth": [
+        "user"
+      ],
+      "fields": [
+        {
+          "path": [
+            "blnt_amount"
+          ],
+          "label": "New tokens (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}

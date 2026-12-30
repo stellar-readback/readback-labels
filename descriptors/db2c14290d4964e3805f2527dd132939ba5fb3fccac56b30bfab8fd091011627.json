@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627"
+  ],
+  "functions": {
+    "plant": {
+      "intent": "Stake tokens in a farm",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Stake (raw units)"
+        },
+        {
+          "path": [
+            "farmer"
+          ],
+          "label": "Farmer"
+        }
+      ]
+    },
+    "work": {
+      "intent": "Submit work to a farm",
+      "fields": [
+        {
+          "path": [
+            "farmer"
+          ],
+          "label": "Farmer"
+        },
+        {
+          "path": [
+            "hash"
+          ],
+          "label": "Proof of work"
+        }
+      ]
+    },
+    "harvest": {
+      "intent": "Collect tokens from a farm",
+      "fields": [
+        {
+          "path": [
+            "farmer"
+          ],
+          "label": "Farmer"
+        },
+        {
+          "path": [
+            "index"
+          ],
+          "label": "Farm round"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "wasm_hash": "18051456816b66f12e773a56f77c5794fac1b1fb7ab6e22d4fad5a412770f73e",
+  "name": "Soroswap pair token",
+  "network": "mainnet",
+  "contracts": [
+    "CB46LMGJC7SYSH4C7SBNLV635OX5BSNQDGRR32NRXAV7N2AVNZMQUJ3A"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": "https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/contracts/pair/src/soroswap_pair_token/contract.rs",
+    "evidence": {
+      "kind": "listed_by_project",
+      "url": "https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/public/mainnet.contracts.json",
+      "note": "The repository of the project lists this Wasm hash. There is no build proof."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {
+    "transfer": "transfer calls require_auth on `from` only, with its own arguments.",
+    "transfer_from": "transfer_from calls require_auth on `spender` only, with its own arguments.",
+    "approve": "approve calls require_auth on `from` only, with its own arguments.",
+    "burn": "burn calls require_auth on `from` only, with its own arguments.",
+    "burn_from": "burn_from calls require_auth on `spender` only, with its own arguments."
+  },
+  "no_auth_note": null,
+  "notes": [
+    "The functions deposit, swap, withdraw and skim are for the router. They have no labels."
+  ]
+}

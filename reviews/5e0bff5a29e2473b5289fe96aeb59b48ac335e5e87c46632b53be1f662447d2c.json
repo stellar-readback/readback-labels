@@ -1,0 +1,32 @@
+{
+  "wasm_hash": "5e0bff5a29e2473b5289fe96aeb59b48ac335e5e87c46632b53be1f662447d2c",
+  "name": "Soroswap aggregator",
+  "network": "mainnet",
+  "contracts": [
+    "CAYP3UWLJM7ZPTUKL6R6BFGTRWLZ46LRKOXTERI2K6BIJAWGYY62TXTO"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": "https://github.com/soroswap/aggregator/blob/84de10e0f8d26168b4a76f8c23b963e50917517c/contracts/aggregator/src/lib.rs",
+    "evidence": {
+      "kind": "listed_by_project",
+      "url": "https://github.com/soroswap/aggregator/blob/84de10e0f8d26168b4a76f8c23b963e50917517c/public/mainnet.contracts.json",
+      "note": "The repository of the project lists this Wasm hash. There is no build proof."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {
+    "swap_exact_tokens_for_tokens": "swap_exact_tokens_for_tokens calls check_parameters, which calls require_auth on `to` only, with its own arguments.",
+    "swap_tokens_for_exact_tokens": "swap_tokens_for_exact_tokens calls check_parameters, which calls require_auth on `to` only, with its own arguments."
+  },
+  "no_auth_note": null,
+  "notes": [
+    "The parameter `to` pays and also receives.",
+    "Calls into the other exchanges below this call are not covered by these labels."
+  ]
+}

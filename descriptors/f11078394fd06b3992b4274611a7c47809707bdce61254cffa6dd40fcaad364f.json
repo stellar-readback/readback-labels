@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "f11078394fd06b3992b4274611a7c47809707bdce61254cffa6dd40fcaad364f"
+  ],
+  "functions": {
+    "transfer": {
+      "intent": "Send tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        }
+      ]
+    },
+    "transfer_from": {
+      "intent": "Send tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        },
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        }
+      ]
+    },
+    "approve": {
+      "intent": "Approve token spending",
+      "fields": [
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        },
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Allowance",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "live_until_ledger"
+          ],
+          "label": "Expires (ledger)"
+        },
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Owner"
+        }
+      ]
+    },
+    "burn": {
+      "intent": "Burn tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        }
+      ]
+    },
+    "burn_from": {
+      "intent": "Burn tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        },
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        }
+      ]
+    }
+  }
+}

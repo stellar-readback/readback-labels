@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "b369fb31aea78d4bae7678405b1b46fe6349ea1b9997cf643fb23ffe72865442"
+  ],
+  "functions": {
+    "swap": {
+      "intent": "Swap tokens",
+      "fields": [
+        {
+          "path": [
+            "in_amount"
+          ],
+          "label": "You pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "out_min"
+          ],
+          "label": "Min. received",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_out"
+            ]
+          }
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "swap_chained": {
+      "intent": "Swap tokens",
+      "fields": [
+        {
+          "path": [
+            "in_amount"
+          ],
+          "label": "You pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "out_min"
+          ],
+          "label": "Min. received",
+          "format": "amount",
+          "token": {
+            "path": [
+              "swaps_chain",
+              -1,
+              2
+            ]
+          }
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "swap_split": {
+      "intent": "Swap tokens",
+      "fields": [
+        {
+          "path": [
+            "in_amount"
+          ],
+          "label": "You pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "out_min"
+          ],
+          "label": "Min. received",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_out"
+            ]
+          }
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "swap_chained_strict_receive": {
+      "intent": "Swap for an exact amount",
+      "fields": [
+        {
+          "path": [
+            "max_in"
+          ],
+          "label": "Max. you pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "out_amount"
+          ],
+          "label": "You receive",
+          "format": "amount",
+          "token": {
+            "path": [
+              "swaps_chain",
+              -1,
+              2
+            ]
+          }
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "deposit": {
+      "intent": "Add liquidity",
+      "fields": [
+        {
+          "path": [
+            "desired_amounts",
+            0
+          ],
+          "label": "Max. token 1",
+          "format": "amount",
+          "token": {
+            "path": [
+              "tokens",
+              0
+            ]
+          }
+        },
+        {
+          "path": [
+            "desired_amounts",
+            1
+          ],
+          "label": "Max. token 2",
+          "format": "amount",
+          "token": {
+            "path": [
+              "tokens",
+              1
+            ]
+          }
+        },
+        {
+          "path": [
+            "desired_amounts",
+            2
+          ],
+          "label": "Max. token 3",
+          "format": "amount",
+          "token": {
+            "path": [
+              "tokens",
+              2
+            ]
+          }
+        },
+        {
+          "path": [
+            "desired_amounts",
+            3
+          ],
+          "label": "Max. token 4",
+          "format": "amount",
+          "token": {
+            "path": [
+              "tokens",
+              3
+            ]
+          }
+        },
+        {
+          "path": [
+            "min_shares"
+          ],
+          "label": "Min. pool shares (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "withdraw": {
+      "intent": "Remove liquidity",
+      "fields": [
+        {
+          "path": [
+            "share_amount"
+          ],
+          "label": "Pool shares (raw units)"
+        },
+        {
+          "path": [
+            "min_amounts",
+            0
+          ],
+          "label": "Min. token 1",
+          "format": "amount",
+          "token": {
+            "path": [
+              "tokens",
+              0
+            ]
+          }
+        },
+        {
+          "path": [
+            "min_amounts",
+            1
+          ],
+          "label": "Min. token 2",
+          "format": "amount",
+          "token": {
+            "path": [
+              "tokens",
+              1
+            ]
+          }
+        },
+        {
+          "path": [
+            "min_amounts",
+            2
+          ],
+          "label": "Min. token 3",
+          "format": "amount",
+          "token": {
+            "path": [
+              "tokens",
+              2
+            ]
+          }
+        },
+        {
+          "path": [
+            "min_amounts",
+            3
+          ],
+          "label": "Min. token 4",
+          "format": "amount",
+          "token": {
+            "path": [
+              "tokens",
+              3
+            ]
+          }
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "claim": {
+      "intent": "Claim pool rewards",
+      "fields": [
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,901 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e"
+  ],
+  "functions": {
+    "submit": {
+      "intent": "Use a lending pool",
+      "fields": [
+        {
+          "path": [
+            "requests",
+            0,
+            "request_type"
+          ],
+          "label": "Action 1",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            0,
+            "amount"
+          ],
+          "label": "Amount 1",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              0,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            1,
+            "request_type"
+          ],
+          "label": "Action 2",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            1,
+            "amount"
+          ],
+          "label": "Amount 2",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              1,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            2,
+            "request_type"
+          ],
+          "label": "Action 3",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            2,
+            "amount"
+          ],
+          "label": "Amount 3",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              2,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            3,
+            "request_type"
+          ],
+          "label": "Action 4",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            3,
+            "amount"
+          ],
+          "label": "Amount 4",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              3,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            4,
+            "request_type"
+          ],
+          "label": "Action 5",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            4,
+            "amount"
+          ],
+          "label": "Amount 5",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              4,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            5,
+            "request_type"
+          ],
+          "label": "Action 6",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            5,
+            "amount"
+          ],
+          "label": "Amount 6",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              5,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            6,
+            "request_type"
+          ],
+          "label": "Action 7",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            6,
+            "amount"
+          ],
+          "label": "Amount 7",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              6,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            7,
+            "request_type"
+          ],
+          "label": "Action 8",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            7,
+            "amount"
+          ],
+          "label": "Amount 8",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              7,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Pays from"
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Sends to"
+        }
+      ]
+    },
+    "submit_with_allowance": {
+      "intent": "Use a lending pool",
+      "fields": [
+        {
+          "path": [
+            "requests",
+            0,
+            "request_type"
+          ],
+          "label": "Action 1",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            0,
+            "amount"
+          ],
+          "label": "Amount 1",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              0,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            1,
+            "request_type"
+          ],
+          "label": "Action 2",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            1,
+            "amount"
+          ],
+          "label": "Amount 2",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              1,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            2,
+            "request_type"
+          ],
+          "label": "Action 3",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            2,
+            "amount"
+          ],
+          "label": "Amount 3",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              2,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            3,
+            "request_type"
+          ],
+          "label": "Action 4",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            3,
+            "amount"
+          ],
+          "label": "Amount 4",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              3,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            4,
+            "request_type"
+          ],
+          "label": "Action 5",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            4,
+            "amount"
+          ],
+          "label": "Amount 5",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              4,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            5,
+            "request_type"
+          ],
+          "label": "Action 6",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            5,
+            "amount"
+          ],
+          "label": "Amount 6",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              5,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            6,
+            "request_type"
+          ],
+          "label": "Action 7",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            6,
+            "amount"
+          ],
+          "label": "Amount 7",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              6,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            7,
+            "request_type"
+          ],
+          "label": "Action 8",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            7,
+            "amount"
+          ],
+          "label": "Amount 8",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              7,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Pays from"
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Sends to"
+        }
+      ]
+    },
+    "flash_loan": {
+      "intent": "Take a flash loan",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "flash_loan",
+            "amount"
+          ],
+          "label": "Flash loan",
+          "format": "amount",
+          "token": {
+            "path": [
+              "flash_loan",
+              "asset"
+            ]
+          }
+        },
+        {
+          "path": [
+            "flash_loan",
+            "contract"
+          ],
+          "label": "Loan goes to"
+        },
+        {
+          "path": [
+            "requests",
+            0,
+            "request_type"
+          ],
+          "label": "Action 1",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            0,
+            "amount"
+          ],
+          "label": "Amount 1",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              0,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            1,
+            "request_type"
+          ],
+          "label": "Action 2",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            1,
+            "amount"
+          ],
+          "label": "Amount 2",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              1,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            2,
+            "request_type"
+          ],
+          "label": "Action 3",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            2,
+            "amount"
+          ],
+          "label": "Amount 3",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              2,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            3,
+            "request_type"
+          ],
+          "label": "Action 4",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            3,
+            "amount"
+          ],
+          "label": "Amount 4",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              3,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            4,
+            "request_type"
+          ],
+          "label": "Action 5",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            4,
+            "amount"
+          ],
+          "label": "Amount 5",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              4,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            5,
+            "request_type"
+          ],
+          "label": "Action 6",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            5,
+            "amount"
+          ],
+          "label": "Amount 6",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              5,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            6,
+            "request_type"
+          ],
+          "label": "Action 7",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            6,
+            "amount"
+          ],
+          "label": "Amount 7",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              6,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "requests",
+            7,
+            "request_type"
+          ],
+          "label": "Action 8",
+          "format": "enum",
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply as collateral",
+            "3": "Withdraw collateral",
+            "4": "Borrow",
+            "5": "Repay"
+          }
+        },
+        {
+          "path": [
+            "requests",
+            7,
+            "amount"
+          ],
+          "label": "Amount 8",
+          "format": "amount",
+          "token": {
+            "path": [
+              "requests",
+              7,
+              "address"
+            ]
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "claim": {
+      "intent": "Claim lending rewards",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Sends to"
+        }
+      ]
+    }
+  }
+}

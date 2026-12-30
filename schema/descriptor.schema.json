@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "descriptor",
+  "description": "Contract Display Descriptor. The check script also applies the rules that a schema cannot express.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "wasm_hashes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "functions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "pattern": "^[ -~]+$"
+          },
+          "auth": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  }
+                },
+                "label": {
+                  "type": "string",
+                  "pattern": "^[ -~]+$"
+                },
+                "format": {
+                  "enum": [
+                    "amount",
+                    "timestamp",
+                    "duration",
+                    "percent",
+                    "bool",
+                    "enum"
+                  ]
+                },
+                "token": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "self": {
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "self"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": [
+                              "string",
+                              "integer"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "path"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "decimals": {
+                  "type": "integer"
+                },
+                "true": {
+                  "type": "string",
+                  "pattern": "^[ -~]+$"
+                },
+                "false": {
+                  "type": "string",
+                  "pattern": "^[ -~]+$"
+                },
+                "values": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^[ -~]+$"
+                  }
+                }
+              },
+              "required": [
+                "path",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "intent"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "wasm_hashes",
+    "functions"
+  ],
+  "additionalProperties": true
+}

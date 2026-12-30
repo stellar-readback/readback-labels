@@ -1,0 +1,26 @@
+{
+  "wasm_hash": "131db85e62b0f7e3683bf4b5a6ae22b801d9acb2effd5cf3d78e9921b77b7c94",
+  "name": "Aquarius swap front",
+  "network": "mainnet",
+  "contracts": [
+    "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "The source code was not found in public. The labels come from the contract interface only."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because nobody read the source code. A permission for this contract is shown raw.",
+  "notes": []
+}

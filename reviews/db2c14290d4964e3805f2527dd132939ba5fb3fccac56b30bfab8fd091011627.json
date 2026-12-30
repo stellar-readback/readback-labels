@@ -1,0 +1,28 @@
+{
+  "wasm_hash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
+  "name": "KALE farm",
+  "network": "mainnet",
+  "contracts": [
+    "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": "https://github.com/kalepail/KALE-sc/blob/96a02412bb853b399466cf0a09a09b191bb62811/contracts/kale-sc/src/contract_farm.rs",
+    "evidence": {
+      "kind": "not_proven",
+      "url": null,
+      "note": "No proof was found that the Wasm on the network was made from this commit. Compare them before you mark this as reviewed."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "In the public source, plant calls require_auth on `farmer` only, with its own arguments. But there is no proof that the Wasm on the network was made from that source, so `auth` is not set. work and harvest do not call require_auth. Any account can call them for a farmer, so they cannot set `auth`.",
+  "notes": [
+    "The token is not in the call, so the stake is in raw units."
+  ]
+}

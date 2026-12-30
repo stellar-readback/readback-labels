@@ -1,0 +1,33 @@
+{
+  "wasm_hash": "4c3db3ebd2d6a2ab23de1f622eaabb39501539b4611b68622ec4e47f76c4ba07",
+  "name": "Soroswap router",
+  "network": "mainnet",
+  "contracts": [
+    "CAG5LRYQ5JVEUI5TEID72EYOVX44TTUJT5BQR2J6J77FH65PCCFAJDDH"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": "https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/contracts/router/src/lib.rs",
+    "evidence": {
+      "kind": "listed_by_project",
+      "url": "https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/public/mainnet.contracts.json",
+      "note": "The repository of the project lists this Wasm hash. There is no build proof."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {
+    "add_liquidity": "add_liquidity calls require_auth on `to` only, with its own arguments.",
+    "remove_liquidity": "remove_liquidity calls require_auth on `to` only, with its own arguments.",
+    "swap_exact_tokens_for_tokens": "swap_exact_tokens_for_tokens calls require_auth on `to` only, with its own arguments.",
+    "swap_tokens_for_exact_tokens": "swap_tokens_for_exact_tokens calls require_auth on `to` only, with its own arguments."
+  },
+  "no_auth_note": null,
+  "notes": [
+    "The parameter `to` pays and also receives."
+  ]
+}

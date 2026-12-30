@@ -1,0 +1,30 @@
+{
+  "wasm_hash": "a6c1acc6e367e46535733ce8a7320c718616ed42f762cf2f1a0aa77ac6e056f6",
+  "name": "Circle CCTP token messenger",
+  "network": "mainnet",
+  "contracts": [
+    "CAE2G5Z77UP7GYPYGFOWFGW7C7J6I4YP2AFGSADRKQY62SYUFLPNFTXL"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": "https://github.com/circlefin/stellar-cctp/blob/45746f2c803198bc6cd586475eb3c925f12bb488/contracts/token-messenger-minter-v2/src/contract.rs",
+    "evidence": {
+      "kind": "not_proven",
+      "url": null,
+      "note": "No proof was found that the Wasm on the network was made from this commit. Compare them before you mark this as reviewed."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "In the public source, deposit_for_burn calls require_auth on `caller` only, with its own arguments. deposit_for_burn_with_hook calls require_auth on `caller` only, with its own arguments. But there is no proof that the Wasm on the network was made from that source, so `auth` is not set.",
+  "notes": [
+    "The names of the destination networks come from https://developers.circle.com/cctp/concepts/supported-chains-and-domains. A number that is not in the list is shown raw.",
+    "The recipient is 32 raw bytes, because each network has its own form of address.",
+    "The contract ID comes from https://developers.circle.com/cctp/references/stellar-contracts."
+  ]
+}

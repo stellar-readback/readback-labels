@@ -1,0 +1,33 @@
+{
+  "wasm_hash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+  "name": "Blend lending pool v2",
+  "network": "mainnet",
+  "contracts": [
+    "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+    "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": "https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/contract.rs",
+    "evidence": {
+      "kind": "attestation",
+      "url": "https://github.com/blend-capital/blend-contracts-v2/attestations",
+      "note": "GitHub has a build attestation that links this Wasm hash to the source commit (tag v2.0.0)."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {
+    "flash_loan": "flash_loan calls require_auth on `from` only, with its own arguments.",
+    "claim": "claim calls require_auth on `from` only, with its own arguments."
+  },
+  "no_auth_note": "submit and submit_with_allowance call require_auth on `spender`, and also on `from` when it is a different account. Two accounts can need to approve, so they cannot set `auth`.",
+  "notes": [
+    "The request types 6 to 9 are for auctions. The labels do not list them, so a call that uses one is shown raw.",
+    "The labels cover 8 requests. If a call has more, Readback shows a caution."
+  ]
+}

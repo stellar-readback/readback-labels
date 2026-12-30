@@ -1,0 +1,178 @@
+{
+  "locale": "en",
+  "name": "English",
+  "reviewed": false,
+  "intents": {
+    "Send tokens": {
+      "title": "Send tokens",
+      "sentence": "Send {Amount} to {Recipient}"
+    },
+    "Approve token spending": {
+      "title": "Approve token spending",
+      "sentence": "Let {Spender} spend up to {Allowance} from {Owner}"
+    },
+    "Burn tokens": {
+      "title": "Burn tokens",
+      "sentence": "Destroy {Amount} from {From}"
+    },
+    "Add trustline": {
+      "title": "Add trustline",
+      "sentence": "Let {Account} hold this asset"
+    },
+    "Swap tokens": {
+      "title": "Swap tokens",
+      "sentence": "Swap {You pay} for at least {Min. received}"
+    },
+    "Swap for an exact amount": {
+      "title": "Swap for an exact amount",
+      "sentence": "Swap up to {Max. you pay} for {You receive}"
+    },
+    "Use a lending pool": {
+      "title": "Use a lending pool"
+    },
+    "Take a flash loan": {
+      "title": "Take a flash loan",
+      "sentence": "Borrow {Flash loan} for one transaction, through {Loan goes to}"
+    },
+    "Claim lending rewards": {
+      "title": "Claim lending rewards"
+    },
+    "Add liquidity": {
+      "title": "Add liquidity"
+    },
+    "Remove liquidity": {
+      "title": "Remove liquidity"
+    },
+    "Claim pool rewards": {
+      "title": "Claim pool rewards"
+    },
+    "Deposit into a backstop": {
+      "title": "Deposit into a backstop"
+    },
+    "Queue a backstop withdrawal": {
+      "title": "Queue a backstop withdrawal"
+    },
+    "Cancel a queued backstop withdrawal": {
+      "title": "Cancel a queued backstop withdrawal"
+    },
+    "Withdraw from a backstop": {
+      "title": "Withdraw from a backstop"
+    },
+    "Claim backstop rewards": {
+      "title": "Claim backstop rewards"
+    },
+    "Donate to a backstop": {
+      "title": "Donate to a backstop"
+    },
+    "Claim vested tokens": {
+      "title": "Claim vested tokens"
+    },
+    "Exchange old tokens for new tokens": {
+      "title": "Exchange old tokens for new tokens"
+    },
+    "Stake tokens in a farm": {
+      "title": "Stake tokens in a farm"
+    },
+    "Submit work to a farm": {
+      "title": "Submit work to a farm"
+    },
+    "Collect tokens from a farm": {
+      "title": "Collect tokens from a farm"
+    },
+    "Send tokens to another blockchain": {
+      "title": "Send tokens to another blockchain",
+      "sentence": "Destroy {Amount} here and create it again on {Destination}"
+    }
+  },
+  "labels": {
+    "Amount": "Amount",
+    "Recipient": "Recipient",
+    "From": "From",
+    "Spender": "Spender",
+    "Allowance": "Allowance",
+    "Expires (ledger)": "Expires (ledger)",
+    "Owner": "Owner",
+    "Account": "Account",
+    "You pay": "You pay",
+    "Min. received": "Min. received",
+    "Fee": "Fee",
+    "Action 1": "Action 1",
+    "Amount 1": "Amount 1",
+    "Action 2": "Action 2",
+    "Amount 2": "Amount 2",
+    "Action 3": "Action 3",
+    "Amount 3": "Amount 3",
+    "Action 4": "Action 4",
+    "Amount 4": "Amount 4",
+    "Action 5": "Action 5",
+    "Amount 5": "Amount 5",
+    "Action 6": "Action 6",
+    "Amount 6": "Amount 6",
+    "Action 7": "Action 7",
+    "Amount 7": "Amount 7",
+    "Action 8": "Action 8",
+    "Amount 8": "Amount 8",
+    "Pays from": "Pays from",
+    "Sends to": "Sends to",
+    "Flash loan": "Flash loan",
+    "Loan goes to": "Loan goes to",
+    "Tokens (raw units)": "Tokens (raw units)",
+    "Lending pool": "Lending pool",
+    "Shares (raw units)": "Shares (raw units)",
+    "Min. pool tokens (raw units)": "Min. pool tokens (raw units)",
+    "Loss order": "Loss order",
+    "New tokens (raw units)": "New tokens (raw units)",
+    "Max. first token": "Max. first token",
+    "Max. second token": "Max. second token",
+    "Min. first token": "Min. first token",
+    "Min. second token": "Min. second token",
+    "Valid until": "Valid until",
+    "Pool shares (raw units)": "Pool shares (raw units)",
+    "Max. you pay": "Max. you pay",
+    "You receive": "You receive",
+    "Stake (raw units)": "Stake (raw units)",
+    "Farmer": "Farmer",
+    "Proof of work": "Proof of work",
+    "Farm round": "Farm round",
+    "Destination": "Destination",
+    "Recipient (raw bytes)": "Recipient (raw bytes)",
+    "Max. fee": "Max. fee",
+    "Only this address can finish (raw bytes)": "Only this address can finish (raw bytes)",
+    "Extra instructions (raw bytes)": "Extra instructions (raw bytes)",
+    "Fee fraction": "Fee fraction",
+    "Max. token 1": "Max. token 1",
+    "Max. token 2": "Max. token 2",
+    "Max. token 3": "Max. token 3",
+    "Max. token 4": "Max. token 4",
+    "Min. pool shares (raw units)": "Min. pool shares (raw units)",
+    "Min. token 1": "Min. token 1",
+    "Min. token 2": "Min. token 2",
+    "Min. token 3": "Min. token 3",
+    "Min. token 4": "Min. token 4",
+    "Supply": "Supply",
+    "Withdraw": "Withdraw",
+    "Supply as collateral": "Supply as collateral",
+    "Withdraw collateral": "Withdraw collateral",
+    "Borrow": "Borrow",
+    "Repay": "Repay"
+  },
+  "reasons": {
+    "no_descriptor": "No label file describes this call. Only the raw call is shown.",
+    "invalid_descriptor": "The label file for this call has errors, so it is not used.",
+    "contract_unresolved": "The code of this contract could not be found, so the call cannot be explained.",
+    "state_changed_since": "This contract changed after the transaction, so the current label file may not fit.",
+    "spec_missing": "The contract does not publish a readable interface, so its label file cannot be checked.",
+    "argument_mismatch": "The values in this call do not fit the label file.",
+    "decimals_disagree": "Two sources give different scales for the token, so the amount is not clear.",
+    "bad_symbol": "The token gives a name with characters that are not permitted.",
+    "bad_timestamp": "A time in this call is not a possible date.",
+    "enum_unlisted": "This call uses an option that the label file does not list.",
+    "asset_mismatch": "The contract claims to be a Stellar asset, but its ID does not match that asset.",
+    "sac_function_not_covered": "Readback has no explanation for this function of a Stellar asset.",
+    "no_auth_path": "The label file does not say who must approve this call.",
+    "not_authorizer": "The account in this call is not the account that gives permission.",
+    "legacy_root_not_described": "The first call of this permission is not explained, so the calls below it are not explained.",
+    "legacy_preimage": "This is an old type of permission that does not name the account, so it is not explained.",
+    "unsupported_credentials": "Readback does not know this type of permission."
+  }
+}

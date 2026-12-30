@@ -1,0 +1,71 @@
+# readback-labels
+
+This repo is a dictionary for Stellar contracts. Each file gives plain names to the values of one contract. Readback uses the files to turn a contract call into a sentence such as "Swap 100 XLM for at least 24 USDC".
+
+You can help and write no code: correct a word, or improve a translation.
+
+## What a label means
+
+A label is a statement by the person who wrote it. It does not show that a contract is honest.
+
+Each label file has a review file that says where the evidence is. **All files are drafts now. No person has reviewed them.** Only a person can change the status to `reviewed`.
+
+## What is in the repo
+
+| Folder | Contents |
+|---|---|
+| `descriptors/` | One label file for each version of a contract. The name is the hash of its code |
+| `reviews/` | The contract IDs, a link to the source code, the evidence and the status |
+| `specs/` | The public interface of the contract, from mainnet |
+| `phrases/` | The sentences and labels in English, Spanish and French |
+| `tokens.json` | Some known tokens, with a public source for each one |
+| `schema/` | The format of each file |
+
+There are 14 label files. In 8 of them, some functions have an `auth` statement, because the source code was read and there is evidence that the contract on the network was made from it. For 4 files (three from Aquarius, and the SolvBTC tokens), no public source code was found. Those have labels but no `auth`, so Readback shows their permissions raw.
+
+For KALE and Circle, the source code was read, but there is no proof that the contract on the network was made from that code. Thus these 2 files also have no `auth`.
+
+The Spanish and French phrases need a check by a person who speaks the language.
+
+## Check your change
+
+```sh
+npm run check              # checks each file
+npm run check -- --online  # also compares the interfaces with mainnet
+```
+
+To add a contract, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Status
+
+This is version 0.1.0. It follows a **draft** standard, the Stellar proposal "Contract Display Descriptors", at commit `19e64bc5f3f48b5ee204181e1745c24640f58653`. The draft can change. Nobody outside the project has audited this code.
+
+## For developers
+
+You need Node 22.12 or later. This repo uses `readback-core` through `file:../readback-core`. Put the two repos in one parent folder. CI does the same: it checks out `readback-core` from the same GitHub owner into a folder beside this one.
+
+```sh
+# in the parent folder of the repos
+cd readback-core && npm ci && npm run build && cd ..
+cd readback-labels && npm ci && npm run build
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Makes `dist/bundle.json` |
+| `npm run typecheck` | Checks the types |
+| `npm run lint` | Checks the code style |
+| `npm test` | Runs the unit and integration tests |
+
+## The four repos
+
+| Repo | What it is |
+|---|---|
+| `readback-core` | The library that reads a call and explains it |
+| `readback-cli` | The command line tool to write, check and use label files |
+| `readback-labels` | The label files, with the evidence for each one |
+| `readback-web` | The web page for everybody |
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE). See also [NOTICE](NOTICE).

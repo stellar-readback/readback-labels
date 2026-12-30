@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "4c3db3ebd2d6a2ab23de1f622eaabb39501539b4611b68622ec4e47f76c4ba07"
+  ],
+  "functions": {
+    "add_liquidity": {
+      "intent": "Add liquidity",
+      "auth": [
+        "to"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount_a_desired"
+          ],
+          "label": "Max. first token",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_a"
+            ]
+          }
+        },
+        {
+          "path": [
+            "amount_b_desired"
+          ],
+          "label": "Max. second token",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_b"
+            ]
+          }
+        },
+        {
+          "path": [
+            "amount_a_min"
+          ],
+          "label": "Min. first token",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_a"
+            ]
+          }
+        },
+        {
+          "path": [
+            "amount_b_min"
+          ],
+          "label": "Min. second token",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_b"
+            ]
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "deadline"
+          ],
+          "label": "Valid until",
+          "format": "timestamp"
+        }
+      ]
+    },
+    "remove_liquidity": {
+      "intent": "Remove liquidity",
+      "auth": [
+        "to"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount_a_min"
+          ],
+          "label": "Min. first token",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_a"
+            ]
+          }
+        },
+        {
+          "path": [
+            "amount_b_min"
+          ],
+          "label": "Min. second token",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_b"
+            ]
+          }
+        },
+        {
+          "path": [
+            "liquidity"
+          ],
+          "label": "Pool shares (raw units)"
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "deadline"
+          ],
+          "label": "Valid until",
+          "format": "timestamp"
+        }
+      ]
+    },
+    "swap_exact_tokens_for_tokens": {
+      "intent": "Swap tokens",
+      "auth": [
+        "to"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount_in"
+          ],
+          "label": "You pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "path",
+              0
+            ]
+          }
+        },
+        {
+          "path": [
+            "amount_out_min"
+          ],
+          "label": "Min. received",
+          "format": "amount",
+          "token": {
+            "path": [
+              "path",
+              -1
+            ]
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "deadline"
+          ],
+          "label": "Valid until",
+          "format": "timestamp"
+        }
+      ]
+    },
+    "swap_tokens_for_exact_tokens": {
+      "intent": "Swap for an exact amount",
+      "auth": [
+        "to"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount_in_max"
+          ],
+          "label": "Max. you pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "path",
+              0
+            ]
+          }
+        },
+        {
+          "path": [
+            "amount_out"
+          ],
+          "label": "You receive",
+          "format": "amount",
+          "token": {
+            "path": [
+              "path",
+              -1
+            ]
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "deadline"
+          ],
+          "label": "Valid until",
+          "format": "timestamp"
+        }
+      ]
+    }
+  }
+}

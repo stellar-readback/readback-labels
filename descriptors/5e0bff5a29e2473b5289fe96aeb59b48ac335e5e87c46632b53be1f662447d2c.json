@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "5e0bff5a29e2473b5289fe96aeb59b48ac335e5e87c46632b53be1f662447d2c"
+  ],
+  "functions": {
+    "swap_exact_tokens_for_tokens": {
+      "intent": "Swap tokens",
+      "auth": [
+        "to"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount_in"
+          ],
+          "label": "You pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "amount_out_min"
+          ],
+          "label": "Min. received",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_out"
+            ]
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "deadline"
+          ],
+          "label": "Valid until",
+          "format": "timestamp"
+        }
+      ]
+    },
+    "swap_tokens_for_exact_tokens": {
+      "intent": "Swap for an exact amount",
+      "auth": [
+        "to"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount_in_max"
+          ],
+          "label": "Max. you pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "amount_out"
+          ],
+          "label": "You receive",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_out"
+            ]
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "deadline"
+          ],
+          "label": "Valid until",
+          "format": "timestamp"
+        }
+      ]
+    }
+  }
+}

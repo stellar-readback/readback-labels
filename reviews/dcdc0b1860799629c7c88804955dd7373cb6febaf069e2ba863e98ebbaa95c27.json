@@ -1,0 +1,32 @@
+{
+  "wasm_hash": "dcdc0b1860799629c7c88804955dd7373cb6febaf069e2ba863e98ebbaa95c27",
+  "name": "BLNT backfill",
+  "network": "mainnet",
+  "contracts": [
+    "CANIE64BDFKLHROLOIY2KTQVBWUZNUKZP75DLXC272QM7TIN5N3M4LVA"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": "https://github.com/BLNT-Protocol/blnt-backfill-contract/blob/fe366da68da7f24ef20063c43aaf0b13ea752257/src/contract.rs",
+    "evidence": {
+      "kind": "attestation",
+      "url": "https://github.com/BLNT-Protocol/blnt-backfill-contract/attestations",
+      "note": "GitHub has a build attestation that links this Wasm hash to the source commit (tag v1.0.0)."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {
+    "claim_backfill": "claim_backfill calls require_auth on `user` only, with its own arguments.",
+    "claim_grant": "claim_grant calls require_auth on `user` only, with its own arguments.",
+    "swap_blnd_for_blnt": "swap_blnd_for_blnt calls require_auth on `user` only, with its own arguments."
+  },
+  "no_auth_note": null,
+  "notes": [
+    "The tokens are not in the call, so the amount is in raw units. The label does not show how many old tokens are paid."
+  ]
+}

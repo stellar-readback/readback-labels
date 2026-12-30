@@ -1,0 +1,26 @@
+{
+  "wasm_hash": "72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624",
+  "name": "Aquarius pool share token",
+  "network": "mainnet",
+  "contracts": [
+    "CDXRIV6XHJWJXCFCP7CGPPQCLQSVMJ64UOOJY2XLCFAOMF6OUFEH2VDD"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "The source code was not found in public. The labels come from the contract interface only."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because nobody read the source code. A permission for this contract is shown raw.",
+  "notes": []
+}

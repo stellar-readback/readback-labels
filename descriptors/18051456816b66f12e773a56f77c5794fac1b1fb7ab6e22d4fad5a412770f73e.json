@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "18051456816b66f12e773a56f77c5794fac1b1fb7ab6e22d4fad5a412770f73e"
+  ],
+  "functions": {
+    "transfer": {
+      "intent": "Send tokens",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        }
+      ]
+    },
+    "transfer_from": {
+      "intent": "Send tokens",
+      "auth": [
+        "spender"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        },
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        }
+      ]
+    },
+    "approve": {
+      "intent": "Approve token spending",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        },
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Allowance",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "expiration_ledger"
+          ],
+          "label": "Expires (ledger)"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Owner"
+        }
+      ]
+    },
+    "burn": {
+      "intent": "Burn tokens",
+      "auth": [
+        "from"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        }
+      ]
+    },
+    "burn_from": {
+      "intent": "Burn tokens",
+      "auth": [
+        "spender"
+      ],
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        },
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        }
+      ]
+    }
+  }
+}

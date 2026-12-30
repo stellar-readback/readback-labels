@@ -1,0 +1,34 @@
+{
+  "wasm_hash": "0469cfb445bedd87478274f265c8776b32cde1e8840fca4684ffa1dc4d5a750f",
+  "name": "BLNT backstop v3",
+  "network": "mainnet",
+  "contracts": [
+    "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-30",
+  "source": {
+    "url": "https://github.com/BLNT-Protocol/blnt-contracts-v3/blob/5d055ca89afc9ed443d36b7ad34e3de59b487764/backstop/src/contract.rs",
+    "evidence": {
+      "kind": "attestation",
+      "url": "https://github.com/BLNT-Protocol/blnt-contracts-v3/attestations",
+      "note": "GitHub has a build attestation that links this Wasm hash to the source commit (tag v3.0.2)."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {
+    "deposit": "deposit calls require_auth on `from` only, with its own arguments.",
+    "queue_withdrawal": "queue_withdrawal calls require_auth on `from` only, with its own arguments.",
+    "dequeue_withdrawal": "dequeue_withdrawal calls require_auth on `from` only, with its own arguments.",
+    "withdraw": "withdraw calls require_auth on `from` only, with its own arguments.",
+    "claim": "claim calls require_auth on `from` only, with its own arguments. The call is in backstop/src/emissions/claim.rs."
+  },
+  "no_auth_note": "donate calls require_auth on `from` and on `pool_address`. Two addresses must approve, so it cannot set `auth`.",
+  "notes": [
+    "The token of the backstop is not in the call, so the amounts are raw units."
+  ]
+}
