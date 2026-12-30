@@ -17,7 +17,7 @@
     },
     "Add trustline": {
       "title": "Add trustline",
-      "sentence": "Let {Account} hold this asset"
+      "sentence": "Let {Account} hold {Asset}"
     },
     "Swap tokens": {
       "title": "Swap tokens",
@@ -93,6 +93,7 @@
     "Expires (ledger)": "Expires (ledger)",
     "Owner": "Owner",
     "Account": "Account",
+    "Asset": "Asset",
     "You pay": "You pay",
     "Min. received": "Min. received",
     "Fee": "Fee",
@@ -159,8 +160,9 @@
   "reasons": {
     "no_descriptor": "No label file describes this call. Only the raw call is shown.",
     "invalid_descriptor": "The label file for this call has errors, so it is not used.",
+    "descriptor_source_failed": "The label source did not answer, so this call cannot be explained.",
     "contract_unresolved": "The code of this contract could not be found, so the call cannot be explained.",
-    "state_changed_since": "This contract changed after the transaction, so the current label file may not fit.",
+    "state_changed_since": "The data of this contract changed after the transaction, and its code may have changed too.",
     "spec_missing": "The contract does not publish a readable interface, so its label file cannot be checked.",
     "argument_mismatch": "The values in this call do not fit the label file.",
     "decimals_disagree": "Two sources give different scales for the token, so the amount is not clear.",

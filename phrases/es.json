@@ -17,7 +17,7 @@
     },
     "Add trustline": {
       "title": "Aceptar un activo",
-      "sentence": "Permitir que {Account} tenga este activo"
+      "sentence": "Permitir que {Account} tenga {Asset}"
     },
     "Swap tokens": {
       "title": "Cambiar tokens",
@@ -93,6 +93,7 @@
     "Expires (ledger)": "Vence (ledger)",
     "Owner": "Dueño",
     "Account": "Cuenta",
+    "Asset": "Activo",
     "You pay": "Se paga",
     "Min. received": "Mín. recibido",
     "Fee": "Comisión",
@@ -159,8 +160,9 @@
   "reasons": {
     "no_descriptor": "Ningún archivo de etiquetas describe esta llamada. Solo se muestra la llamada original.",
     "invalid_descriptor": "El archivo de etiquetas de esta llamada tiene errores, así que no se usa.",
+    "descriptor_source_failed": "La fuente de etiquetas no respondió, así que esta llamada no se puede explicar.",
     "contract_unresolved": "No se encontró el código de este contrato, así que la llamada no se puede explicar.",
-    "state_changed_since": "Este contrato cambió después de la transacción, así que el archivo de etiquetas actual puede no corresponder.",
+    "state_changed_since": "Los datos de este contrato cambiaron después de la transacción, y su código también puede haber cambiado.",
     "spec_missing": "El contrato no publica una interfaz legible, así que no se puede comprobar su archivo de etiquetas.",
     "argument_mismatch": "Los valores de esta llamada no corresponden al archivo de etiquetas.",
     "decimals_disagree": "Dos fuentes dan escalas distintas para el token, así que la cantidad no está clara.",

@@ -14,9 +14,10 @@ const phrases = ({ intents }: Pack): string[] => Object.values(intents).flatMap(
 const visible = (p: Pack): string => phrases(p).join("\n").replace(/\{[^}]*\}/g, "");
 
 const REASONS = [
-  "no_descriptor", "invalid_descriptor", "contract_unresolved", "state_changed_since", "spec_missing", "argument_mismatch",
-  "decimals_disagree", "bad_symbol", "bad_timestamp", "enum_unlisted", "asset_mismatch", "sac_function_not_covered", "no_auth_path",
-  "not_authorizer", "legacy_root_not_described", "legacy_preimage", "unsupported_credentials",
+  "no_descriptor", "invalid_descriptor", "descriptor_source_failed", "contract_unresolved", "state_changed_since", "spec_missing",
+  "argument_mismatch", "decimals_disagree", "bad_symbol", "bad_timestamp", "enum_unlisted", "asset_mismatch",
+  "sac_function_not_covered", "no_auth_path", "not_authorizer", "legacy_root_not_described", "legacy_preimage",
+  "unsupported_credentials",
 ].sort();
 
 // Words for safe, trusted and verified contract
