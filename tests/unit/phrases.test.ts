@@ -1,4 +1,4 @@
-// SPEC section 6: phrase packs
+// PRD R16, R19, S1: phrase packs
 import { en as coreEnglish } from "stellar-readback";
 import { describe, expect, it } from "vitest";
 import { json, jsonFiles } from "../helpers/repo.ts";

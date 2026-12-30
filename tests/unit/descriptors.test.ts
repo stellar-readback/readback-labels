@@ -1,4 +1,4 @@
-// SPEC section 6: descriptors, reviews and tokens
+// PRD R24, R25, S1, S11: descriptors, reviews and tokens
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { StrKey } from "@stellar/stellar-sdk";
@@ -32,7 +32,7 @@ describe.each(files)("descriptors/%s", (name) => {
     expect(text("descriptors", name)).not.toMatch(FORBIDDEN);
   });
 
-  it("sets auth only if the review links the source (SPEC section 6)", () => {
+  it("sets auth only if the review links the source (PRD R24, S11)", () => {
     const { functions } = json("descriptors", name) as { functions: Record<string, Json> };
     const withAuth = Object.keys(functions).filter((fn) => Object.hasOwn(functions[fn] ?? {}, "auth"));
     if (withAuth.length === 0) return;
