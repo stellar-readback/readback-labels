@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "recording",
+  "description": "Scaffold for LABELS-11. Not connected: scripts/check.ts does not use it yet. One recorded mainnet transaction that tests one label file.",
+  "type": "object",
+  "properties": {
+    "transaction_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "wasm_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "function": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ledger": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "envelope": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    },
+    "contracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^C[A-Z2-7]{55}$"
+              },
+              "kind": {
+                "const": "wasm"
+              },
+              "wasm_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "wasm_hash"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^C[A-Z2-7]{55}$"
+              },
+              "kind": {
+                "const": "stellar_asset"
+              },
+              "asset": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "asset"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "type": "string",
+            "pattern": "^C[A-Z2-7]{55}$"
+          },
+          "decimals": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "contract",
+          "decimals",
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "sentence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "sentence"
+      ],
+      "additionalProperties": false
+    },
+    "compared": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "transaction_hash",
+    "wasm_hash",
+    "function",
+    "ledger",
+    "envelope",
+    "contracts",
+    "tokens",
+    "expected",
+    "compared"
+  ],
+  "additionalProperties": false
+}
