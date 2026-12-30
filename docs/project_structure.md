@@ -47,7 +47,7 @@ This repo is data with scripts that check it. It is not an npm package for other
 │   ├── bundle.ts              Makes dist/bundle.json
 │   ├── check.ts               Checks all files. --online also uses mainnet
 │   ├── data.ts                Types of the data, and file helpers
-│   ├── make-spec.ts           Scaffold: makes a file in specs/
+│   ├── make-spec.ts           Reads a Wasm from RPC and writes specs/<hash>.json
 │   ├── recordings.ts          Scaffold: types of a recorded transaction
 │   └── upgrades.ts            Scaffold: looks for contract upgrades
 ├── specs/<hash>.json          14 contract interfaces from mainnet
@@ -71,7 +71,7 @@ Do not edit these by hand.
 | `dist/bundle.json` | `npm run bundle` or `npm run build` | No. `readback-web` has a copy in git |
 | `node_modules/` | `npm ci` | No |
 | `package-lock.json` | `npm install` | Yes |
-| `specs/<hash>.json` | Copied from the Wasm on mainnet. There is no script for this yet | Yes |
+| `specs/<hash>.json` | `node scripts/make-spec.ts <hash>` (reads the Wasm from mainnet) | Yes |
 
 ## Where new things go
 
@@ -100,8 +100,6 @@ Use these steps to start such a task:
 |---|---|---|
 | `scripts/recordings.ts`, `schema/recording.schema.json`, `recordings/`, `tests/integration/recordings.test.ts` | LABELS-11 | scaffold |
 | `scripts/upgrades.ts`, `tests/unit/upgrades.test.ts` | LABELS-16 | scaffold |
-| `tests/unit/schema.test.ts` | LABELS-20 | scaffold |
-| `scripts/make-spec.ts`, `tests/unit/make-spec.test.ts` | LABELS-22 | scaffold |
 | `schema/drafts/` | LABELS-6, LABELS-7 | scaffold |
 
 ### Tasks with no new file
@@ -111,7 +109,6 @@ These tasks change files that exist, so there is no scaffold for them.
 | Task | File |
 |---|---|
 | LABELS-1, LABELS-2 | `phrases/` |
-| LABELS-15 | `scripts/check.ts`, `tests/unit/check.test.ts` |
 | LABELS-16 | `.github/workflows/`: a new workflow. There is no draft, because GitHub would start it |
 | LABELS-18 | `tokens.json`, `schema/tokens.schema.json`, `scripts/data.ts` |
 | LABELS-3 to LABELS-9, LABELS-12 to LABELS-14 | The data files. A person does the reviews |

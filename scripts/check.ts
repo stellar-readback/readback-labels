@@ -13,7 +13,7 @@ const errors: string[] = [];
 const warnings: string[] = [];
 const fail = (file: string, message: string): void => { errors.push(`${file}: ${message}`); };
 
-const ajv = new Ajv2020({ allErrors: true, allowUnionTypes: true });
+const ajv = new Ajv2020({ allErrors: true, allowUnionTypes: true, strictTuples: false });
 function load<T>(file: string, schema: string): T | null {
   let value: unknown;
   try {
@@ -75,9 +75,12 @@ for (const name of descriptors) {
       fail(`specs/${name}`, "an interface entry is not correct.");
     }
   }
-  for (const { intent, fields } of Object.values(document.functions)) {
+  for (const [fn, { intent, fields }] of Object.entries(document.functions)) {
     if (english && !Object.hasOwn(english.intents, intent)) warnings.push(`${file}: no phrase for the intent "${intent}".`);
+    const seenLabels = new Set<string>();
     for (const { label } of fields ?? []) {
+      if (seenLabels.has(label)) fail(file, `${fn}: two fields have the same label "${label}".`);
+      seenLabels.add(label);
       if (english && !Object.hasOwn(english.labels, label)) warnings.push(`${file}: no translation for the label "${label}".`);
     }
   }

@@ -1,4 +1,4 @@
-// The bundle of this repo in readback-core: each label file must describe a call to its own contract (SPEC section 6)
+// The bundle of this repo in readback-core: each label file must describe a call to its own contract (PRD R3, R16, R25)
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as xdr from "@stellar/stellar-sdk/xdr";

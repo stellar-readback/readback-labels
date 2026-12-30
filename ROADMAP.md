@@ -18,7 +18,7 @@ If a task belongs to a different repo, add it to the roadmap of that repo.
 
 ## Status
 
-Tasks of this repo: 0 done / 23 total. M0 is not in the count.
+Tasks of this repo: 4 done / 23 total. M0 is not in the count.
 
 ## M0: Done
 
@@ -125,7 +125,7 @@ People check the labels and the words, and the tests cover more cases.
   - Owner: person. Size: small. Depends on: LABELS-1, LABELS-2.
   - Done when: A person set `reviewed` to `true` in `phrases/en.json`, and `npm run check` passes. Core has the same status in its `en` pack.
 
-- [ ] **LABELS-15: Refuse two fields with the same label**
+- [x] **LABELS-15: Refuse two fields with the same label**
   - What: Add a rule in `scripts/check.ts` for two equal labels in one function.
   - Why: The sentence uses the first field, so it can show the wrong value. None of the 14 files has this problem now. See [E14](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md#122-edge-cases-we-miss).
   - Owner: agent. Size: small. Depends on: nothing.
@@ -156,12 +156,11 @@ People check the labels and the words, and the tests cover more cases.
   - Owner: person. Size: small. Depends on: nothing.
   - Done when: The answer is in `docs/Decision.md` of core.
 
-- [ ] **LABELS-20: Test that the schema and the parser agree**
+- [x] **LABELS-20: Test that the schema and the parser agree**
   - What: Give the same correct and incorrect label files to the JSON Schema and to core, and compare the answers.
   - Why: The two hold the same rules two times, and they can become different. See [O6](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md#123-what-is-overengineered).
   - Owner: agent. Size: small. Depends on: nothing.
   - Done when: A test fails if one accepts a file that the other refuses. A rule that a schema cannot express is in a list in the test.
-  - Scaffold: `tests/unit/schema.test.ts`
 
 ## M5: Later
 
@@ -173,14 +172,13 @@ These tasks are not necessary for "100% ready".
   - Owner: agent, after a person agrees. Size: medium. Depends on: LABELS-19.
   - Done when: A test shows a listed token that is not a Stellar asset, with no "unverified" mark. Or question 4 has the answer "no list", and this task is closed.
 
-- [ ] **LABELS-22: Add a script that makes a spec file**
+- [x] **LABELS-22: Add a script that makes a spec file**
   - What: Read the Wasm from mainnet, and write `specs/<wasm hash>.json`.
   - Why: There is no script for this, so each person makes the file in a different way.
   - Owner: agent. Size: small. Depends on: nothing.
   - Done when: The script makes the same 14 files that are in the repo now, for each Wasm that mainnet still has.
-  - Scaffold: `scripts/make-spec.ts`, `tests/unit/make-spec.test.ts`
 
-- [ ] **LABELS-23: Replace "SPEC section" in the test comments**
+- [x] **LABELS-23: Replace "SPEC section" in the test comments**
   - What: Write the section of the standard, or the requirement in the PRD, in place of "SPEC section" and "SPEC rule".
   - Why: The comments name an old plan that is not in the repos.
   - Owner: agent. Size: small. Depends on: nothing.
@@ -196,3 +194,5 @@ An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LA
 |---|---|---|
 | 2026-12-30 | None | Made this file |
 | 2026-12-30 | LABELS-6, LABELS-7, LABELS-11, LABELS-16, LABELS-20, LABELS-22 | Added scaffold files: draft types, notes and `it.todo` tests. No task is complete, and no behavior changed |
+| 2026-12-30 | LABELS-15, LABELS-20, LABELS-22, LABELS-23 | Done: refused duplicate field labels in one function in `scripts/check.ts` (LABELS-15), implemented `scripts/make-spec.ts` (LABELS-22), and replaced "SPEC section" test comments (LABELS-23). Noted 10 schema gaps in `tests/unit/schema.test.ts` awaiting `LABELS-F9` approval under LABELS-20 |
+| 2026-12-30 | LABELS-20 | Done (approved under LABELS-F9): tightened `schema/descriptor.schema.json` to match `parseDescriptor` and `validateStructure` in core across all 10 structural rules (path first step, 32-bit path indices, decimals 0..38, format-specific required/forbidden keys, non-empty enum values, canonical enum integer keys) |

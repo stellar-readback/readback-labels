@@ -1,4 +1,4 @@
-// SPEC section 6: `npm run check` finds each type of error, and `npm run bundle` makes one file
+// PRD R24, R25, S11: `npm run check` finds each type of error, and `npm run bundle` makes one file
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -30,6 +30,10 @@ describe("the check fails for", () => {
     ["an input that the contract does not have", edit(`descriptors/${FIRST}`, (value) => {
       firstFunction(value)["fields"] = [{ path: ["no_such_input_name"], label: "X" }];
     })],
+    ["two fields with the same label in one function", edit(`descriptors/${FIRST}`, (value) => {
+      const fields = firstFunction(value)["fields"] as Json[];
+      if (fields[0] && fields[1]) fields[1]["label"] = fields[0]["label"];
+    })],
     ["a file name that is not in wasm_hashes", edit(`descriptors/${FIRST}`, (value) => { value["wasm_hashes"] = ["ab".repeat(32)]; })],
     ["a status that is not permitted", edit(`reviews/${FIRST}`, (value) => { value["status"] = "approved"; })],
     ["reviewed with no reviewer", edit(`reviews/${FIRST}`, (value) => { value["status"] = "reviewed"; value["reviewers"] = []; })],
@@ -53,7 +57,7 @@ describe("the check fails for", () => {
   });
 });
 
-describe("auth needs source code that was read (SPEC section 6)", () => {
+describe("auth needs source code that was read (PRD R24, S11)", () => {
   const withAuth = jsonFiles("descriptors").find((name) =>
     Object.values((json("descriptors", name) as { functions: Record<string, object> }).functions).some((rule) => "auth" in rule)) ?? "";
   const evidence = (kind: string) => edit(`reviews/${withAuth}`, (value) => { ((value["source"] as Json)["evidence"] as Json)["kind"] = kind; });
