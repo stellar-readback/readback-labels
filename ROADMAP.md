@@ -18,7 +18,7 @@ If a task belongs to a different repo, add it to the roadmap of that repo.
 
 ## Status
 
-Tasks of this repo: 7 done / 23 total. M0 is not in the count.
+Tasks of this repo: 9 done / 23 total. M0 is not in the count.
 
 ## M0: Done
 
@@ -68,19 +68,17 @@ People check the labels and the words, and the tests cover more cases.
   - Owner: person. Size: medium. Depends on: LABELS-10.
   - Done when: All points in "Done when" of the GitHub issue are complete.
 
-- [ ] **LABELS-6: Find out if the KALE farm source makes the mainnet Wasm**
+- [x] **LABELS-6: Find out if the KALE farm source makes the mainnet Wasm**
   - What: Build the public source, and compare the hash.
   - Why: Without this proof, the file cannot set `auth`. See [S11](https://github.com/stellar-readback/readback-core/blob/main/docs/PRD.md#5-safety-requirements), [R7](https://github.com/stellar-readback/readback-core/blob/main/docs/PRD.md#4-requirements), [labels issue 4](https://github.com/stellar-readback/readback-labels/issues/4).
   - Owner: agent. Size: large. Depends on: nothing.
   - Done when: One of the two results in the GitHub issue is recorded in the review file.
-  - Scaffold: `schema/drafts/`
 
-- [ ] **LABELS-7: Find out if the Circle CCTP source makes the mainnet Wasm**
+- [x] **LABELS-7: Find out if the Circle CCTP source makes the mainnet Wasm**
   - What: Build the public source, and compare the hash.
   - Why: Without this proof, the file cannot set `auth`. See [S11](https://github.com/stellar-readback/readback-core/blob/main/docs/PRD.md#5-safety-requirements), [R7](https://github.com/stellar-readback/readback-core/blob/main/docs/PRD.md#4-requirements), [labels issue 5](https://github.com/stellar-readback/readback-labels/issues/5).
   - Owner: agent. Size: large. Depends on: nothing.
   - Done when: One of the two results in the GitHub issue is recorded in the review file.
-  - Scaffold: `schema/drafts/`
 
 - [ ] **LABELS-8: Review the other seven files that have a public source**
   - What: Review three BLNT files, the Soroswap pair token, the Soroswap aggregator, the KALE farm and the Circle token messenger. Make one pull request for each file.
@@ -198,3 +196,4 @@ An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LA
 | 2026-12-30 | LABELS-1 | Done: updated `phrases/{en,es,fr}.json` with `descriptor_source_failed`, updated `state_changed_since`, `{Asset}` in `Add trustline`, and the `Asset` label; synced `readback-web/data/labels.json` via `npm run labels` |
 | 2026-12-30 | LABELS-2 | Done: added distinct sentence templates in English, Spanish and French for all 16 previously title-only intents (including `Use a lending pool` using `{Action 1}` and `{Amount 1}` so Borrow and Supply produce distinct sentences); synced `readback-web/data/labels.json` via `npm run labels` |
 | 2026-12-31 | LABELS-11 | Done: implemented `scripts/recordings.ts`, recorded 9 real successful mainnet transactions in `recordings/`, connected `schema/recording.schema.json` validation in `scripts/check.ts`, and noted the 5 label files with no recent direct mainnet transaction in their `reviews/` files |
+| 2026-12-31 | LABELS-6, LABELS-7 | Done: built KALE farm (`kalepail/KALE-sc`) and Circle CCTP (`circlefin/stellar-cctp`) Wasms and recorded exact hashes, tool versions, and byte-level findings in their `reviews/` files (plus verified all 31 Circle CCTP V2 domains against official Circle docs); kept `auth` unset |

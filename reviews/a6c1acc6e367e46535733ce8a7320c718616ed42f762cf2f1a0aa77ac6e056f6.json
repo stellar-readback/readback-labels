@@ -25,6 +25,8 @@
   "notes": [
     "The names of the destination networks come from https://developers.circle.com/cctp/concepts/supported-chains-and-domains. A number that is not in the list is shown raw.",
     "The recipient is 32 raw bytes, because each network has its own form of address.",
-    "The contract ID comes from https://developers.circle.com/cctp/references/stellar-contracts."
+    "The contract ID comes from https://developers.circle.com/cctp/references/stellar-contracts.",
+    "2026-12-31 (LABELS-7): Built circlefin/stellar-cctp at commit 45746f2c803198bc6cd586475eb3c925f12bb488 (tag release-2026-06-18T213546; contract code identical to tag release-2026-05-04T161828 / 0bf04fb) using rustc 1.93.0 (254b59607 2026-01-19), cargo 1.93.0, soroban-sdk 23.5.3, target wasm32v1-none: cargo build -p token-messenger-minter-v2 gave 4b85dc27fce7f20003ef97650d0b08da425315931015d1b9138c2aa662b7eedf (89,433 B), stellar 28.1.0 optimize gave 44e84dcef39dfdf216870656d2fb0c426a15de2fd65dacb3af17d74ab4b56e2f (68,566 B), and stellar 28.1.0 contract build gave 517d9bc00963e2ec3711e826fe813c18c42d4df0c01ea8c3b8b25525f9582657 (49,350 B). None matches mainnet a6c1acc6... (89,276 B). Mainnet contractspecv0 (27,667 B), contractenvmetav0, and contractmetav0 (rsver=1.93.0, rssdkver=23.5.3) are byte-for-byte identical, but the mainnet data section embeds un-remapped private CI paths (/cargo/git/checkouts/stablecoin-xlm-private-a77155845bfbc557/73351e9/...) rather than public circlefin/stablecoin-xlm (7f33848), and the code section differs by 83 bytes / 2 functions. Kept auth unset.",
+    "2026-12-31 (LABELS-7): Checked all 31 destination_domain entries against https://developers.circle.com/crosschain-transfers/supported-blockchains.md (redirected from /cctp/concepts/supported-chains-and-domains). All 31 CCTP V2 domain IDs and network names match Circle's official table (domain 4 Noble is CCTP V1 legacy only; domain 17 BNB Smart Chain is listed as USYC only)."
   ]
 }

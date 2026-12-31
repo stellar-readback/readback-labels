@@ -11,3 +11,4 @@
 - Updated English, Spanish and French phrase packs for `descriptor_source_failed`, `state_changed_since`, and `{Asset}` in `Add trustline`.
 - Added distinct sentence templates in English, Spanish and French for all 16 previously title-only intents, including `{Action 1}` and `{Amount 1}` for lending pool calls.
 - Recorded 9 real successful mainnet transactions in `recordings/`, implemented `scripts/recordings.ts`, and validated recordings against `schema/recording.schema.json` in `scripts/check.ts` (noting the 5 label files with no recent direct mainnet transaction in their `reviews/` files).
+- Recorded Wasm build reproducibility findings for KALE farm (`LABELS-6`) and Circle CCTP token messenger (`LABELS-7`), plus Circle CCTP V2 destination domain verification, in their `reviews/` files.
