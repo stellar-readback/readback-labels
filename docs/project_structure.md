@@ -22,7 +22,7 @@ This repo is data with scripts that check it. It is not an npm package for other
 ├── README.md                  What a label means, and what is in the repo
 ├── ROADMAP.md                 Remaining tasks. Every contribution updates it
 ├── SECURITY.md                How to report a security problem
-├── descriptors/<hash>.json    14 label files, in the form of the SEP
+├── descriptors/<hash>.json    19 label files, in the form of the SEP
 ├── docs/
 │   ├── Constraints.md         What an agent must not touch in this repo
 │   └── project_structure.md   This file

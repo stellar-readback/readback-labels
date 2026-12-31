@@ -22,7 +22,7 @@ Tasks of this repo: 9 done / 23 total. M0 is not in the count.
 
 ## M0: Done
 
-- [x] There are 14 label files, each with a stored interface and a review file. All are drafts.
+- [x] There are 19 label files, each with a stored interface and a review file. All are drafts.
 - [x] There are phrase packs in English, Spanish and French. No person has reviewed them.
 - [x] `npm run check` compares the files with the interfaces.
 
@@ -116,6 +116,12 @@ People check the labels and the words, and the tests cover more cases.
   - Owner: person. Size: small. Depends on: LABELS-1, LABELS-2.
   - Done when: All points in "Done when" of the GitHub issue are complete.
 
+- [ ] **LABELS-24: Review the five new label files**
+  - What: Review the KaleFail tractor, the three Aquarius pools and the Spiko Euro token.
+  - Why: They are drafts. For four of them no public source code was found, so the labels come from the interface only.
+  - Owner: person. Size: medium.
+  - Done when: Each file has a reviewer, or its review file says why a review is not possible.
+
 - [ ] **LABELS-14: Review the English phrases**
   - What: Check that each sentence is true for each call that uses it, and easy to understand.
   - Why: The English pack also has `reviewed: false`, and the other packs follow it. See [R19](https://github.com/stellar-readback/readback-core/blob/main/docs/PRD.md#4-requirements).
@@ -183,7 +189,7 @@ These tasks are not necessary for "100% ready".
 
 ## Tasks for a person
 
-An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LABELS-10, LABELS-12, LABELS-13, LABELS-14, LABELS-17, LABELS-19.
+An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LABELS-10, LABELS-12, LABELS-13, LABELS-14, LABELS-17, LABELS-19, LABELS-24.
 
 ## Change log
 
@@ -203,3 +209,4 @@ An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LA
 | 2026-12-31 | LABELS-6 | The project owner accepted the evidence kind `reproduced_build` ([D30](https://github.com/stellar-readback/readback-core/blob/main/docs/Decision.md#d30-a-repeated-build-is-evidence-for-auth)) and `auth` for `plant` of the KALE farm. The draft in `schema/drafts/` is now in the schema |
 | 2026-12-31 | LABELS-3, LABELS-4, LABELS-5, LABELS-12, LABELS-13 | Prepared the reviews: the points in the GitHub issues are compared with the source, with links to the lines in the review files, and wrong sentences are corrected (flash loan, raw units, and others in `CHANGELOG.md`). All five tasks stay open, because a person must do the review |
 | 2026-12-31 | LABELS-5, LABELS-8, LABELS-12 | Build result: the Soroswap router gives the exact hash on mainnet with Rust 1.75.0 on x86_64 Linux. The pair token does not match in four builds. Corrected "flash loan" in Spanish. The tasks stay open, because a person must do the reviews |
+| 2026-12-31 | LABELS-24 | Added five draft label files (KaleFail tractor, three Aquarius pools, Spiko Euro token), one recorded transaction for each, and the texts for `contract_source_failed`, `largest` and `more` in three languages. Their review is the new task LABELS-24 |

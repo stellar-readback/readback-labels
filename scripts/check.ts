@@ -112,6 +112,9 @@ for (const name of list("phrases")) {
     if (own && placeholders(own.sentence) !== placeholders(phrase.sentence)) {
       fail(file, `the sentence of "${intent}" must have the placeholders ${placeholders(phrase.sentence) || "of English (none)"}.`);
     }
+    if (own && placeholders(own.more) !== placeholders(phrase.more)) {
+      fail(file, `the "more" text of "${intent}" must have the placeholders ${placeholders(phrase.more) || "of English (none)"}.`);
+    }
   }
 }
 if (english) {

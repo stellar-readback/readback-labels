@@ -6,7 +6,7 @@ export const root = process.cwd();
 export const read = (...path: string[]): string => readFileSync(join(root, ...path), "utf8");
 export const list = (folder: string): string[] => readdirSync(join(root, folder)).filter((name) => name.endsWith(".json")).sort();
 
-export interface Phrase { title: string; sentence?: string }
+export interface Phrase { title: string; sentence?: string; more?: string }
 export interface Pack {
   locale: string;
   name: string;

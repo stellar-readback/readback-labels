@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "83bf0a7fbe1502271f2e14d2a5a46c9cde1aa213be97616bd7c6b102b342692f"
+  ],
+  "functions": {
+    "transfer": {
+      "intent": "Send tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        }
+      ]
+    },
+    "safe_transfer": {
+      "intent": "Send tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        },
+        {
+          "path": [
+            "idempotency_key"
+          ],
+          "label": "One-time key"
+        }
+      ]
+    }
+  }
+}
