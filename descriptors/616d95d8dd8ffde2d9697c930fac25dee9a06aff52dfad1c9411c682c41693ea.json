@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "616d95d8dd8ffde2d9697c930fac25dee9a06aff52dfad1c9411c682c41693ea"
+  ],
+  "functions": {
+    "swap": {
+      "intent": "Swap tokens in a pool",
+      "fields": [
+        {
+          "path": [
+            "in_amount"
+          ],
+          "label": "You pay (raw units)"
+        },
+        {
+          "path": [
+            "out_min"
+          ],
+          "label": "Min. received (raw units)"
+        },
+        {
+          "path": [
+            "in_idx"
+          ],
+          "label": "Token that you pay (position in the pool)"
+        },
+        {
+          "path": [
+            "out_idx"
+          ],
+          "label": "Token that you receive (position in the pool)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "swap_strict_receive": {
+      "intent": "Swap for an exact amount in a pool",
+      "fields": [
+        {
+          "path": [
+            "in_max"
+          ],
+          "label": "Max. you pay (raw units)"
+        },
+        {
+          "path": [
+            "out_amount"
+          ],
+          "label": "You receive (raw units)"
+        },
+        {
+          "path": [
+            "in_idx"
+          ],
+          "label": "Token that you pay (position in the pool)"
+        },
+        {
+          "path": [
+            "out_idx"
+          ],
+          "label": "Token that you receive (position in the pool)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "claim": {
+      "intent": "Claim pool rewards",
+      "fields": [
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}

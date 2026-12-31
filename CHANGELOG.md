@@ -2,7 +2,7 @@
 
 ## 0.1.0 (not released)
 
-- 14 draft label files for mainnet contracts, with a review file for each one.
+- 19 draft label files for mainnet contracts, with a review file for each one.
 - Phrases in English, Spanish and French. No person has reviewed them.
 - 6 known tokens.
 - `npm run check` refuses two fields with the same label in one function.
@@ -21,3 +21,5 @@
 - Corrected "Spender" in French, and a missing "backstop" in one Spanish and one French sentence.
 - The Soroswap router has the evidence kind `reproduced_build`: a build on x86_64 Linux gives the exact hash on mainnet. The build of the Soroswap pair token does not match yet.
 - Spanish now says "préstamo flash" for a flash loan. "Préstamo instantáneo" is a common name for a fast personal loan.
+- Five new draft label files: KaleFail tractor, three Aquarius pools and the Spiko Euro token, each with a recorded mainnet transaction.
+- The sentence of a lending pool call shows all actions. `npm run check` compares the repeated text between languages.

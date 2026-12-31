@@ -5,16 +5,16 @@ import { json, jsonFiles } from "../helpers/repo.ts";
 
 interface Pack {
   locale: string; name: string; reviewed: boolean;
-  intents: Record<string, { title: string; sentence?: string }>; labels: Record<string, string>; reasons: Record<string, string>;
+  intents: Record<string, { title: string; sentence?: string; more?: string }>; labels: Record<string, string>; reasons: Record<string, string>;
 }
 const pack = (locale: string): Pack => json("phrases", `${locale}.json`) as Pack;
 const keys = (value: object): string[] => Object.keys(value).sort();
 const placeholders = (sentence = ""): string[] => (sentence.match(/\{[^{}]*\}/g) ?? []).sort();
-const phrases = ({ intents }: Pack): string[] => Object.values(intents).flatMap(({ title, sentence }) => [title, sentence ?? ""]);
+const phrases = ({ intents }: Pack): string[] => Object.values(intents).flatMap(({ title, sentence, more }) => [title, sentence ?? "", more ?? ""]);
 const visible = (p: Pack): string => phrases(p).join("\n").replace(/\{[^}]*\}/g, "");
 
 const REASONS = [
-  "no_descriptor", "invalid_descriptor", "descriptor_source_failed", "contract_unresolved", "state_changed_since", "spec_missing",
+  "no_descriptor", "invalid_descriptor", "descriptor_source_failed", "contract_unresolved", "contract_source_failed", "state_changed_since", "spec_missing",
   "argument_mismatch", "decimals_disagree", "bad_symbol", "bad_timestamp", "enum_unlisted", "asset_mismatch",
   "sac_function_not_covered", "no_auth_path", "not_authorizer", "legacy_root_not_described", "legacy_preimage",
   "unsupported_credentials", "too_many_contracts",

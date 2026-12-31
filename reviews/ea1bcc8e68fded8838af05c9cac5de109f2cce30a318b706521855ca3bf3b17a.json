@@ -1,0 +1,29 @@
+{
+  "wasm_hash": "ea1bcc8e68fded8838af05c9cac5de109f2cce30a318b706521855ca3bf3b17a",
+  "name": "Aquarius concentrated pool",
+  "network": "mainnet",
+  "contracts": [
+    "CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV",
+    "CD74JDJIRBMCKPI5LV5C4A7L4NIPCLJ3VOVYILFFXF3TSTALPOLY7CHC"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-31",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "The source code was not found in public. The labels come from the contract interface only."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because nobody read the source code. A permission for this contract is shown raw.",
+  "notes": [
+    "The call names each token only by its position in the pool, so the amounts are in raw units."
+  ]
+}

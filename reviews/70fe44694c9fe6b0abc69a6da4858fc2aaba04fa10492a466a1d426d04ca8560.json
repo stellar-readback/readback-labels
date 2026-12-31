@@ -1,0 +1,29 @@
+{
+  "wasm_hash": "70fe44694c9fe6b0abc69a6da4858fc2aaba04fa10492a466a1d426d04ca8560",
+  "name": "KaleFail tractor",
+  "network": "mainnet",
+  "contracts": [
+    "CBGSBKYMYO6OMGHQXXNOBRGVUDFUDVC2XLC3SXON5R2SNXILR7XCKKY3"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-31",
+  "source": {
+    "url": "https://github.com/ElliotFriend/project-kalefail/blob/d47aff2c5ad4f78572eef6c8a952224714799915/contracts/kale_tractor/src/lib.rs",
+    "evidence": {
+      "kind": "listed_by_project",
+      "url": "https://github.com/ElliotFriend/project-kalefail/blob/c434e669f518515243ab3fd7265ee09ec09decb6/packages/kale_tractor/README.md",
+      "note": "The repository with the source code gives this contract ID for mainnet. The title, the description and the version 2.0.0 in the Wasm are the same as in the source code. Nobody made a build that gives the same hash."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "harvest does not call require_auth. Any account can call it for a farmer, so it cannot set `auth`.",
+  "notes": [
+    "The source code collects each round separately. If one round fails, the others continue. The transaction fails only if all rounds give 0.",
+    "The labels cover 14 rounds, the longest list in 246 real calls. A longer list shows a caution."
+  ]
+}

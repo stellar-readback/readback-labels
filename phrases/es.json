@@ -2,6 +2,7 @@
   "locale": "es",
   "name": "Español",
   "reviewed": false,
+  "largest": "la mayor cantidad posible de",
   "intents": {
     "Send tokens": {
       "title": "Enviar tokens",
@@ -29,7 +30,8 @@
     },
     "Use a lending pool": {
       "title": "Usar un fondo de préstamos",
-      "sentence": "Usar un fondo de préstamos. Acción 1: {Action 1} {Amount 1}"
+      "sentence": "Usar un fondo de préstamos. Acción 1: {Action 1} {Amount 1}",
+      "more": ". Acción #: {Action #} {Amount #}"
     },
     "Take a flash loan": {
       "title": "Pedir un préstamo flash",
@@ -98,6 +100,19 @@
     "Send tokens to another blockchain": {
       "title": "Enviar tokens a otra blockchain",
       "sentence": "Destruir {Amount} aquí y crearlo de nuevo en {Destination}"
+    },
+    "Swap tokens in a pool": {
+      "title": "Cambiar tokens en un fondo",
+      "sentence": "Cambiar {You pay (raw units)} unidades sin escala de un token por al menos {Min. received (raw units)} unidades sin escala de otro token"
+    },
+    "Swap for an exact amount in a pool": {
+      "title": "Cambiar por una cantidad exacta en un fondo",
+      "sentence": "Cambiar hasta {Max. you pay (raw units)} unidades sin escala de un token por {You receive (raw units)} unidades sin escala de otro token"
+    },
+    "Collect tokens from several farm rounds": {
+      "title": "Recoger tokens de varias rondas de la granja",
+      "sentence": "Recoger tokens de la granja para {Farmer}, rondas: {Round 1}",
+      "more": ", {Round #}"
     }
   },
   "labels": {
@@ -171,13 +186,35 @@
     "Supply as collateral": "Aportar como garantía",
     "Withdraw collateral": "Retirar garantía",
     "Borrow": "Pedir prestado",
-    "Repay": "Devolver"
+    "Repay": "Devolver",
+    "You pay (raw units)": "Pagas (unidades sin escala)",
+    "Min. received (raw units)": "Mín. recibido (unidades sin escala)",
+    "Max. you pay (raw units)": "Pagas como máximo (unidades sin escala)",
+    "You receive (raw units)": "Recibes (unidades sin escala)",
+    "Token that you pay (position in the pool)": "Token que pagas (posición en el fondo)",
+    "Token that you receive (position in the pool)": "Token que recibes (posición en el fondo)",
+    "One-time key": "Clave de un solo uso",
+    "Round 1": "Ronda 1",
+    "Round 2": "Ronda 2",
+    "Round 3": "Ronda 3",
+    "Round 4": "Ronda 4",
+    "Round 5": "Ronda 5",
+    "Round 6": "Ronda 6",
+    "Round 7": "Ronda 7",
+    "Round 8": "Ronda 8",
+    "Round 9": "Ronda 9",
+    "Round 10": "Ronda 10",
+    "Round 11": "Ronda 11",
+    "Round 12": "Ronda 12",
+    "Round 13": "Ronda 13",
+    "Round 14": "Ronda 14"
   },
   "reasons": {
     "no_descriptor": "Ningún archivo de etiquetas describe esta llamada. Solo se muestra la llamada original.",
     "invalid_descriptor": "El archivo de etiquetas de esta llamada tiene errores, así que no se usa.",
     "descriptor_source_failed": "La fuente de etiquetas no respondió, así que esta llamada no se puede explicar.",
     "contract_unresolved": "No se encontró el código de este contrato, así que la llamada no se puede explicar.",
+    "contract_source_failed": "El servidor de la red no dio una respuesta útil, así que no se conoce el código de este contrato.",
     "state_changed_since": "Los datos de este contrato cambiaron después de la transacción, y su código también puede haber cambiado.",
     "spec_missing": "El contrato no publica una interfaz legible, así que no se puede comprobar su archivo de etiquetas.",
     "argument_mismatch": "Los valores de esta llamada no corresponden al archivo de etiquetas.",

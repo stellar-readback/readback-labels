@@ -27,6 +27,12 @@
           "sentence": {
             "type": "string",
             "minLength": 1
+          },
+          "more": {
+            "description": "Repeats after the sentence for 2, 3 and so on. # is the number.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\{[^{}]*#[^{}]*\\}"
           }
         },
         "required": [
@@ -48,6 +54,11 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "largest": {
+      "description": "Replaces the digits of the largest possible amount in a sentence.",
+      "type": "string",
+      "minLength": 1
     }
   },
   "required": [

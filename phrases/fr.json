@@ -2,6 +2,7 @@
   "locale": "fr",
   "name": "Français",
   "reviewed": false,
+  "largest": "la plus grande quantité possible de",
   "intents": {
     "Send tokens": {
       "title": "Envoyer des jetons",
@@ -29,7 +30,8 @@
     },
     "Use a lending pool": {
       "title": "Utiliser un fonds de prêt",
-      "sentence": "Utiliser un fonds de prêt. Action 1 : {Action 1} {Amount 1}"
+      "sentence": "Utiliser un fonds de prêt. Action 1 : {Action 1} {Amount 1}",
+      "more": ". Action # : {Action #} {Amount #}"
     },
     "Take a flash loan": {
       "title": "Prendre un prêt éclair",
@@ -98,6 +100,19 @@
     "Send tokens to another blockchain": {
       "title": "Envoyer des jetons vers une autre blockchain",
       "sentence": "Détruire {Amount} ici et le recréer sur {Destination}"
+    },
+    "Swap tokens in a pool": {
+      "title": "Échanger des jetons dans un fonds",
+      "sentence": "Échanger {You pay (raw units)} unités brutes d’un jeton contre au moins {Min. received (raw units)} unités brutes d’un autre jeton"
+    },
+    "Swap for an exact amount in a pool": {
+      "title": "Échanger contre un montant exact dans un fonds",
+      "sentence": "Échanger jusqu’à {Max. you pay (raw units)} unités brutes d’un jeton contre {You receive (raw units)} unités brutes d’un autre jeton"
+    },
+    "Collect tokens from several farm rounds": {
+      "title": "Récolter des jetons de plusieurs tours de la ferme",
+      "sentence": "Récolter les jetons de la ferme pour {Farmer}, tours : {Round 1}",
+      "more": ", {Round #}"
     }
   },
   "labels": {
@@ -171,13 +186,35 @@
     "Supply as collateral": "Apporter en garantie",
     "Withdraw collateral": "Retirer la garantie",
     "Borrow": "Emprunter",
-    "Repay": "Rembourser"
+    "Repay": "Rembourser",
+    "You pay (raw units)": "Vous payez (unités brutes)",
+    "Min. received (raw units)": "Min. reçu (unités brutes)",
+    "Max. you pay (raw units)": "Vous payez au max. (unités brutes)",
+    "You receive (raw units)": "Vous recevez (unités brutes)",
+    "Token that you pay (position in the pool)": "Jeton que vous payez (position dans le fonds)",
+    "Token that you receive (position in the pool)": "Jeton que vous recevez (position dans le fonds)",
+    "One-time key": "Clé à usage unique",
+    "Round 1": "Tour 1",
+    "Round 2": "Tour 2",
+    "Round 3": "Tour 3",
+    "Round 4": "Tour 4",
+    "Round 5": "Tour 5",
+    "Round 6": "Tour 6",
+    "Round 7": "Tour 7",
+    "Round 8": "Tour 8",
+    "Round 9": "Tour 9",
+    "Round 10": "Tour 10",
+    "Round 11": "Tour 11",
+    "Round 12": "Tour 12",
+    "Round 13": "Tour 13",
+    "Round 14": "Tour 14"
   },
   "reasons": {
     "no_descriptor": "Aucun fichier d’étiquettes ne décrit cet appel. Seul l’appel brut est affiché.",
     "invalid_descriptor": "Le fichier d’étiquettes de cet appel contient des erreurs, donc il n’est pas utilisé.",
     "descriptor_source_failed": "La source d’étiquettes n’a pas répondu, donc cet appel ne peut pas être expliqué.",
     "contract_unresolved": "Le code de ce contrat est introuvable, donc l’appel ne peut pas être expliqué.",
+    "contract_source_failed": "Le serveur du réseau n’a pas donné de réponse utilisable, donc le code de ce contrat n’est pas connu.",
     "state_changed_since": "Les données de ce contrat ont changé après la transaction, et son code a peut-être aussi changé.",
     "spec_missing": "Le contrat ne publie pas d’interface lisible, donc son fichier d’étiquettes ne peut pas être contrôlé.",
     "argument_mismatch": "Les valeurs de cet appel ne correspondent pas au fichier d’étiquettes.",

@@ -1,0 +1,29 @@
+{
+  "wasm_hash": "83bf0a7fbe1502271f2e14d2a5a46c9cde1aa213be97616bd7c6b102b342692f",
+  "name": "Spiko Euro token (eurSAFO)",
+  "network": "mainnet",
+  "contracts": [
+    "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-31",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "The source code was not found in public. The labels come from the contract interface and from the descriptions in it."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because nobody read the source code. A permission for this contract is shown raw.",
+  "notes": [
+    "A public list of accounts, which the project does not keep, gives this name: https://github.com/stellar-expert/public-directory/blob/27431d801a55a330a7b46692fb1acfacd7fa2e94/accounts/CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP.json",
+    "The interface says that safe_transfer moves tokens only one time for each key."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "wasm_hash": "616d95d8dd8ffde2d9697c930fac25dee9a06aff52dfad1c9411c682c41693ea",
+  "name": "Aquarius stable pool",
+  "network": "mainnet",
+  "contracts": [
+    "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-31",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "The source code was not found in public. The labels come from the contract interface only."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because nobody read the source code. A permission for this contract is shown raw.",
+  "notes": [
+    "The call names each token only by its position in the pool, so the amounts are in raw units.",
+    "A public list of accounts, which the project does not keep, calls this contract \"Aquarius Pool\": https://github.com/stellar-expert/public-directory/blob/27431d801a55a330a7b46692fb1acfacd7fa2e94/accounts/CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A.json"
+  ]
+}

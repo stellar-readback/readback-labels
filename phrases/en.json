@@ -2,6 +2,7 @@
   "locale": "en",
   "name": "English",
   "reviewed": false,
+  "largest": "the largest possible amount of",
   "intents": {
     "Send tokens": {
       "title": "Send tokens",
@@ -29,7 +30,8 @@
     },
     "Use a lending pool": {
       "title": "Use a lending pool",
-      "sentence": "Use a lending pool. Action 1: {Action 1} {Amount 1}"
+      "sentence": "Use a lending pool. Action 1: {Action 1} {Amount 1}",
+      "more": ". Action #: {Action #} {Amount #}"
     },
     "Take a flash loan": {
       "title": "Take a flash loan",
@@ -98,6 +100,19 @@
     "Send tokens to another blockchain": {
       "title": "Send tokens to another blockchain",
       "sentence": "Destroy {Amount} here and create it again on {Destination}"
+    },
+    "Swap tokens in a pool": {
+      "title": "Swap tokens in a pool",
+      "sentence": "Swap {You pay (raw units)} raw units of one token for at least {Min. received (raw units)} raw units of another token"
+    },
+    "Swap for an exact amount in a pool": {
+      "title": "Swap for an exact amount in a pool",
+      "sentence": "Swap up to {Max. you pay (raw units)} raw units of one token for {You receive (raw units)} raw units of another token"
+    },
+    "Collect tokens from several farm rounds": {
+      "title": "Collect tokens from several farm rounds",
+      "sentence": "Collect farm tokens for {Farmer}, rounds: {Round 1}",
+      "more": ", {Round #}"
     }
   },
   "labels": {
@@ -171,13 +186,35 @@
     "Supply as collateral": "Supply as collateral",
     "Withdraw collateral": "Withdraw collateral",
     "Borrow": "Borrow",
-    "Repay": "Repay"
+    "Repay": "Repay",
+    "You pay (raw units)": "You pay (raw units)",
+    "Min. received (raw units)": "Min. received (raw units)",
+    "Max. you pay (raw units)": "Max. you pay (raw units)",
+    "You receive (raw units)": "You receive (raw units)",
+    "Token that you pay (position in the pool)": "Token that you pay (position in the pool)",
+    "Token that you receive (position in the pool)": "Token that you receive (position in the pool)",
+    "One-time key": "One-time key",
+    "Round 1": "Round 1",
+    "Round 2": "Round 2",
+    "Round 3": "Round 3",
+    "Round 4": "Round 4",
+    "Round 5": "Round 5",
+    "Round 6": "Round 6",
+    "Round 7": "Round 7",
+    "Round 8": "Round 8",
+    "Round 9": "Round 9",
+    "Round 10": "Round 10",
+    "Round 11": "Round 11",
+    "Round 12": "Round 12",
+    "Round 13": "Round 13",
+    "Round 14": "Round 14"
   },
   "reasons": {
     "no_descriptor": "No label file describes this call. Only the raw call is shown.",
     "invalid_descriptor": "The label file for this call has errors, so it is not used.",
     "descriptor_source_failed": "The label source did not answer, so this call cannot be explained.",
     "contract_unresolved": "The code of this contract could not be found, so the call cannot be explained.",
+    "contract_source_failed": "The network server gave no usable answer, so the code of this contract is not known.",
     "state_changed_since": "The data of this contract changed after the transaction, and its code may have changed too.",
     "spec_missing": "The contract does not publish a readable interface, so its label file cannot be checked.",
     "argument_mismatch": "The values in this call do not fit the label file.",
