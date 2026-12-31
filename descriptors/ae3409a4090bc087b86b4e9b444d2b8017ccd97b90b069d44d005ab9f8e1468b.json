@@ -331,6 +331,21 @@
           "label": "Spender"
         }
       ]
+    },
+    "report": {
+      "intent": "Update a vault report",
+      "fields": []
+    },
+    "lock_fees": {
+      "intent": "Lock vault fees",
+      "fields": [
+        {
+          "path": [
+            "new_fee_bps"
+          ],
+          "label": "New vault fee (basis points)"
+        }
+      ]
     }
   }
 }

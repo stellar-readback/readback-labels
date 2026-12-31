@@ -21,5 +21,5 @@
       }
     ]
   },
-  "compared": "Compared the decoded distribute_fees call arguments on mainnet ledger 66196193 (caller address GAPNNM...Z63M on vault CCUZC3...BSFV) against the generated sentence."
+  "compared": "Horizon shows no balance change. The account in the sentence is the caller in the decoded arguments. No other value was compared."
 }

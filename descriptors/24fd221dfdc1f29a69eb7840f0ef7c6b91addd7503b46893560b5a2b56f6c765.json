@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "24fd221dfdc1f29a69eb7840f0ef7c6b91addd7503b46893560b5a2b56f6c765"
+  ],
+  "functions": {
+    "deposit": {
+      "intent": "Deposit into a lending vault",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Tokens (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "withdraw": {
+      "intent": "Withdraw from a lending vault",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Max. tokens (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}

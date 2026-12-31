@@ -1,6 +1,6 @@
 # Review policy for `readback-labels` (Draft)
 
-Status: Draft for project owner approval (`LABELS-10`, local issue 6).
+Status: Draft for project owner approval ([LABELS-10](ROADMAP.md)).
 
 ## 1. Who can review
 
@@ -16,7 +16,7 @@ Before changing `status` from `"draft"` to `"reviewed"` and adding their public 
 1. **Source & build evidence:**
    - Open the exact commit URL in `source.url`.
    - Confirm `source.evidence.kind` matches the real proof (`attestation`, `reproduced_build`, `listed_by_project`, `not_proven`, or `no_public_source`).
-   - Confirm `auth` is set **only** when `source.evidence.kind` proves the mainnet Wasm matches the source (`attestation`, `reproduced_build`, or project-verified hash).
+   - Confirm `auth` is set **only** when `source.evidence.kind` proves the mainnet Wasm matches the source (`attestation`, `reproduced_build` or `listed_by_project`). `npm run check` refuses `auth` for the other two kinds.
 2. **Every labelled function and field:**
    - Compare every `intent`, `path`, `label`, `format`, `token`, `decimals`, `values`, `true`/`false` against the contract source.
    - Verify minimum vs maximum labels, token path references, and timestamp/duration units.

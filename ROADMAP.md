@@ -22,7 +22,7 @@ Tasks of this repo: 9 done / 23 total. M0 is not in the count.
 
 ## M0: Done
 
-- [x] There are 20 label files, each with a stored interface and a review file. All are drafts.
+- [x] There are 22 label files, each with a stored interface and a review file. All are drafts.
 - [x] There are phrase packs in English, Spanish and French. No person has reviewed them.
 - [x] `npm run check` compares the files with the interfaces.
 
@@ -116,9 +116,9 @@ People check the labels and the words, and the tests cover more cases.
   - Owner: person. Size: small. Depends on: LABELS-1, LABELS-2.
   - Done when: All points in "Done when" of the GitHub issue are complete.
 
-- [ ] **LABELS-24: Review the five new label files**
-  - What: Review the KaleFail tractor, the three Aquarius pools and the Spiko Euro token.
-  - Why: They are drafts. For four of them no public source code was found, so the labels come from the interface only.
+- [ ] **LABELS-24: Review the eight new label files**
+  - What: Review the KaleFail tractor, the three Aquarius pools, the Spiko Euro token, the DeFindex vault, the Blend fee vault and the payment issuer contract.
+  - Why: They are drafts. For five of them no public source code was found, so the labels come from the interface only.
   - Owner: person. Size: medium.
   - Done when: Each file has a reviewer, or its review file says why a review is not possible.
 
@@ -212,3 +212,4 @@ An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LA
 | 2026-12-31 | LABELS-24 | Added five draft label files (KaleFail tractor, three Aquarius pools, Spiko Euro token), one recorded transaction for each, and the texts for `contract_source_failed`, `largest` and `more` in three languages. Their review is the new task LABELS-24 |
 | 2026-12-31 | [CORE-39](https://github.com/stellar-readback/readback-core/blob/main/ROADMAP.md) | CI tests with the branch of a sibling repo when that repo has an open pull request from a branch with the same name |
 | 2026-12-31 | None | Added `scripts/monthly-report.ts` and draft report `reports/2026-12-what-users-sign.md`, added DeFindex vault (`ae3409a4…`) draft label/review/spec/recording + translations, and added `scripts/export-reviewed.ts` + draft `REVIEW_POLICY.md` |
+| 2026-12-31 | LABELS-24 | Added draft label files for the Blend fee vault and a payment issuer contract, and two functions of the DeFindex vault. Corrected the report: it counts the accounts that approve, puts contracts with the same code together, repeats failed requests, and uses 280 ledgers |

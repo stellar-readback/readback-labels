@@ -9,10 +9,10 @@
   "reviewers": [],
   "date": "2026-12-31",
   "source": {
-    "url": "https://github.com/paltalabs/defindex",
+    "url": "https://github.com/paltalabs/defindex/tree/a0fcabfae38f1c7b0c9c2f10ff51d225f8edc2f1/apps/contracts/vault",
     "evidence": {
       "kind": "listed_by_project",
-      "url": "https://github.com/paltalabs/defindex/blob/main/public/mainnet.contracts.json",
+      "url": "https://github.com/paltalabs/defindex/blob/a0fcabfae38f1c7b0c9c2f10ff51d225f8edc2f1/public/mainnet.contracts.json",
       "note": "The project repository lists this Wasm hash as defindex_vault in public/mainnet.contracts.json. The build was not reproduced from source."
     }
   },
@@ -24,6 +24,7 @@
   "no_auth_note": "No function sets `auth`, because the Wasm hash was not reproduced from source and no second person reviewed the authorization paths. A permission for this contract is shown raw.",
   "notes": [
     "Vault contract CCUZC3HC5TH2VCYZFUG57E6IGKPL45YUN2SI3UEYQUBA7RCYHUIZBSFV was observed on mainnet in ledger 66196193 (transaction f682d5025f5b0e9852344f491ea02709a37254872eff08df076cf3fdde07e1d6).",
-    "deposit and withdraw do not pass the underlying asset addresses in their call arguments, so underlying asset amounts are labelled in raw units. Vault shares use the vault contract's own token metadata."
+    "deposit and withdraw do not pass the underlying asset addresses in their call arguments, so underlying asset amounts are labelled in raw units. Vault shares use the vault contract's own token metadata.",
+    "report has no parameters and needs no approval in the source code. lock_fees changes the fee of the vault only if the call has a new fee."
   ]
 }

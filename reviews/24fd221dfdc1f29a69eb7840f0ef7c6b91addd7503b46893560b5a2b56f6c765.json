@@ -1,0 +1,30 @@
+{
+  "wasm_hash": "24fd221dfdc1f29a69eb7840f0ef7c6b91addd7503b46893560b5a2b56f6c765",
+  "name": "Blend fee vault",
+  "network": "mainnet",
+  "contracts": [
+    "CCSPXH3TNN72F5V6N44XT3BMGH6ZO7REUEJOFLFH6AGES2HGCGESW7YF"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-31",
+  "source": {
+    "url": "https://github.com/script3/fee-vault-v2/tree/95a4dee9a01d23ef4cefd95524f568f5d5ab8113",
+    "evidence": {
+      "kind": "not_proven",
+      "url": null,
+      "note": "The interface and its descriptions fit this source code. Nobody made the Wasm from it, and the project does not list this hash."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because there is no proof that the contract on mainnet was made from this source code. A permission for this contract is shown raw.",
+  "notes": [
+    "The call does not contain the token, so the amounts are in raw units.",
+    "withdraw pays at most the full balance of the account, also if the amount in the call is larger.",
+    "claim_rewards has no label: in this source code, the contract does not use the `reward_token` of the call to choose the reward, so a label could mislead."
+  ]
+}

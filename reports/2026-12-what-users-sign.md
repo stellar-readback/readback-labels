@@ -1,55 +1,61 @@
 # What Stellar users sign (2026-12-31)
 
-Draft report. Publishes totals only; no account addresses are included.
+Draft. It has totals only, and no account address.
 
-## Method and sample
+## Method
 
-- Network: mainnet
-- Sampled ledgers (14): `66170273, 66178913, 66187553, 66196193, 66204833, 66213473, 66222113, 66230753, 66239393, 66248033, 66256673, 66265313, 66273953, 66282593`
-- Transactions scanned: 3210
-- Automatic-account rule: an account is grouped as automatic if it signs calls in at least 3 sampled ledgers or signs at least 10 calls in the sample.
-- Limits: sampled ledgers only; RPC gives current contract state (pre-sign mode, no `asOfLedger`); account classification is a heuristic, not proof of identity.
+- Network: mainnet. 280 ledgers, from 66170478 to 66291006. The list is at the end.
+- 63987 transactions. Only successful contract calls are counted.
+- A signer is an account that approves the call. If the call has no approval, it is the account that sends the call.
+- "Automatic": the account signs calls in 3 or more of these ledgers, or 10 or more calls. "Other": all other accounts. An account in "Other" can still be a machine.
+- The result uses the contract code of today, not of the time of the call.
 
-## Summary totals
+## Calls
 
-| Group | Calls | Unique signers | Human signers | Automatic signers | Full | Partial | Not explained |
+| Group | Calls | Signers | Other | Automatic | Explained | In part | Not explained |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| All contract calls | 1106 | 946 | 928 | 18 | 328 (29.7%) | 712 (64.4%) | 66 (6.0%) |
-| Without KALE | 42 | 32 | 28 | 4 | 15 (35.7%) | 3 (7.1%) | 24 (57.1%) |
-| Only KALE | 1064 | 914 | 900 | 14 | 313 (29.4%) | 709 (66.6%) | 42 (3.9%) |
+| All | 21396 | 7412 | 2377 | 5035 | 12589 (58.8%) | 7291 (34.1%) | 1516 (7.1%) |
+| Without KALE | 942 | 300 | 250 | 50 | 340 (36.1%) | 33 (3.5%) | 569 (60.4%) |
+| Only KALE | 20454 | 7112 | 2127 | 4985 | 12249 (59.9%) | 7258 (35.5%) | 947 (4.6%) |
 
-## Signer concentration (without KALE)
+Reasons without KALE: `no_descriptor` 566, `sac_function_not_covered` 3.
 
-- Unique signers: 32
-- Distinct contracts called: 24
-- Contracts covering 50% of unique signers: **5**
-- Contracts covering 80% of unique signers: **16**
+## How many label files are necessary (without KALE)
 
-## Top contracts by unique non-automatic signers (without KALE)
+- 250 signers in "Other" use 73 different contract codes.
+- 4 codes contain 50% of these signers, and 13 codes contain 80%.
+- This is true for this sample only. The accounts of other weeks can use other contracts.
 
-| Rank | Contract | Wasm hash | Label | Human signers | All signers | Calls | Explained | Top functions |
-|---:|---|---|---|---:|---:|---:|---:|---|
-| 1 | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `n/a` | None | 7 | 7 | 7 | 7 | `transfer`, `approve` |
-| 2 | `CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK` | `b369fb31aea7…` | Aquarius router | 3 | 3 | 3 | 3 | `swap_chained`, `swap_split` |
-| 3 | `CA2CFAV4US5TF3MMO6OE3BFTVYNV4G7PIQDCU43CENAGTY36MEQEPHTI` | `e07b80980ad8…` | None | 2 | 2 | 3 | 0 | `set_prices` |
-| 4 | `CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV` | `ea1bcc8e68fd…` | Aquarius concentrated pool | 2 | 2 | 2 | 2 | `swap` |
-| 5 | `CD5D72H4BGH5UNXUOPGCTK4WK5OJFJIK5UQLE4L3JLAPRUQYOACNFAVG` | `d7bd58e8ced0…` | None | 2 | 2 | 2 | 0 | `t` |
-| 6 | `CAQODUH4XNX2NTFVACRMO4UR7MA5RLSZA5ZQTHILQYGYYCFQ3LUATIGM` | `ba2e2579b70b…` | Aquarius pool | 1 | 1 | 1 | 1 | `swap` |
-| 7 | `CASCOPETQOWD345ZXVCIM5MCH5KOX4COKTZQIRGMISR5DHCV5SW5SLMQ` | `54eabcc15174…` | None | 1 | 1 | 1 | 0 | `push_pyth_lazer` |
-| 8 | `CAYEDQP77XRVCJU47XYI23W5JQSHI72Q2SNAO3HVLY7OKB36JQRM2HQ2` | `3078e41dcd71…` | None | 1 | 1 | 1 | 0 | `transfer_to_destination` |
-| 9 | `CBEHSPSGKAEPEDBWW47G3WWU3PGNCWKUXBU47ZVO6Q3G57WCTUZI6L6S` | `f71b356c4800…` | None | 1 | 1 | 1 | 0 | `revoke_signer` |
-| 10 | `CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP` | `83bf0a7fbe15…` | Spiko Euro token (eurSAFO) | 1 | 1 | 1 | 1 | `safe_transfer` |
-| 11 | `CBVLXQ7PP5CCZ6DK2IY6FQFHYXGTR5J3CY74COIZ5VNMRDZLIYDZWBMT` | `ea176d513db5…` | None | 1 | 1 | 1 | 0 | `log_execution` |
-| 12 | `CCEO3LOPBEOXSDFTOG4XF3WW46DA35CVF3NIVXQRQI7SKJDVLV75UG4Q` | `2a32a9cb32f4…` | None | 1 | 1 | 1 | 0 | `gswap` |
-| 13 | `CCM23MFAJHDWUMF3IM3UPUI4ZUFFKX6OWJNJRUKO2W6MUTQNQWWFH7DC` | `7a4e2b964aca…` | None | 1 | 1 | 1 | 0 | `exec` |
-| 14 | `CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A` | `616d95d8dd8f…` | Aquarius stable pool | 1 | 1 | 1 | 1 | `swap` |
-| 15 | `CCUZC3HC5TH2VCYZFUG57E6IGKPL45YUN2SI3UEYQUBA7RCYHUIZBSFV` | `ae3409a4090b…` | DeFindex vault | 1 | 1 | 1 | 1 | `distribute_fees` |
-| 16 | `CDRF6L5VUMRXCAGJJ2OCE33JKUNCMXJGBJLH5GSKVBX7VQLRJOGFYSEZ` | `ba3dd4aa6e20…` | None | 1 | 1 | 1 | 0 | `push_prices` |
-| 17 | `CDUQGX32UCWCRBCV3F2VPRUCV4ATMSZ5VME6JYIDVEUVBCOVJDQIS7FT` | `c4c0d4750e24…` | None | 1 | 1 | 1 | 0 | `report` |
-| 18 | `CDW44DSP5EQBFC2IC5ZIRFC5WIZDMKL34IUFI6FZ6TIE446C6YAT5YTS` | `05a168e4cd48…` | None | 1 | 1 | 1 | 0 | `set_price` |
-| 19 | `CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG` | `f0ccdffc2993…` | None | 0 | 1 | 3 | 0 | `write_prices` |
-| 20 | `CBOQCQTVJARKLART4MQ3GXCA5TVLBD24MIK2KIXQQHURX5AKYGWX6W7U` | `e9fb63faab03…` | None | 0 | 1 | 3 | 0 | `update` |
-| 21 | `CDEXKHTLZ24O7OIKNCUMA6I4KFINHOQQAHZ3RNYUH3THVKAFDLOGAXIS` | `d6cfa312819a…` | None | 0 | 1 | 3 | 0 | `update`, `trade` |
-| 22 | `CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE` | `d735c3395f59…` | None | 0 | 1 | 1 | 0 | `swap_exact_amount_in` |
-| 23 | `CD65EROVLTDU2DWM4ZUJF4NHK4A46DX2UAOGCV7YDFPCSLFYNH57KGIY` | `ba2e2579b70b…` | Aquarius pool | 0 | 1 | 1 | 1 | `swap` |
-| 24 | `CD74JDJIRBMCKPI5LV5C4A7L4NIPCLJ3VOVYILFFXF3TSTALPOLY7CHC` | `ea1bcc8e68fd…` | Aquarius concentrated pool | 0 | 1 | 1 | 1 | `swap` |
+## The codes with the most signers (without KALE)
+
+| # | One contract | Contracts | Wasm | Label | Other signers | All signers | Calls | Explained | Functions |
+|---:|---|---:|---|---|---:|---:|---:|---:|---|
+| 1 | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | 2 | - | Not necessary (Stellar asset) | 61 | 63 | 70 | 67 | `transfer`, `approve`, `decimals` |
+| 2 | `CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP` | 1 | `83bf0a7fbe15…` | Spiko Euro token (eurSAFO) | 30 | 31 | 92 | 92 | `safe_transfer` |
+| 3 | `CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A` | 2 | `616d95d8dd8f…` | Aquarius stable pool | 25 | 28 | 37 | 37 | `swap` |
+| 4 | `CAYEDQP77XRVCJU47XYI23W5JQSHI72Q2SNAO3HVLY7OKB36JQRM2HQ2` | 1 | `3078e41dcd71…` | Payment issuer contract (name not known) | 19 | 20 | 28 | 28 | `transfer_to_destination`, `update_user_velocity` |
+| 5 | `CCSPXH3TNN72F5V6N44XT3BMGH6ZO7REUEJOFLFH6AGES2HGCGESW7YF` | 1 | `24fd221dfdc1…` | Blend fee vault | 15 | 17 | 21 | 21 | `withdraw`, `deposit` |
+| 6 | `CCM3CKJI7BBMZ357644KLAE6NH4D7JQ6MUJHSV4UBRWJY7IMGHBJRNGR` | 7 | `ae3409a4090b…` | DeFindex vault | 10 | 11 | 31 | 31 | `report`, `deposit`, `distribute_fees`, `lock_fees` |
+| 7 | `CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK` | 1 | `b369fb31aea7…` | Aquarius router | 9 | 12 | 23 | 23 | `swap_chained`, `swap_split` |
+| 8 | `CDUQGX32UCWCRBCV3F2VPRUCV4ATMSZ5VME6JYIDVEUVBCOVJDQIS7FT` | 2 | `c4c0d4750e24…` | None | 9 | 9 | 11 | 0 | `report` |
+| 9 | `CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV` | 5 | `ea1bcc8e68fd…` | Aquarius concentrated pool | 6 | 13 | 47 | 44 | `swap`, `deposit_position` |
+| 10 | `CCG5EWFY2KCWWYYEIUMIRG6WSAQFLDR5QE5FMCWY25N36XA5GYTCPQWR` | 3 | `84a88013828d…` | None | 6 | 9 | 130 | 0 | `liquidate_asset`, `publish_statements`, `withdraw_assets`, `create_collateral` |
+| 11 | `CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE` | 5 | `ba2e2579b70b…` | Aquarius pool | 4 | 10 | 20 | 20 | `swap` |
+| 12 | `CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B` | 1 | `131db85e62b0…` | Aquarius swap front | 4 | 4 | 4 | 4 | `swap_chained` |
+| 13 | `CDAW42JDSDEI2DXEPP4E7OAYNCRUA4LGCZHXCJ4BV5WVI4O4P77FO4UV` | 1 | `4dc63eb6f50f…` | None | 4 | 4 | 4 | 0 | `exec` |
+| 14 | `CDDAYXNY6MMA47Q54VSHG2WV445ZUOJ354NOLSFRC7ZUDTD6OTS4A7PE` | 1 | `ffa48577dcaa…` | None | 4 | 4 | 4 | 0 | `current_seed` |
+| 15 | `CCTRZALXT26HD52TSOVQ7LTP7QC5WRZ4QKTLYSMEQ4GVO77AHGDD24LF` | 1 | `ccbade3fd924…` | None | 3 | 3 | 3 | 0 | `claim_withdrawal` |
+| 16 | `CCM5AWFXC3CBQQHLMVHSBSJRWIWSOZ5XZE2CTHFQGUKLCGQ3VLOUUTEC` | 1 | `54a9fb1e87c3…` | None | 2 | 3 | 8 | 0 | `charge_batch`, `withdraw`, `withdraw_revenue` |
+| 17 | `CAOAWPLNVWVHR5TMNLNT2EWXLVXCNUWVFIMV4C7OJWDGCKFI7RTUB5EU` | 1 | `02f4b2291007…` | None | 2 | 2 | 3 | 0 | `refresh_many` |
+| 18 | `CCLWL5NYSV2WJQ3VBU44AMDHEVKEPA45N2QP2LL62O3JVKPGWWAQUVAG` | 1 | `cc74acb56fd0…` | None | 2 | 2 | 3 | 0 | `deposit`, `withdraw` |
+| 19 | `CDF4I3JEH27NNVZUTVAB66CMOYFVP346EH7KF36KLI6NBQCY2DJ5JHBY` | 2 | `49f8f44b212e…` | None | 2 | 2 | 3 | 0 | `set_price` |
+| 20 | `CCFAGINF6GMNNPIHXDIUM6KOSDMTKIU5J67O5Y75MGOJAYVOVHYUP5ZB` | 1 | `2eff6a590f42…` | None | 2 | 2 | 2 | 0 | `execute_order` |
+| 21 | `CA6XIZJXNW7ZTWGSA6VYQDTEUW3ZDAEPMA7YSONIQJZ4CWDIBZ5A2ZRF` | 1 | `5a3865fb7fac…` | None | 2 | 2 | 1 | 0 | `sm` |
+| 22 | `CAMWBJX5K7XDPIEAMPHJZLIP4MF5MWB2SJKAEAFE56L2KE6UZWOTKKGO` | 1 | `aacd255de2b4…` | None | 2 | 2 | 1 | 0 | `execute` |
+| 23 | `CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG` | 1 | `f0ccdffc2993…` | None | 1 | 3 | 90 | 0 | `write_prices` |
+| 24 | `CAG5LRYQ5JVEUI5TEID72EYOVX44TTUJT5BQR2J6J77FH65PCCFAJDDH` | 1 | `4c3db3ebd2d6…` | Soroswap router | 1 | 3 | 4 | 4 | `swap_exact_tokens_for_tokens` |
+| 25 | `CBZL2IH7F6BIDAA3WBNXYKIXSATJGMSW7K5P5MJ6STX5RXN47TZJDF5T` | 1 | `00b1b70550f8…` | None | 1 | 2 | 7 | 0 | `mint_and_forward` |
+
+## Ledgers
+
+66170478, 66170910, 66171342, 66171774, 66172206, 66172638, 66173070, 66173502, 66173934, 66174366, 66174798, 66175230, 66175662, 66176094, 66176526, 66176958, 66177390, 66177822, 66178254, 66178686, 66179118, 66179550, 66179982, 66180414, 66180846, 66181278, 66181710, 66182142, 66182574, 66183006, 66183438, 66183870, 66184302, 66184734, 66185166, 66185598, 66186030, 66186462, 66186894, 66187326, 66187758, 66188190, 66188622, 66189054, 66189486, 66189918, 66190350, 66190782, 66191214, 66191646, 66192078, 66192510, 66192942, 66193374, 66193806, 66194238, 66194670, 66195102, 66195534, 66195966, 66196398, 66196830, 66197262, 66197694, 66198126, 66198558, 66198990, 66199422, 66199854, 66200286, 66200718, 66201150, 66201582, 66202014, 66202446, 66202878, 66203310, 66203742, 66204174, 66204606, 66205038, 66205470, 66205902, 66206334, 66206766, 66207198, 66207630, 66208062, 66208494, 66208926, 66209358, 66209790, 66210222, 66210654, 66211086, 66211518, 66211950, 66212382, 66212814, 66213246, 66213678, 66214110, 66214542, 66214974, 66215406, 66215838, 66216270, 66216702, 66217134, 66217566, 66217998, 66218430, 66218862, 66219294, 66219726, 66220158, 66220590, 66221022, 66221454, 66221886, 66222318, 66222750, 66223182, 66223614, 66224046, 66224478, 66224910, 66225342, 66225774, 66226206, 66226638, 66227070, 66227502, 66227934, 66228366, 66228798, 66229230, 66229662, 66230094, 66230526, 66230958, 66231390, 66231822, 66232254, 66232686, 66233118, 66233550, 66233982, 66234414, 66234846, 66235278, 66235710, 66236142, 66236574, 66237006, 66237438, 66237870, 66238302, 66238734, 66239166, 66239598, 66240030, 66240462, 66240894, 66241326, 66241758, 66242190, 66242622, 66243054, 66243486, 66243918, 66244350, 66244782, 66245214, 66245646, 66246078, 66246510, 66246942, 66247374, 66247806, 66248238, 66248670, 66249102, 66249534, 66249966, 66250398, 66250830, 66251262, 66251694, 66252126, 66252558, 66252990, 66253422, 66253854, 66254286, 66254718, 66255150, 66255582, 66256014, 66256446, 66256878, 66257310, 66257742, 66258174, 66258606, 66259038, 66259470, 66259902, 66260334, 66260766, 66261198, 66261630, 66262062, 66262494, 66262926, 66263358, 66263790, 66264222, 66264654, 66265086, 66265518, 66265950, 66266382, 66266814, 66267246, 66267678, 66268110, 66268542, 66268974, 66269406, 66269838, 66270270, 66270702, 66271134, 66271566, 66271998, 66272430, 66272862, 66273294, 66273726, 66274158, 66274590, 66275022, 66275454, 66275886, 66276318, 66276750, 66277182, 66277614, 66278046, 66278478, 66278910, 66279342, 66279774, 66280206, 66280638, 66281070, 66281502, 66281934, 66282366, 66282798, 66283230, 66283662, 66284094, 66284526, 66284958, 66285390, 66285822, 66286254, 66286686, 66287118, 66287550, 66287982, 66288414, 66288846, 66289278, 66289710, 66290142, 66290574, 66291006

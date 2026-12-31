@@ -137,6 +137,29 @@
     "Unpause a vault strategy": {
       "title": "Reprendre une stratégie du coffre",
       "sentence": "Reprendre la stratégie {Strategy} dans le coffre (demandé par {Account})"
+    },
+    "Take tokens from an account": {
+      "title": "Prélever des jetons sur un compte",
+      "sentence": "Prélever {Amount} sur {Pays from} et l’envoyer à {Recipient}"
+    },
+    "Change spending limits": {
+      "title": "Modifier les limites de dépenses",
+      "sentence": "Modifier les limites de dépenses de {Account} : jusqu’à {Limit for each period} en {Period}, et jusqu’à {Limit for each payment} par paiement"
+    },
+    "Deposit into a lending vault": {
+      "title": "Déposer dans un coffre de prêt",
+      "sentence": "Déposer {Tokens (raw units)} unités brutes d’un jeton dans un coffre de prêt pour {Account}"
+    },
+    "Withdraw from a lending vault": {
+      "title": "Retirer d’un coffre de prêt",
+      "sentence": "Retirer jusqu’à {Max. tokens (raw units)} unités brutes d’un jeton d’un coffre de prêt pour {Account}"
+    },
+    "Update a vault report": {
+      "title": "Mettre à jour le rapport d’un coffre",
+      "sentence": "Mettre à jour les gains et pertes enregistrés par un coffre"
+    },
+    "Lock vault fees": {
+      "title": "Bloquer les frais d’un coffre"
     }
   },
   "labels": {
@@ -242,7 +265,16 @@
     "Min. token 1 (raw units)": "Min. du jeton 1 (unités brutes)",
     "Min. token 2 (raw units)": "Min. du jeton 2 (unités brutes)",
     "Min. token 3 (raw units)": "Min. du jeton 3 (unités brutes)",
-    "Min. token 4 (raw units)": "Min. du jeton 4 (unités brutes)"
+    "Min. token 4 (raw units)": "Min. du jeton 4 (unités brutes)",
+    "Requested by": "Demandé par",
+    "Issuer ID": "ID de l’émetteur",
+    "Payment ID": "ID du paiement",
+    "Limit for each period": "Limite par période",
+    "Period": "Période",
+    "Limit for each payment": "Limite par paiement",
+    "Max. tokens (raw units)": "Max. de jetons (unités brutes)",
+    "New vault fee (basis points)": "Nouveaux frais du coffre (points de base)",
+    "Token": "Jeton"
   },
   "reasons": {
     "no_descriptor": "Aucun fichier d’étiquettes ne décrit cet appel. Seul l’appel brut est affiché.",

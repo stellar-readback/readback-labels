@@ -21,7 +21,7 @@ Each label file has a review file that says where the evidence is. **All files a
 | `tokens.json` | Some known tokens, with a public source for each one |
 | `schema/` | The format of each file |
 
-There are 19 label files. In 9 of them, some functions have an `auth` statement, because the source code was read and there is evidence that the contract on the network was made from it. For 8 files (six from Aquarius, the SolvBTC tokens and the Spiko Euro token), no public source code was found. Those have labels but no `auth`, so Readback shows their permissions raw. The KaleFail tractor has public source code, but it asks for no approval, so it also has no `auth`.
+There are 22 label files. In 9 of them, some functions have an `auth` statement, because the source code was read and there is evidence that the contract on the network was made from it. For 9 files (six from Aquarius, the SolvBTC tokens, the Spiko Euro token and a payment contract), no public source code was found. Those have labels but no `auth`, so Readback shows their permissions raw. The DeFindex vault and the Blend fee vault have public source code, but nobody made the Wasm from it, so they also have no `auth`. The KaleFail tractor has public source code, but it asks for no approval, so it also has no `auth`.
 
 For Circle, the source code was read, but there is no proof that the contract on the network was made from that code. Thus this file also has no `auth`. For KALE, a build of the public source gives the exact contract on the network. The review file has the steps, so you can repeat it.
 

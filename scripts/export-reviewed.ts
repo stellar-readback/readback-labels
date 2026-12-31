@@ -1,4 +1,4 @@
-// Exports only human-reviewed label files (local issue 6). Strictly refuses drafts.
+// Exports only label files that a person reviewed. It refuses drafts.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -64,6 +64,9 @@ export function exportReviewed(repoRoot: string, requestedHashes?: readonly stri
     const parsed = parseDescriptor(descriptorText);
     if (!parsed.ok) {
       throw new Error(`Refused invalid descriptor ${hash}: ${parsed.errors[0]?.message ?? "parse error"}`);
+    }
+    if (review.wasm_hash !== hash || !parsed.document.wasm_hashes.includes(hash)) {
+      throw new Error(`Refused ${hash}: the review or the descriptor is for a different Wasm.`);
     }
     const entries = spec.entries.map((e) => xdr.ScSpecEntry.fromXdr(e, "base64") as xdr.ScSpecEntry);
     const validated = validateDescriptor(parsed.document, entries);

@@ -1,4 +1,4 @@
-// Tests scripts/monthly-report.ts (local issues 4 and 5).
+// Tests scripts/monthly-report.ts.
 import { describe, expect, it } from "vitest";
 import { formatMonthlyReport, type SampleInput, summarizeSample } from "../../scripts/monthly-report.ts";
 
@@ -18,13 +18,13 @@ const SAMPLE: SampleInput = {
   transactionsScanned: 10,
   calls: [
     // Human signers on CONTRACT_1 (labelled) and CONTRACT_2 (unlabelled)
-    { ledger: 100, txHash: "a".repeat(64), signer: HUMAN_A, contract: CONTRACT_1, wasmHash: "1".repeat(64), functionName: "submit", described: true, full: true, reason: null, isKale: false },
-    { ledger: 200, txHash: "b".repeat(64), signer: HUMAN_B, contract: CONTRACT_1, wasmHash: "1".repeat(64), functionName: "submit", described: true, full: false, reason: null, isKale: false },
-    { ledger: 200, txHash: "c".repeat(64), signer: HUMAN_C, contract: CONTRACT_2, wasmHash: "2".repeat(64), functionName: "swap", described: false, full: false, reason: "no_descriptor", isKale: false },
+    { ledger: 100, txHash: "a".repeat(64), signers: [HUMAN_A], contract: CONTRACT_1, wasmHash: "1".repeat(64), builtIn: false, functionName: "submit", described: true, full: true, reason: null, isKale: false },
+    { ledger: 200, txHash: "b".repeat(64), signers: [HUMAN_B], contract: CONTRACT_1, wasmHash: "1".repeat(64), builtIn: false, functionName: "submit", described: true, full: false, reason: null, isKale: false },
+    { ledger: 200, txHash: "c".repeat(64), signers: [HUMAN_C], contract: CONTRACT_2, wasmHash: "2".repeat(64), builtIn: false, functionName: "swap", described: false, full: false, reason: "no_descriptor", isKale: false },
     // Automatic account signing in 3 distinct sampled ledgers (hits minDistinctLedgers = 3)
-    { ledger: 100, txHash: "d".repeat(64), signer: BOT_X, contract: CONTRACT_2, wasmHash: "2".repeat(64), functionName: "swap", described: false, full: false, reason: "no_descriptor", isKale: false },
-    { ledger: 200, txHash: "e".repeat(64), signer: BOT_X, contract: CONTRACT_2, wasmHash: "2".repeat(64), functionName: "swap", described: false, full: false, reason: "no_descriptor", isKale: false },
-    { ledger: 300, txHash: "f".repeat(64), signer: BOT_X, contract: CONTRACT_KALE, wasmHash: "3".repeat(64), functionName: "plant", described: true, full: true, reason: null, isKale: true },
+    { ledger: 100, txHash: "d".repeat(64), signers: [BOT_X], contract: CONTRACT_2, wasmHash: "2".repeat(64), builtIn: false, functionName: "swap", described: false, full: false, reason: "no_descriptor", isKale: false },
+    { ledger: 200, txHash: "e".repeat(64), signers: [BOT_X], contract: CONTRACT_2, wasmHash: "2".repeat(64), builtIn: false, functionName: "swap", described: false, full: false, reason: "no_descriptor", isKale: false },
+    { ledger: 300, txHash: "f".repeat(64), signers: [BOT_X], contract: CONTRACT_KALE, wasmHash: "3".repeat(64), builtIn: false, functionName: "plant", described: true, full: true, reason: null, isKale: true },
   ],
 };
 
@@ -43,7 +43,7 @@ describe("monthly-report", () => {
 
     expect(report.all.calls).toBe(6);
     expect(report.all.uniqueSigners).toBe(4);
-    expect(report.all.humanSigners).toBe(3);
+    expect(report.all.otherSigners).toBe(3);
     expect(report.all.automaticSigners).toBe(1);
 
     expect(report.withoutKale.calls).toBe(5);
@@ -57,9 +57,25 @@ describe("monthly-report", () => {
     // CONTRACT_1 has 2 human signers (HUMAN_A, HUMAN_B) > CONTRACT_2 (1 human signer HUMAN_C + 1 bot)
     expect(report.topContractsWithoutKale[0]?.contract).toBe(CONTRACT_1);
     expect(report.topContractsWithoutKale[0]?.labelName).toBe("Blend lending pool v2");
-    expect(report.signerCoverageWithoutKale.totalUniqueSigners).toBe(4);
-    expect(report.signerCoverageWithoutKale.contractsFor50Pct).toBe(1);
-    expect(report.signerCoverageWithoutKale.contractsFor80Pct).toBe(2);
+    expect(report.signerCoverageWithoutKale.signers).toBe(3);
+    expect(report.signerCoverageWithoutKale.codesFor50Pct).toBe(1);
+    expect(report.signerCoverageWithoutKale.codesFor80Pct).toBe(2);
+  });
+
+  it("puts contracts with the same code in one row, and does not count a relayer as the signer", () => {
+    const first = SAMPLE.calls[0];
+    if (!first) throw new Error("no call");
+    const other = { ...first, contract: CONTRACT_2, signers: [HUMAN_B] };
+    const { topContractsWithoutKale: rows } = summarizeSample({ ...SAMPLE, calls: [first, other] });
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ contracts: 2, otherSigners: 2, calls: 2 });
+  });
+
+  it("makes no conclusion from a small sample", () => {
+    const text = formatMonthlyReport(summarizeSample(SAMPLE));
+    expect(text).toContain("too small for a conclusion");
+    expect(text).not.toContain("80%");
+    expect(text).not.toMatch(/human/i);
   });
 
   it("never publishes any account address in the report output", () => {

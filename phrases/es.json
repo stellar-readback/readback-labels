@@ -137,6 +137,29 @@
     "Unpause a vault strategy": {
       "title": "Reanudar una estrategia de la bóveda",
       "sentence": "Reanudar la estrategia {Strategy} en la bóveda (solicitado por {Account})"
+    },
+    "Take tokens from an account": {
+      "title": "Tomar tokens de una cuenta",
+      "sentence": "Tomar {Amount} de {Pays from} y enviarlo a {Recipient}"
+    },
+    "Change spending limits": {
+      "title": "Cambiar los límites de gasto",
+      "sentence": "Cambiar los límites de gasto de {Account}: hasta {Limit for each period} en {Period}, y hasta {Limit for each payment} en un pago"
+    },
+    "Deposit into a lending vault": {
+      "title": "Depositar en una bóveda de préstamos",
+      "sentence": "Depositar {Tokens (raw units)} unidades sin escala de un token en una bóveda de préstamos para {Account}"
+    },
+    "Withdraw from a lending vault": {
+      "title": "Retirar de una bóveda de préstamos",
+      "sentence": "Retirar hasta {Max. tokens (raw units)} unidades sin escala de un token de una bóveda de préstamos para {Account}"
+    },
+    "Update a vault report": {
+      "title": "Actualizar el informe de una bóveda",
+      "sentence": "Actualizar las ganancias y pérdidas que registra una bóveda"
+    },
+    "Lock vault fees": {
+      "title": "Bloquear las comisiones de una bóveda"
     }
   },
   "labels": {
@@ -242,7 +265,16 @@
     "Min. token 1 (raw units)": "Mín. del token 1 (unidades sin escala)",
     "Min. token 2 (raw units)": "Mín. del token 2 (unidades sin escala)",
     "Min. token 3 (raw units)": "Mín. del token 3 (unidades sin escala)",
-    "Min. token 4 (raw units)": "Mín. del token 4 (unidades sin escala)"
+    "Min. token 4 (raw units)": "Mín. del token 4 (unidades sin escala)",
+    "Requested by": "Solicitado por",
+    "Issuer ID": "ID del emisor",
+    "Payment ID": "ID del pago",
+    "Limit for each period": "Límite por período",
+    "Period": "Período",
+    "Limit for each payment": "Límite por pago",
+    "Max. tokens (raw units)": "Máx. de tokens (unidades sin escala)",
+    "New vault fee (basis points)": "Nueva comisión de la bóveda (puntos básicos)",
+    "Token": "Token"
   },
   "reasons": {
     "no_descriptor": "Ningún archivo de etiquetas describe esta llamada. Solo se muestra la llamada original.",

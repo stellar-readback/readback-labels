@@ -1,4 +1,4 @@
-// Tests scripts/export-reviewed.ts (local issue 6).
+// Tests scripts/export-reviewed.ts.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -30,6 +30,14 @@ describe("export-reviewed", () => {
     writeFileSync(reviewPath, JSON.stringify(review, null, 2));
 
     expect(() => exportReviewed(dir)).toThrow(/reviewers list is empty/);
+  });
+
+  it("refuses a review that is for a different Wasm", () => {
+    const dir = copyRepo();
+    const reviewPath = join(dir, "reviews", FIRST);
+    const review = { ...JSON.parse(readFileSync(reviewPath, "utf8")) as Review, status: "reviewed", reviewers: ["alice-reviewer"], wasm_hash: "0".repeat(64) };
+    writeFileSync(reviewPath, JSON.stringify(review));
+    expect(() => exportReviewed(dir)).toThrow(/different Wasm/);
   });
 
   it("exports a valid reviewed file and still omits remaining drafts", () => {

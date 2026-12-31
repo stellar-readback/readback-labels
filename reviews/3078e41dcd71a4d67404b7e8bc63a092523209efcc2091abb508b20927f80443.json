@@ -1,0 +1,29 @@
+{
+  "wasm_hash": "3078e41dcd71a4d67404b7e8bc63a092523209efcc2091abb508b20927f80443",
+  "name": "Payment issuer contract (name not known)",
+  "network": "mainnet",
+  "contracts": [
+    "CAYEDQP77XRVCJU47XYI23W5JQSHI72Q2SNAO3HVLY7OKB36JQRM2HQ2"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-31",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "The source code was not found in public. The labels come from the contract interface and from the descriptions in it."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because nobody read the source code. A permission for this contract is shown raw.",
+  "notes": [
+    "The interface says that an approved \"debitor\" signs transfer_to_destination, and that the tokens come from `account`. Thus the account that pays is not the account that signs this call.",
+    "The interface says that the manager of the issuer sets the limits in update_user_velocity."
+  ]
+}

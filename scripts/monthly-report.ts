@@ -1,4 +1,4 @@
-// Deterministic monthly/multi-day report: "What Stellar users sign" (local issues 4 & 5).
+// A report from a sample of mainnet ledgers: "What Stellar users sign".
 // Outputs totals and contract rankings ONLY. Never publishes account addresses.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -12,9 +12,12 @@ import { list, read, type Review } from "./data.ts";
 export interface SampleCall {
   ledger: number;
   txHash: string;
-  signer: string;
+  /** The accounts that approve the call. If the call has no approval, the account that sends it. */
+  signers: string[];
   contract: string;
   wasmHash: string | null;
+  /** A Stellar asset contract. It has no Wasm and needs no label file. */
+  builtIn: boolean;
   functionName: string;
   described: boolean;
   full: boolean;
@@ -45,9 +48,9 @@ export const DEFAULT_BOT_RULE: BotRule = {
 export interface GroupSummary {
   calls: number;
   uniqueSigners: number;
-  humanSigners: number;
+  otherSigners: number;
   automaticSigners: number;
-  humanCalls: number;
+  otherCalls: number;
   automaticCalls: number;
   full: number;
   partial: number;
@@ -56,22 +59,27 @@ export interface GroupSummary {
 }
 
 export interface ContractRank {
+  /** One contract with this code. */
   contract: string;
+  /** The number of contracts with this code in the sample. */
+  contracts: number;
+  builtIn: boolean;
   wasmHash: string | null;
   labelName: string | null;
   calls: number;
   uniqueSigners: number;
-  humanSigners: number;
+  otherSigners: number;
   explainedCalls: number;
   topFunctions: string[];
   sampleTxHash: string;
 }
 
 export interface SignerCoverage {
-  totalUniqueSigners: number;
-  totalContracts: number;
-  contractsFor50Pct: number;
-  contractsFor80Pct: number;
+  /** Signers that do not look automatic. */
+  signers: number;
+  codes: number;
+  codesFor50Pct: number;
+  codesFor80Pct: number;
 }
 
 export interface MonthlyReport {
@@ -87,19 +95,19 @@ export interface MonthlyReport {
   topContractsWithoutKale: ContractRank[];
 }
 
-const KALE_NAMES = /\bkale\b/i;
+/** Below this number, one signer more or less changes the shares too much. */
+const MIN_SIGNERS = 200;
+const KALE_NAMES = /kale/i;
 
 function classifyAutomaticSigners(calls: readonly SampleCall[], rule: BotRule): Set<string> {
   const counts = new Map<string, number>();
   const ledgersBySigner = new Map<string, Set<number>>();
   for (const call of calls) {
-    counts.set(call.signer, (counts.get(call.signer) ?? 0) + 1);
-    let set = ledgersBySigner.get(call.signer);
-    if (!set) {
-      set = new Set<number>();
-      ledgersBySigner.set(call.signer, set);
+    for (const signer of call.signers) {
+      counts.set(signer, (counts.get(signer) ?? 0) + 1);
+      const ledgers = ledgersBySigner.get(signer) ?? new Set<number>();
+      ledgersBySigner.set(signer, ledgers.add(call.ledger));
     }
-    set.add(call.ledger);
   }
   const automatic = new Set<string>();
   for (const [signer, count] of counts) {
@@ -113,9 +121,9 @@ function classifyAutomaticSigners(calls: readonly SampleCall[], rule: BotRule): 
 
 function summarizeGroup(calls: readonly SampleCall[], automatic: ReadonlySet<string>): GroupSummary {
   const signers = new Set<string>();
-  const humanSigners = new Set<string>();
+  const otherSigners = new Set<string>();
   const autoSigners = new Set<string>();
-  let humanCalls = 0;
+  let otherCalls = 0;
   let automaticCalls = 0;
   let full = 0;
   let partial = 0;
@@ -123,14 +131,12 @@ function summarizeGroup(calls: readonly SampleCall[], automatic: ReadonlySet<str
   const reasons: Record<string, number> = {};
 
   for (const call of calls) {
-    signers.add(call.signer);
-    if (automatic.has(call.signer)) {
-      autoSigners.add(call.signer);
-      automaticCalls++;
-    } else {
-      humanSigners.add(call.signer);
-      humanCalls++;
+    for (const signer of call.signers) {
+      signers.add(signer);
+      (automatic.has(signer) ? autoSigners : otherSigners).add(signer);
     }
+    if (call.signers.every((signer) => automatic.has(signer))) automaticCalls++;
+    else otherCalls++;
     if (call.described) {
       if (call.full) full++;
       else partial++;
@@ -144,9 +150,9 @@ function summarizeGroup(calls: readonly SampleCall[], automatic: ReadonlySet<str
   return {
     calls: calls.length,
     uniqueSigners: signers.size,
-    humanSigners: humanSigners.size,
+    otherSigners: otherSigners.size,
     automaticSigners: autoSigners.size,
-    humanCalls,
+    otherCalls,
     automaticCalls,
     full,
     partial,
@@ -160,86 +166,55 @@ function rankContracts(
   automatic: ReadonlySet<string>,
   labelNames: ReadonlyMap<string, string>,
 ): { coverage: SignerCoverage; ranked: ContractRank[] } {
-  const byContract = new Map<string, {
-    contract: string;
-    wasmHash: string | null;
-    calls: number;
+  // One label file is for one Wasm, so contracts with the same code are one row.
+  interface Row extends Omit<ContractRank, "labelName" | "uniqueSigners" | "otherSigners" | "topFunctions" | "contracts"> {
+    contracts: Set<string>;
     signers: Set<string>;
-    humanSigners: Set<string>;
-    explainedCalls: number;
     fnCounts: Map<string, number>;
-    sampleTxHash: string;
-  }>();
-
-  const allSigners = new Set<string>();
+  }
+  const rows = new Map<string, Row>();
   for (const call of calls) {
-    allSigners.add(call.signer);
-    let bucket = byContract.get(call.contract);
-    if (!bucket) {
-      bucket = {
-        contract: call.contract,
-        wasmHash: call.wasmHash,
-        calls: 0,
-        signers: new Set<string>(),
-        humanSigners: new Set<string>(),
-        explainedCalls: 0,
-        fnCounts: new Map<string, number>(),
-        sampleTxHash: call.txHash,
-      };
-      byContract.set(call.contract, bucket);
-    }
-    if (bucket.wasmHash === null && call.wasmHash !== null) bucket.wasmHash = call.wasmHash;
-    bucket.calls++;
-    bucket.signers.add(call.signer);
-    if (!automatic.has(call.signer)) bucket.humanSigners.add(call.signer);
-    if (call.described) bucket.explainedCalls++;
-    bucket.fnCounts.set(call.functionName, (bucket.fnCounts.get(call.functionName) ?? 0) + 1);
+    const key = call.builtIn ? "built-in" : (call.wasmHash ?? call.contract);
+    const row = rows.get(key) ?? {
+      contract: call.contract, wasmHash: call.wasmHash, builtIn: call.builtIn, calls: 0, explainedCalls: 0,
+      sampleTxHash: call.txHash, contracts: new Set<string>(), signers: new Set<string>(), fnCounts: new Map<string, number>(),
+    };
+    rows.set(key, row);
+    row.calls++;
+    row.contracts.add(call.contract);
+    for (const signer of call.signers) row.signers.add(signer);
+    if (call.described) row.explainedCalls++;
+    row.fnCounts.set(call.functionName, (row.fnCounts.get(call.functionName) ?? 0) + 1);
   }
+  const others = (row: Row): string[] => [...row.signers].filter((signer) => !automatic.has(signer));
+  const sorted = [...rows.values()].sort((a, b) =>
+    others(b).length - others(a).length || b.signers.size - a.signers.size || b.calls - a.calls || a.contract.localeCompare(b.contract));
 
-  const ranked = [...byContract.values()]
-    .sort((a, b) =>
-      b.humanSigners.size - a.humanSigners.size
-      || b.signers.size - a.signers.size
-      || b.calls - a.calls
-      || a.contract.localeCompare(b.contract))
-    .map((entry): ContractRank => ({
-      contract: entry.contract,
-      wasmHash: entry.wasmHash,
-      labelName: entry.wasmHash ? (labelNames.get(entry.wasmHash) ?? null) : null,
-      calls: entry.calls,
-      uniqueSigners: entry.signers.size,
-      humanSigners: entry.humanSigners.size,
-      explainedCalls: entry.explainedCalls,
-      topFunctions: [...entry.fnCounts.entries()]
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-        .slice(0, 4)
-        .map(([fn]) => fn),
-      sampleTxHash: entry.sampleTxHash,
-    }));
+  const ranked = sorted.map((row): ContractRank => ({
+    contract: row.contract,
+    contracts: row.contracts.size,
+    wasmHash: row.wasmHash,
+    builtIn: row.builtIn,
+    labelName: row.wasmHash ? (labelNames.get(row.wasmHash) ?? null) : null,
+    calls: row.calls,
+    uniqueSigners: row.signers.size,
+    otherSigners: others(row).length,
+    explainedCalls: row.explainedCalls,
+    topFunctions: [...row.fnCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4).map(([fn]) => fn),
+    sampleTxHash: row.sampleTxHash,
+  }));
 
-  // Compute greedy set-cover count of contracts covering 50% and 80% of all unique signers in this subset.
-  const totalUniqueSigners = allSigners.size;
+  // In the order of the table: how many rows contain 50% and 80% of the signers that do not look automatic.
+  const total = new Set(sorted.flatMap(others)).size;
   const covered = new Set<string>();
-  let contractsFor50Pct = 0;
-  let contractsFor80Pct = 0;
-  for (const [index, entry] of ranked.entries()) {
-    const raw = byContract.get(entry.contract);
-    if (raw) for (const s of raw.signers) covered.add(s);
-    if (totalUniqueSigners > 0) {
-      if (contractsFor50Pct === 0 && covered.size * 2 >= totalUniqueSigners) contractsFor50Pct = index + 1;
-      if (contractsFor80Pct === 0 && covered.size * 5 >= totalUniqueSigners * 4) contractsFor80Pct = index + 1;
-    }
+  let codesFor50Pct = 0;
+  let codesFor80Pct = 0;
+  for (const [index, row] of sorted.entries()) {
+    for (const signer of others(row)) covered.add(signer);
+    if (codesFor50Pct === 0 && total > 0 && covered.size * 2 >= total) codesFor50Pct = index + 1;
+    if (codesFor80Pct === 0 && total > 0 && covered.size * 5 >= total * 4) codesFor80Pct = index + 1;
   }
-
-  return {
-    coverage: {
-      totalUniqueSigners,
-      totalContracts: ranked.length,
-      contractsFor50Pct,
-      contractsFor80Pct,
-    },
-    ranked,
-  };
+  return { coverage: { signers: total, codes: ranked.length, codesFor50Pct, codesFor80Pct }, ranked };
 }
 
 /** Deterministic summary from a recorded ledger sample. Never includes account addresses. */
@@ -275,50 +250,69 @@ export function formatMonthlyReport(report: MonthlyReport, topLimit = 25): strin
   const lines: string[] = [
     `# What Stellar users sign (${report.generatedAt.slice(0, 10)})`,
     "",
-    "Draft report. Publishes totals only; no account addresses are included.",
+    "Draft. It has totals only, and no account address.",
     "",
-    "## Method and sample",
+    "## Method",
     "",
-    `- Network: ${report.network}`,
-    `- Sampled ledgers (${report.ledgers.length}): \`${report.ledgers.join(", ")}\``,
-    `- Transactions scanned: ${report.transactionsScanned}`,
-    `- Automatic-account rule: an account is grouped as automatic if it signs calls in at least ${report.botRule.minDistinctLedgers} sampled ledgers or signs at least ${report.botRule.minCalls} calls in the sample.`,
-    "- Limits: sampled ledgers only; RPC gives current contract state (pre-sign mode, no `asOfLedger`); account classification is a heuristic, not proof of identity.",
+    `- Network: ${report.network}. ${report.ledgers.length} ledgers, from ${report.ledgers[0]} to ${report.ledgers.at(-1)}. The list is at the end.`,
+    `- ${report.transactionsScanned} transactions. Only successful contract calls are counted.`,
+    "- A signer is an account that approves the call. If the call has no approval, it is the account that sends the call.",
+    `- "Automatic": the account signs calls in ${report.botRule.minDistinctLedgers} or more of these ledgers, or ${report.botRule.minCalls} or more calls. "Other": all other accounts. An account in "Other" can still be a machine.`,
+    "- The result uses the contract code of today, not of the time of the call.",
     "",
-    "## Summary totals",
+    "## Calls",
     "",
-    "| Group | Calls | Unique signers | Human signers | Automatic signers | Full | Partial | Not explained |",
+    "| Group | Calls | Signers | Other | Automatic | Explained | In part | Not explained |",
     "|---|---:|---:|---:|---:|---:|---:|---:|",
   ];
 
   const row = (name: string, g: GroupSummary): string =>
-    `| ${name} | ${g.calls} | ${g.uniqueSigners} | ${g.humanSigners} | ${g.automaticSigners} | ${g.full} (${pct(g.full, g.calls)}) | ${g.partial} (${pct(g.partial, g.calls)}) | ${g.notExplained} (${pct(g.notExplained, g.calls)}) |`;
+    `| ${name} | ${g.calls} | ${g.uniqueSigners} | ${g.otherSigners} | ${g.automaticSigners} | ${g.full} (${pct(g.full, g.calls)}) | ${g.partial} (${pct(g.partial, g.calls)}) | ${g.notExplained} (${pct(g.notExplained, g.calls)}) |`;
+  const { signers, codes, codesFor50Pct, codesFor80Pct } = report.signerCoverageWithoutKale;
 
   lines.push(
-    row("All contract calls", report.all),
+    row("All", report.all),
     row("Without KALE", report.withoutKale),
     row("Only KALE", report.onlyKale),
     "",
-    "## Signer concentration (without KALE)",
+    `Reasons without KALE: ${Object.entries(report.withoutKale.reasons).map(([reason, count]) => `\`${reason}\` ${count}`).join(", ") || "none"}.`,
     "",
-    `- Unique signers: ${report.signerCoverageWithoutKale.totalUniqueSigners}`,
-    `- Distinct contracts called: ${report.signerCoverageWithoutKale.totalContracts}`,
-    `- Contracts covering 50% of unique signers: **${report.signerCoverageWithoutKale.contractsFor50Pct}**`,
-    `- Contracts covering 80% of unique signers: **${report.signerCoverageWithoutKale.contractsFor80Pct}**`,
+    "## How many label files are necessary (without KALE)",
     "",
-    "## Top contracts by unique non-automatic signers (without KALE)",
+    `- ${signers} signers in "Other" use ${codes} different contract codes.`,
+    ...(signers < MIN_SIGNERS
+      ? [`- This is fewer than ${MIN_SIGNERS} signers, so the sample is too small for a conclusion.`]
+      : [
+        `- ${codesFor50Pct} codes contain 50% of these signers, and ${codesFor80Pct} codes contain 80%.`,
+        "- This is true for this sample only. The accounts of other weeks can use other contracts.",
+      ]),
     "",
-    "| Rank | Contract | Wasm hash | Label | Human signers | All signers | Calls | Explained | Top functions |",
-    "|---:|---|---|---|---:|---:|---:|---:|---|",
+    `## The codes with the most signers (without KALE)`,
+    "",
+    "| # | One contract | Contracts | Wasm | Label | Other signers | All signers | Calls | Explained | Functions |",
+    "|---:|---|---:|---|---|---:|---:|---:|---:|---|",
   );
 
   for (const [index, item] of report.topContractsWithoutKale.slice(0, topLimit).entries()) {
+    const label = item.builtIn ? "Not necessary (Stellar asset)" : (item.labelName ?? "None");
     lines.push(
-      `| ${index + 1} | \`${item.contract}\` | \`${item.wasmHash ? `${item.wasmHash.slice(0, 12)}…` : "n/a"}\` | ${item.labelName ?? "None"} | ${item.humanSigners} | ${item.uniqueSigners} | ${item.calls} | ${item.explainedCalls} | ${item.topFunctions.map((f) => `\`${f}\``).join(", ")} |`,
+      `| ${index + 1} | \`${item.contract}\` | ${item.contracts} | ${item.wasmHash ? `\`${item.wasmHash.slice(0, 12)}…\`` : "-"} | ${label} | ${item.otherSigners} | ${item.uniqueSigners} | ${item.calls} | ${item.explainedCalls} | ${item.topFunctions.map((f) => `\`${f}\``).join(", ")} |`,
     );
   }
+  lines.push("", "## Ledgers", "", report.ledgers.join(", "));
   lines.push("");
   return lines.join("\n");
+}
+
+async function withRetry<T>(request: () => Promise<T>, tries = 4): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await request();
+    } catch (error) {
+      if (attempt === tries) throw error;
+      await new Promise((done) => setTimeout(done, 500 * 2 ** attempt));
+    }
+  }
 }
 
 /** Collects real mainnet transactions across `ledgers` from Horizon + Soroban RPC. */
@@ -342,15 +336,23 @@ async function collectLiveSample(ledgers: number[], rpcUrl: string, horizonUrl: 
   }
 
   const baseResolver = createRpcResolver({ rpcUrl, networkPassphrase });
+  // The resolver gives a network failure as a result, not as an error. Without this, a failure looks like a missing label.
+  const readContract = async (id: string) => {
+    const info = await baseResolver.contract(id);
+    if (info.kind === "unresolved" && info.reason === "contract_source_failed") throw new Error(`The network did not give the code of ${id}`);
+    return info;
+  };
   const contractInfoCache = new Map<string, Promise<Awaited<ReturnType<typeof baseResolver.contract>>>>();
   const wasmByContract = new Map<string, string | null>();
+  const builtIn = new Set<string>();
   const tokenCache = new Map<string, Promise<Awaited<ReturnType<typeof baseResolver.token>>>>();
 
   const cachedContract = (id: string) => {
     let p = contractInfoCache.get(id);
     if (!p) {
-      p = baseResolver.contract(id).then((info) => {
+      p = withRetry(() => readContract(id), 7).then((info) => {
         wasmByContract.set(id, info.kind === "wasm" ? info.wasmHash : null);
+        if (info.kind === "stellar_asset") builtIn.add(id);
         return info;
       });
       contractInfoCache.set(id, p);
@@ -360,7 +362,7 @@ async function collectLiveSample(ledgers: number[], rpcUrl: string, horizonUrl: 
   const cachedToken = (id: string) => {
     let p = tokenCache.get(id);
     if (!p) {
-      p = baseResolver.token(id);
+      p = withRetry(() => baseResolver.token(id));
       tokenCache.set(id, p);
     }
     return p;
@@ -375,12 +377,15 @@ async function collectLiveSample(ledgers: number[], rpcUrl: string, horizonUrl: 
   const calls: SampleCall[] = [];
   let transactionsScanned = 0;
 
-  for (const ledger of ledgers) {
+  const readLedger = async (ledger: number): Promise<void> => {
     let url: string | null = `${horizonUrl}/ledgers/${ledger}/transactions?limit=200`;
     while (url) {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`Horizon HTTP ${response.status} for ledger ${ledger}`);
-      const page = await response.json() as {
+      const address: string = url;
+      const page = await withRetry(async () => {
+        const response = await fetch(address, { signal: AbortSignal.timeout(20_000) });
+        if (!response.ok) throw new Error(`Horizon HTTP ${response.status} for ledger ${ledger}`);
+        return response.json();
+      }) as {
         _embedded?: { records?: { hash: string; envelope_xdr: string; successful: boolean }[] };
         _links?: { next?: { href?: string } };
       };
@@ -409,23 +414,21 @@ async function collectLiveSample(ledgers: number[], rpcUrl: string, horizonUrl: 
         for (const op of view.operations) {
           const inv = op.invocation;
           if (!inv) continue;
-          const signer = op.source ?? view.source;
+          const approvers = op.auth.flatMap((entry) => (entry.authorizer === null ? [] : [entry.authorizer]));
+          const signers = approvers.length > 0 ? [...new Set(approvers)] : [op.source ?? view.source];
           const wasmHash = wasmByContract.get(inv.contract) ?? null;
           const full = inv.described
             && (inv.omitted - (inv.outsideFields ?? 0)) === 0
             && (inv.unshownItems ?? 0) === 0
             && (inv.unshownMembers ?? 0) === 0;
-          const isKale = kaleContracts.has(inv.contract)
-            || inv.functionName === "plant"
-            || inv.functionName === "work"
-            || inv.functionName === "batch_work"
-            || inv.functionName === "batch_plant";
+          const isKale = kaleContracts.has(inv.contract);
           calls.push({
             ledger,
             txHash: record.hash,
-            signer,
+            signers,
             contract: inv.contract,
             wasmHash,
+            builtIn: builtIn.has(inv.contract),
             functionName: inv.functionName,
             described: inv.described,
             full,
@@ -436,7 +439,13 @@ async function collectLiveSample(ledgers: number[], rpcUrl: string, horizonUrl: 
       }
       url = records.length === 200 ? (page._links?.next?.href ?? null) : null;
     }
-  }
+  };
+  // A small number of workers, so that the public servers do not refuse the requests.
+  const queue = [...ledgers];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let ledger = queue.shift(); ledger !== undefined; ledger = queue.shift()) await readLedger(ledger);
+  }));
+  calls.sort((a, b) => a.ledger - b.ledger || a.txHash.localeCompare(b.txHash));
 
   return {
     network: "mainnet",
@@ -451,7 +460,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const { values } = parseArgs({
     options: {
       days: { type: "string", default: "7" },
-      "samples-per-day": { type: "string", default: "2" },
+      "samples-per-day": { type: "string", default: "40" },
       ledgers: { type: "string" },
       "from-sample": { type: "string" },
       "save-sample": { type: "string" },
@@ -488,6 +497,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       }
     }
     sample = await collectLiveSample(ledgers, rpcUrl, horizonUrl);
+    // The sample has account addresses. Do not commit it.
     if (values["save-sample"]) {
       mkdirSync(dirname(resolve(values["save-sample"])), { recursive: true });
       writeFileSync(resolve(values["save-sample"]), `${JSON.stringify(sample, null, 2)}\n`);
