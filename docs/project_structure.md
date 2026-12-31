@@ -34,21 +34,21 @@ This repo is data with scripts that check it. It is not an npm package for other
 │   ├── es.json                Spanish. No person has reviewed it
 │   └── fr.json                French. No person has reviewed it
 ├── reviews/<hash>.json        14 review files: contract IDs, source, evidence, status
-├── recordings/                Scaffold: recorded mainnet transactions for tests
-├── schema/                    One JSON Schema for each of the five kinds of file
+├── recordings/                Recorded mainnet transactions for offline tests
+├── schema/                    One JSON Schema for each of the six kinds of file
 │   ├── descriptor.schema.json
 │   ├── phrases.schema.json
 │   ├── review.schema.json
 │   ├── spec.schema.json
 │   ├── tokens.schema.json
-│   ├── recording.schema.json  Scaffold: form of a recorded transaction
+│   ├── recording.schema.json  Form of a recorded transaction
 │   └── drafts/                Scaffold: proposals for a change of a schema
 ├── scripts/
 │   ├── bundle.ts              Makes dist/bundle.json
 │   ├── check.ts               Checks all files. --online also uses mainnet
 │   ├── data.ts                Types of the data, and file helpers
 │   ├── make-spec.ts           Reads a Wasm from RPC and writes specs/<hash>.json
-│   ├── recordings.ts          Scaffold: types of a recorded transaction
+│   ├── recordings.ts          Records mainnet transactions and provides offline replay
 │   └── upgrades.ts            Scaffold: looks for contract upgrades
 ├── specs/<hash>.json          14 contract interfaces from mainnet
 ├── tests/
@@ -72,6 +72,7 @@ Do not edit these by hand.
 | `node_modules/` | `npm ci` | No |
 | `package-lock.json` | `npm install` | Yes |
 | `specs/<hash>.json` | `node scripts/make-spec.ts <hash>` (reads the Wasm from mainnet) | Yes |
+| `recordings/<tx hash>.json` | `node scripts/recordings.ts <tx hash> --compared "..."` (reads from mainnet) | Yes |
 
 ## Where new things go
 
@@ -98,7 +99,6 @@ Use these steps to start such a task:
 
 | Path | Task | State |
 |---|---|---|
-| `scripts/recordings.ts`, `schema/recording.schema.json`, `recordings/`, `tests/integration/recordings.test.ts` | LABELS-11 | scaffold |
 | `scripts/upgrades.ts`, `tests/unit/upgrades.test.ts` | LABELS-16 | scaffold |
 | `schema/drafts/` | LABELS-6, LABELS-7 | scaffold |
 

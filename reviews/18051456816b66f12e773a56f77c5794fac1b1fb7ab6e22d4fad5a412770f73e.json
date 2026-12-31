@@ -29,6 +29,7 @@
   },
   "no_auth_note": null,
   "notes": [
-    "The functions deposit, swap, withdraw and skim are for the router. They have no labels."
+    "The functions deposit, swap, withdraw and skim are for the router. They have no labels.",
+    "2026-12-31: No mainnet transaction calling a labelled function directly was found within the Soroban RPC event retention window."
   ]
 }

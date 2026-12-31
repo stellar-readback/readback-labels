@@ -5,6 +5,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { assetContractId, en, parseDescriptor, specFromWasm, validateDescriptor, wasmHash } from "stellar-readback";
 import { createRpcResolver, fetchWasm } from "stellar-readback/rpc";
 import { list, type Pack, read, type Review, type Spec, type TokenList } from "./data.ts";
+import { envelopeHash, type Recording } from "./recordings.ts";
 
 const MAINNET = { rpcUrl: process.env["READBACK_RPC_URL"] ?? "https://mainnet.sorobanrpc.com", networkPassphrase: "Public Global Stellar Network ; September 2015" };
 const FORBIDDEN = /\bsafe(ly)?\b|\btrusted\b|\bverified contract\b/i;
@@ -128,6 +129,24 @@ for (const token of tokens?.tokens ?? []) {
   if (!StrKey.isValidContract(token.contract)) fail("tokens.json", `${token.contract} is not a contract ID.`);
   if (token.asset !== undefined && assetContractId(token.asset, MAINNET.networkPassphrase) !== token.contract) {
     fail("tokens.json", `the asset ${token.asset} does not have the contract ID ${token.contract}.`);
+  }
+}
+
+// Recordings
+for (const name of list("recordings")) {
+  const file = `recordings/${name}`;
+  const hash = name.replace(/\.json$/, "");
+  const recording = load<Recording>(file, "recording");
+  if (!recording) continue;
+  if (recording.transaction_hash !== hash) fail(file, "transaction_hash is not the hash in the file name.");
+  if (!descriptors.includes(`${recording.wasm_hash}.json`)) fail(file, `no descriptor has wasm_hash ${recording.wasm_hash}.`);
+  if (FORBIDDEN.test(recording.compared)) fail(file, 'compared must not say "safe", "trusted" or "verified contract".');
+  try {
+    if (envelopeHash(recording.envelope) !== recording.transaction_hash) {
+      fail(file, "the envelope XDR does not hash to transaction_hash on mainnet.");
+    }
+  } catch {
+    fail(file, "the envelope XDR could not be decoded.");
   }
 }
 

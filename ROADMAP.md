@@ -18,7 +18,7 @@ If a task belongs to a different repo, add it to the roadmap of that repo.
 
 ## Status
 
-Tasks of this repo: 6 done / 23 total. M0 is not in the count.
+Tasks of this repo: 7 done / 23 total. M0 is not in the count.
 
 ## M0: Done
 
@@ -100,12 +100,11 @@ People check the labels and the words, and the tests cover more cases.
   - Owner: person. Size: small. Depends on: nothing.
   - Done when: `CONTRIBUTING.md` has the steps and the number of reviewers.
 
-- [ ] **LABELS-11: Test the label files with real mainnet transactions**
+- [x] **LABELS-11: Test the label files with real mainnet transactions**
   - What: Record one successful transaction for each file, and use it as a test with no network.
   - Why: The tests use sample values. They do not find a sentence that is wrong for a real call. See [R27](https://github.com/stellar-readback/readback-core/blob/main/docs/PRD.md#4-requirements), [labels issue 6](https://github.com/stellar-readback/readback-labels/issues/6).
   - Owner: agent. Size: large. Depends on: LABELS-2.
   - Done when: All points in "Done when" of the GitHub issue are complete. For each file with no case, the review file says that no transaction was found.
-  - Scaffold: `recordings/`, `schema/recording.schema.json`, `scripts/recordings.ts`, `tests/integration/recordings.test.ts`
 
 - [ ] **LABELS-12: Review the Spanish phrases**
   - What: Compare the pack with the English pack.
@@ -198,3 +197,4 @@ An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LA
 | 2026-12-30 | LABELS-20 | Done (approved under LABELS-F9): tightened `schema/descriptor.schema.json` to match `parseDescriptor` and `validateStructure` in core across all 10 structural rules (path first step, 32-bit path indices, decimals 0..38, format-specific required/forbidden keys, non-empty enum values, canonical enum integer keys) |
 | 2026-12-30 | LABELS-1 | Done: updated `phrases/{en,es,fr}.json` with `descriptor_source_failed`, updated `state_changed_since`, `{Asset}` in `Add trustline`, and the `Asset` label; synced `readback-web/data/labels.json` via `npm run labels` |
 | 2026-12-30 | LABELS-2 | Done: added distinct sentence templates in English, Spanish and French for all 16 previously title-only intents (including `Use a lending pool` using `{Action 1}` and `{Amount 1}` so Borrow and Supply produce distinct sentences); synced `readback-web/data/labels.json` via `npm run labels` |
+| 2026-12-31 | LABELS-11 | Done: implemented `scripts/recordings.ts`, recorded 9 real successful mainnet transactions in `recordings/`, connected `schema/recording.schema.json` validation in `scripts/check.ts`, and noted the 5 label files with no recent direct mainnet transaction in their `reviews/` files |

@@ -1,8 +1,6 @@
 # Recorded mainnet transactions
 
-Scaffold for LABELS-11. There is nothing here yet. Task: [ROADMAP.md](../ROADMAP.md#m3-reviews-quality-and-browsers).
-
-What belongs here: one file for each recorded transaction, with the name `<transaction hash>.json`. [`schema/recording.schema.json`](../schema/recording.schema.json) has the draft of the format. The tests use these files with no network.
+Real successful mainnet transactions used to test label files with no network. One file for each recorded transaction, with the name `<transaction hash>.json`. [`schema/recording.schema.json`](../schema/recording.schema.json) defines the format, and `scripts/recordings.ts` records and verifies new files.
 
 | Key | Meaning |
 |---|---|
