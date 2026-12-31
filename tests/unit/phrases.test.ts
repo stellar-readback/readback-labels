@@ -98,3 +98,10 @@ it("English is the same as in stellar-readback", () => {
   expect(own.reasons).toEqual(coreEnglish.reasons);
   for (const [intent, phrase] of Object.entries(coreEnglish.intents)) expect(own.intents[intent]).toEqual(phrase);
 });
+
+it.each([["en", "raw units"], ["es", "unidades sin escala"], ["fr", "unités brutes"]])("in %s, each raw amount in a sentence says that it is in raw units", (locale, unit) => {
+  const { intents } = json("phrases", `${locale}.json`) as { intents: Record<string, { sentence?: string }> };
+  const raw = Object.values(intents).flatMap(({ sentence }) => [...(sentence ?? "").matchAll(/\(raw units\)\} (.*)/g)].map(([, after]) => after ?? ""));
+  expect(raw.length).toBeGreaterThan(0);
+  for (const after of raw) expect(after.startsWith(unit)).toBe(true);
+});

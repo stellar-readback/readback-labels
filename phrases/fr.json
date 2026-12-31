@@ -29,11 +29,11 @@
     },
     "Use a lending pool": {
       "title": "Utiliser un fonds de prêt",
-      "sentence": "Fonds de prêt : {Action 1} {Amount 1}"
+      "sentence": "Utiliser un fonds de prêt. Action 1 : {Action 1} {Amount 1}"
     },
     "Take a flash loan": {
       "title": "Prendre un prêt éclair",
-      "sentence": "Emprunter {Flash loan} pour une seule transaction, par {Loan goes to}"
+      "sentence": "Emprunter {Flash loan} et l’envoyer à {Loan goes to}. La partie non remboursée reste une dette"
     },
     "Claim lending rewards": {
       "title": "Récupérer les récompenses de prêt",
@@ -45,7 +45,7 @@
     },
     "Remove liquidity": {
       "title": "Retirer de la liquidité",
-      "sentence": "Retirer {Pool shares (raw units)} parts du fonds pour {Account}"
+      "sentence": "Retirer {Pool shares (raw units)} unités brutes de parts du fonds pour {Account}"
     },
     "Claim pool rewards": {
       "title": "Récupérer les récompenses du fonds",
@@ -53,27 +53,27 @@
     },
     "Deposit into a backstop": {
       "title": "Déposer dans un fonds de garantie",
-      "sentence": "Déposer {Tokens (raw units)} dans le fonds de garantie de {Lending pool}"
+      "sentence": "Déposer {Tokens (raw units)} unités brutes dans le fonds de garantie de {Lending pool}"
     },
     "Queue a backstop withdrawal": {
       "title": "Demander un retrait du fonds de garantie",
-      "sentence": "Demander le retrait de {Shares (raw units)} parts du fonds de garantie de {Lending pool}"
+      "sentence": "Demander le retrait de {Shares (raw units)} unités brutes de parts du fonds de garantie de {Lending pool}"
     },
     "Cancel a queued backstop withdrawal": {
       "title": "Annuler une demande de retrait du fonds de garantie",
-      "sentence": "Annuler le retrait demandé de {Shares (raw units)} parts de {Lending pool}"
+      "sentence": "Annuler le retrait demandé de {Shares (raw units)} unités brutes de parts du fonds de garantie de {Lending pool}"
     },
     "Withdraw from a backstop": {
       "title": "Retirer d’un fonds de garantie",
-      "sentence": "Retirer {Shares (raw units)} parts du fonds de garantie de {Lending pool}"
+      "sentence": "Retirer {Shares (raw units)} unités brutes de parts du fonds de garantie de {Lending pool}"
     },
     "Claim backstop rewards": {
       "title": "Récupérer les récompenses du fonds de garantie",
-      "sentence": "Récupérer les récompenses du fonds de garantie pour {Account} (min. {Min. pool tokens (raw units)})"
+      "sentence": "Récupérer les récompenses du fonds de garantie pour {Account} et les déposer dans ce fonds (au moins {Min. pool tokens (raw units)} unités brutes de jetons du fonds)"
     },
     "Donate to a backstop": {
       "title": "Faire un don à un fonds de garantie",
-      "sentence": "Faire un don de {Tokens (raw units)} au fonds de garantie de {Lending pool}"
+      "sentence": "Faire un don de {Tokens (raw units)} unités brutes au fonds de garantie de {Lending pool}"
     },
     "Claim vested tokens": {
       "title": "Récupérer les jetons débloqués",
@@ -81,11 +81,11 @@
     },
     "Exchange old tokens for new tokens": {
       "title": "Échanger d’anciens jetons contre de nouveaux",
-      "sentence": "Échanger d’anciens jetons contre {New tokens (raw units)} nouveaux jetons ({Account})"
+      "sentence": "Échanger d’anciens jetons contre {New tokens (raw units)} unités brutes de nouveaux jetons ({Account})"
     },
     "Stake tokens in a farm": {
       "title": "Placer des jetons dans une ferme",
-      "sentence": "Placer {Stake (raw units)} dans une ferme pour {Farmer}"
+      "sentence": "Placer {Stake (raw units)} unités brutes dans une ferme pour {Farmer}"
     },
     "Submit work to a farm": {
       "title": "Envoyer un travail à une ferme",
@@ -104,7 +104,7 @@
     "Amount": "Montant",
     "Recipient": "Destinataire",
     "From": "Depuis",
-    "Spender": "Dépensier",
+    "Spender": "Autorisé à dépenser",
     "Allowance": "Limite de dépense",
     "Expires (ledger)": "Expire (ledger)",
     "Owner": "Propriétaire",

@@ -28,6 +28,10 @@
   },
   "no_auth_note": null,
   "notes": [
-    "The parameter `to` pays and also receives."
+    "The parameter `to` pays and also receives.",
+    "2026-12-31, check by an agent, not a review: `to` pays, receives, and is the only address that must approve, in all four functions: https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/contracts/router/src/lib.rs#L434, #L507, #L589 and #L658.",
+    "2026-12-31, check by an agent, not a review: \"Min.\" and \"Max.\" are on the correct side in all four functions. In remove_liquidity, the two minimums are amounts that the account receives.",
+    "2026-12-31, check by an agent, not a review: `deadline` is compared with the time of the ledger, which is in seconds: https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/contracts/router/src/lib.rs#L32-L34.",
+    "2026-12-31, check by an agent, not a review: the Wasm on mainnet says Rust 1.75.0 and soroban-sdk 20.2.0. No build was done with these versions yet."
   ]
 }

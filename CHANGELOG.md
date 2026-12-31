@@ -15,3 +15,7 @@
 - Added `too_many_contracts` reason text to `phrases/en.json`, `phrases/es.json`, and `phrases/fr.json` matching `stellar-readback` (`CORE-18`).
 - A permission for `plant` of the KALE farm now has labels. A build of the public source gives the exact hash on mainnet, and the review file has the steps.
 - New evidence kind `reproduced_build`, for a build that another person can repeat. `npm run check` compares its hash and its commit.
+- Corrected the sentence for `flash_loan` of the Blend lending pool in three languages. It said "for one transaction", but the part that is not repaid stays as a debt.
+- The sentence for a lending pool now says that it shows action 1. The reward sentence of the Blend backstop now says that the rewards go into the backstop.
+- Nine sentences in each language now say "raw units" beside a raw amount. Before, 88176386464658 raw units looked like that number of shares.
+- Corrected "Spender" in French, and a missing "backstop" in one Spanish and one French sentence.

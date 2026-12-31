@@ -29,11 +29,11 @@
     },
     "Use a lending pool": {
       "title": "Usar un fondo de préstamos",
-      "sentence": "Fondo de préstamos: {Action 1} {Amount 1}"
+      "sentence": "Usar un fondo de préstamos. Acción 1: {Action 1} {Amount 1}"
     },
     "Take a flash loan": {
       "title": "Pedir un préstamo instantáneo",
-      "sentence": "Pedir prestado {Flash loan} para una sola transacción, por medio de {Loan goes to}"
+      "sentence": "Pedir prestado {Flash loan} y enviarlo a {Loan goes to}. La parte que no se devuelve queda como deuda"
     },
     "Claim lending rewards": {
       "title": "Cobrar recompensas de préstamos",
@@ -45,7 +45,7 @@
     },
     "Remove liquidity": {
       "title": "Retirar liquidez",
-      "sentence": "Retirar {Pool shares (raw units)} participaciones del fondo para {Account}"
+      "sentence": "Retirar {Pool shares (raw units)} unidades sin escala de participaciones del fondo para {Account}"
     },
     "Claim pool rewards": {
       "title": "Cobrar recompensas del fondo",
@@ -53,27 +53,27 @@
     },
     "Deposit into a backstop": {
       "title": "Depositar en un fondo de garantía",
-      "sentence": "Depositar {Tokens (raw units)} en el fondo de garantía de {Lending pool}"
+      "sentence": "Depositar {Tokens (raw units)} unidades sin escala en el fondo de garantía de {Lending pool}"
     },
     "Queue a backstop withdrawal": {
       "title": "Solicitar un retiro del fondo de garantía",
-      "sentence": "Solicitar el retiro de {Shares (raw units)} participaciones del fondo de garantía de {Lending pool}"
+      "sentence": "Solicitar el retiro de {Shares (raw units)} unidades sin escala de participaciones del fondo de garantía de {Lending pool}"
     },
     "Cancel a queued backstop withdrawal": {
       "title": "Cancelar un retiro solicitado del fondo de garantía",
-      "sentence": "Cancelar el retiro solicitado de {Shares (raw units)} participaciones de {Lending pool}"
+      "sentence": "Cancelar el retiro solicitado de {Shares (raw units)} unidades sin escala de participaciones del fondo de garantía de {Lending pool}"
     },
     "Withdraw from a backstop": {
       "title": "Retirar de un fondo de garantía",
-      "sentence": "Retirar {Shares (raw units)} participaciones del fondo de garantía de {Lending pool}"
+      "sentence": "Retirar {Shares (raw units)} unidades sin escala de participaciones del fondo de garantía de {Lending pool}"
     },
     "Claim backstop rewards": {
       "title": "Cobrar recompensas del fondo de garantía",
-      "sentence": "Cobrar recompensas del fondo de garantía para {Account} (mín. {Min. pool tokens (raw units)})"
+      "sentence": "Cobrar recompensas del fondo de garantía para {Account} y depositarlas en ese fondo (al menos {Min. pool tokens (raw units)} unidades sin escala de tokens del fondo)"
     },
     "Donate to a backstop": {
       "title": "Donar a un fondo de garantía",
-      "sentence": "Donar {Tokens (raw units)} al fondo de garantía de {Lending pool}"
+      "sentence": "Donar {Tokens (raw units)} unidades sin escala al fondo de garantía de {Lending pool}"
     },
     "Claim vested tokens": {
       "title": "Cobrar tokens ya liberados",
@@ -81,11 +81,11 @@
     },
     "Exchange old tokens for new tokens": {
       "title": "Cambiar tokens antiguos por nuevos",
-      "sentence": "Cambiar tokens antiguos por {New tokens (raw units)} tokens nuevos ({Account})"
+      "sentence": "Cambiar tokens antiguos por {New tokens (raw units)} unidades sin escala de tokens nuevos ({Account})"
     },
     "Stake tokens in a farm": {
       "title": "Poner tokens en una granja",
-      "sentence": "Poner {Stake (raw units)} en una granja para {Farmer}"
+      "sentence": "Poner {Stake (raw units)} unidades sin escala en una granja para {Farmer}"
     },
     "Submit work to a farm": {
       "title": "Enviar trabajo a una granja",
