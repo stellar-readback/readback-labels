@@ -29,6 +29,11 @@
   },
   "no_auth_note": "donate calls require_auth on `from` and on `pool_address`. Two addresses must approve, so it cannot set `auth`.",
   "notes": [
-    "The token of the backstop is not in the call, so the amounts are raw units."
+    "The token of the backstop is not in the call, so the amounts are raw units.",
+    "2026-12-31, check by an agent, not a review: deposit takes backstop tokens. queue_withdrawal, dequeue_withdrawal and withdraw take shares: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/backstop/src/contract.rs#L22-L58.",
+    "2026-12-31, check by an agent, not a review: deposit, queue_withdrawal, dequeue_withdrawal, withdraw and claim ask only `from`. donate asks `from` and `pool_address`: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/backstop/src/contract.rs#L207-L332.",
+    "2026-12-31, check by an agent, not a review: a queued withdrawal must wait 17 days: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/backstop/src/constants.rs#L14. A person can cancel it before or after that time, and the newest one is cancelled first: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/backstop/src/backstop/user.rs#L117-L142.",
+    "2026-12-31, check by an agent, not a review: claim does not send the rewards to the account. It deposits them in the backstop: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/backstop/src/emissions/claim.rs#L66-L83. The sentence was corrected for this reason.",
+    "2026-12-31, check by an agent, not a review: the GitHub attestation of the file backstop_v2.0.0.wasm has this Wasm hash and this commit."
   ]
 }

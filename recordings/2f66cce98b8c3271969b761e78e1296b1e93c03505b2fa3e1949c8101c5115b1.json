@@ -18,7 +18,7 @@
   ],
   "tokens": [],
   "expected": {
-    "sentence": "Lending pool: Supply as collateral 14.18 USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+    "sentence": "Use a lending pool. Action 1: Supply as collateral 14.18 USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
     "fields": [
       {
         "label": "Action 1",

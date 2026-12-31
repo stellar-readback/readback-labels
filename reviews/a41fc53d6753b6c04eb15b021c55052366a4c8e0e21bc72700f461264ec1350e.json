@@ -28,6 +28,11 @@
   "no_auth_note": "submit and submit_with_allowance call require_auth on `spender`, and also on `from` when it is a different account. Two accounts can need to approve, so they cannot set `auth`.",
   "notes": [
     "The request types 6 to 9 are for auctions. The labels do not list them, so a call that uses one is shown raw.",
-    "The labels cover 8 requests. If a call has more, Readback shows a caution."
+    "The labels cover 8 requests. If a call has more, Readback shows a caution.",
+    "2026-12-31, check by an agent, not a review: the names of request types 0 to 5 agree with https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/actions.rs#L23-L30. For each of these types, `amount` is in the token of `address` (same file, L288 to L441).",
+    "2026-12-31, check by an agent, not a review: submit and submit_with_allowance ask `spender`, and `from` if it is different: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/contract.rs#L460-L463 and #L476-L479. flash_loan (#L491) and claim (#L541) ask only `from`.",
+    "2026-12-31, check by an agent, not a review: flash_loan adds a debt to `from` before the other requests: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/submit.rs. The debt stays if the requests do not repay it and the account has sufficient collateral. The sentence was corrected for this reason.",
+    "2026-12-31, check by an agent, not a review: for Withdraw, Withdraw collateral and Repay, the amount is a maximum. The pool uses less if the position is smaller. The labels do not say this.",
+    "2026-12-31, check by an agent, not a review: the GitHub attestation of the file pool_v2.0.0.wasm has this Wasm hash and this commit."
   ]
 }

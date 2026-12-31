@@ -13,7 +13,7 @@
   ],
   "tokens": [],
   "expected": {
-    "sentence": "Withdraw 88176386464658 backstop shares from CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+    "sentence": "Withdraw 88176386464658 raw units of backstop shares from CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
     "fields": [
       {
         "label": "Shares (raw units)",

@@ -13,7 +13,7 @@
   ],
   "tokens": [],
   "expected": {
-    "sentence": "Claim backstop rewards for GDSANA2XZQJLPEWXKAF5XYOFYNJXCDQNFUJMW3EVGASIAXALG65YIHXC (min. 5664141551)",
+    "sentence": "Claim backstop rewards for GDSANA2XZQJLPEWXKAF5XYOFYNJXCDQNFUJMW3EVGASIAXALG65YIHXC and deposit them in the backstop (at least 5664141551 raw units of pool tokens)",
     "fields": [
       {
         "label": "Min. pool tokens (raw units)",
