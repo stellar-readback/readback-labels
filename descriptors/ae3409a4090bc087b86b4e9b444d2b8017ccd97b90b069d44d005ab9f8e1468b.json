@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b"
+  ],
+  "functions": {
+    "deposit": {
+      "intent": "Deposit into a vault",
+      "fields": [
+        {
+          "path": [
+            "amounts_desired",
+            0
+          ],
+          "label": "Desired token 1 (raw units)"
+        },
+        {
+          "path": [
+            "amounts_desired",
+            1
+          ],
+          "label": "Desired token 2 (raw units)"
+        },
+        {
+          "path": [
+            "amounts_desired",
+            2
+          ],
+          "label": "Desired token 3 (raw units)"
+        },
+        {
+          "path": [
+            "amounts_desired",
+            3
+          ],
+          "label": "Desired token 4 (raw units)"
+        },
+        {
+          "path": [
+            "amounts_min",
+            0
+          ],
+          "label": "Min. token 1 (raw units)"
+        },
+        {
+          "path": [
+            "amounts_min",
+            1
+          ],
+          "label": "Min. token 2 (raw units)"
+        },
+        {
+          "path": [
+            "amounts_min",
+            2
+          ],
+          "label": "Min. token 3 (raw units)"
+        },
+        {
+          "path": [
+            "amounts_min",
+            3
+          ],
+          "label": "Min. token 4 (raw units)"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "invest"
+          ],
+          "label": "Invest right away",
+          "format": "bool",
+          "true": "Yes",
+          "false": "No"
+        }
+      ]
+    },
+    "withdraw": {
+      "intent": "Withdraw from a vault",
+      "fields": [
+        {
+          "path": [
+            "withdraw_shares"
+          ],
+          "label": "Vault shares",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "min_amounts_out",
+            0
+          ],
+          "label": "Min. token 1 (raw units)"
+        },
+        {
+          "path": [
+            "min_amounts_out",
+            1
+          ],
+          "label": "Min. token 2 (raw units)"
+        },
+        {
+          "path": [
+            "min_amounts_out",
+            2
+          ],
+          "label": "Min. token 3 (raw units)"
+        },
+        {
+          "path": [
+            "min_amounts_out",
+            3
+          ],
+          "label": "Min. token 4 (raw units)"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "distribute_fees": {
+      "intent": "Distribute vault fees",
+      "fields": [
+        {
+          "path": [
+            "caller"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "rescue": {
+      "intent": "Rescue funds from a vault strategy",
+      "fields": [
+        {
+          "path": [
+            "strategy_address"
+          ],
+          "label": "Strategy"
+        },
+        {
+          "path": [
+            "caller"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "pause_strategy": {
+      "intent": "Pause a vault strategy",
+      "fields": [
+        {
+          "path": [
+            "strategy_address"
+          ],
+          "label": "Strategy"
+        },
+        {
+          "path": [
+            "caller"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "unpause_strategy": {
+      "intent": "Unpause a vault strategy",
+      "fields": [
+        {
+          "path": [
+            "strategy_address"
+          ],
+          "label": "Strategy"
+        },
+        {
+          "path": [
+            "caller"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "transfer": {
+      "intent": "Send tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        }
+      ]
+    },
+    "transfer_from": {
+      "intent": "Send tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "to"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        },
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        }
+      ]
+    },
+    "approve": {
+      "intent": "Approve token spending",
+      "fields": [
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        },
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Allowance",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "expiration_ledger"
+          ],
+          "label": "Expires (ledger)"
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "Owner"
+        }
+      ]
+    },
+    "burn": {
+      "intent": "Burn tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        }
+      ]
+    },
+    "burn_from": {
+      "intent": "Burn tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "self": true
+          }
+        },
+        {
+          "path": [
+            "from"
+          ],
+          "label": "From"
+        },
+        {
+          "path": [
+            "spender"
+          ],
+          "label": "Spender"
+        }
+      ]
+    }
+  }
+}

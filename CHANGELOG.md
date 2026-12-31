@@ -23,3 +23,6 @@
 - Spanish now says "préstamo flash" for a flash loan. "Préstamo instantáneo" is a common name for a fast personal loan.
 - Five new draft label files: KaleFail tractor, three Aquarius pools and the Spiko Euro token, each with a recorded mainnet transaction.
 - The sentence of a lending pool call shows all actions. `npm run check` compares the repeated text between languages.
+- Added `scripts/monthly-report.ts` and the first draft report (`reports/2026-12-what-users-sign.md`) showing calls, unique signers, bot separation, and signer concentration without publishing account addresses.
+- Added a draft label file, review file, spec, phrase translations, and recorded mainnet transaction for the DeFindex vault (`ae3409a4…`), raising total draft label files to 20.
+- Added `scripts/export-reviewed.ts` (strictly refuses drafts) and draft `REVIEW_POLICY.md` for Stellar Registry alignment.

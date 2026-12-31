@@ -22,7 +22,7 @@ Tasks of this repo: 9 done / 23 total. M0 is not in the count.
 
 ## M0: Done
 
-- [x] There are 19 label files, each with a stored interface and a review file. All are drafts.
+- [x] There are 20 label files, each with a stored interface and a review file. All are drafts.
 - [x] There are phrase packs in English, Spanish and French. No person has reviewed them.
 - [x] `npm run check` compares the files with the interfaces.
 
@@ -211,3 +211,4 @@ An agent must not do these: LABELS-3, LABELS-4, LABELS-5, LABELS-8, LABELS-9, LA
 | 2026-12-31 | LABELS-5, LABELS-8, LABELS-12 | Build result: the Soroswap router gives the exact hash on mainnet with Rust 1.75.0 on x86_64 Linux. The pair token does not match in four builds. Corrected "flash loan" in Spanish. The tasks stay open, because a person must do the reviews |
 | 2026-12-31 | LABELS-24 | Added five draft label files (KaleFail tractor, three Aquarius pools, Spiko Euro token), one recorded transaction for each, and the texts for `contract_source_failed`, `largest` and `more` in three languages. Their review is the new task LABELS-24 |
 | 2026-12-31 | [CORE-39](https://github.com/stellar-readback/readback-core/blob/main/ROADMAP.md) | CI tests with the branch of a sibling repo when that repo has an open pull request from a branch with the same name |
+| 2026-12-31 | None | Added `scripts/monthly-report.ts` and draft report `reports/2026-12-what-users-sign.md`, added DeFindex vault (`ae3409a4…`) draft label/review/spec/recording + translations, and added `scripts/export-reviewed.ts` + draft `REVIEW_POLICY.md` |

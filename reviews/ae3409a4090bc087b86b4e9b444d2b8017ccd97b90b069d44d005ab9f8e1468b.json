@@ -1,0 +1,29 @@
+{
+  "wasm_hash": "ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b",
+  "name": "DeFindex vault",
+  "network": "mainnet",
+  "contracts": [
+    "CCUZC3HC5TH2VCYZFUG57E6IGKPL45YUN2SI3UEYQUBA7RCYHUIZBSFV"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2026-12-31",
+  "source": {
+    "url": "https://github.com/paltalabs/defindex",
+    "evidence": {
+      "kind": "listed_by_project",
+      "url": "https://github.com/paltalabs/defindex/blob/main/public/mainnet.contracts.json",
+      "note": "The project repository lists this Wasm hash as defindex_vault in public/mainnet.contracts.json. The build was not reproduced from source."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because the Wasm hash was not reproduced from source and no second person reviewed the authorization paths. A permission for this contract is shown raw.",
+  "notes": [
+    "Vault contract CCUZC3HC5TH2VCYZFUG57E6IGKPL45YUN2SI3UEYQUBA7RCYHUIZBSFV was observed on mainnet in ledger 66196193 (transaction f682d5025f5b0e9852344f491ea02709a37254872eff08df076cf3fdde07e1d6).",
+    "deposit and withdraw do not pass the underlying asset addresses in their call arguments, so underlying asset amounts are labelled in raw units. Vault shares use the vault contract's own token metadata."
+  ]
+}
