@@ -17,7 +17,7 @@ const REASONS = [
   "no_descriptor", "invalid_descriptor", "descriptor_source_failed", "contract_unresolved", "state_changed_since", "spec_missing",
   "argument_mismatch", "decimals_disagree", "bad_symbol", "bad_timestamp", "enum_unlisted", "asset_mismatch",
   "sac_function_not_covered", "no_auth_path", "not_authorizer", "legacy_root_not_described", "legacy_preimage",
-  "unsupported_credentials",
+  "unsupported_credentials", "too_many_contracts",
 ].sort();
 
 // Words for safe, trusted and verified contract
