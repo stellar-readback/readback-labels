@@ -27,6 +27,7 @@
   "no_auth_note": null,
   "notes": [
     "The parameter `to` pays and also receives.",
-    "Calls into the other exchanges below this call are not covered by these labels."
+    "Calls into the other exchanges below this call are not covered by these labels.",
+    "2026-12-31: No mainnet transaction calling a labelled function directly was found within the Soroban RPC event retention window."
   ]
 }

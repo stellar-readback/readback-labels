@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "recording",
-  "description": "Scaffold for LABELS-11. Not connected: scripts/check.ts does not use it yet. One recorded mainnet transaction that tests one label file.",
+  "description": "One recorded mainnet transaction that tests one label file.",
   "type": "object",
   "properties": {
     "transaction_hash": {

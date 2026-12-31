@@ -23,6 +23,7 @@
   "auth_notes": {},
   "no_auth_note": "In the public source, plant calls require_auth on `farmer` only, with its own arguments. But there is no proof that the Wasm on the network was made from that source, so `auth` is not set. work and harvest do not call require_auth. Any account can call them for a farmer, so they cannot set `auth`.",
   "notes": [
-    "The token is not in the call, so the stake is in raw units."
+    "The token is not in the call, so the stake is in raw units.",
+    "2026-12-31: No mainnet transaction calling a labelled function directly was found within the Soroban RPC event retention window."
   ]
 }

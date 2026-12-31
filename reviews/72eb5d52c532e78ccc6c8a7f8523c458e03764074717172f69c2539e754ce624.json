@@ -22,5 +22,7 @@
   },
   "auth_notes": {},
   "no_auth_note": "No function sets `auth`, because nobody read the source code. A permission for this contract is shown raw.",
-  "notes": []
+  "notes": [
+    "2026-12-31: No mainnet transaction calling a labelled function directly was found within the Soroban RPC event retention window."
+  ]
 }
