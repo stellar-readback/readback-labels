@@ -113,6 +113,53 @@
       "title": "Recoger tokens de varias rondas de la granja",
       "sentence": "Recoger tokens de la granja para {Farmer}, rondas: {Round 1}",
       "more": ", {Round #}"
+    },
+    "Deposit into a vault": {
+      "title": "Depositar en una bóveda",
+      "sentence": "Depositar en una bóveda para {Account}"
+    },
+    "Withdraw from a vault": {
+      "title": "Retirar de una bóveda",
+      "sentence": "Retirar {Vault shares} de una bóveda para {Account}"
+    },
+    "Distribute vault fees": {
+      "title": "Repartir comisiones de la bóveda",
+      "sentence": "Repartir las comisiones bloqueadas de la bóveda (solicitado por {Account})"
+    },
+    "Rescue funds from a vault strategy": {
+      "title": "Rescatar fondos de una estrategia de bóveda",
+      "sentence": "Devolver los fondos de la estrategia {Strategy} a la bóveda y pausarla (solicitado por {Account})"
+    },
+    "Pause a vault strategy": {
+      "title": "Pausar una estrategia de la bóveda",
+      "sentence": "Pausar la estrategia {Strategy} en la bóveda (solicitado por {Account})"
+    },
+    "Unpause a vault strategy": {
+      "title": "Reanudar una estrategia de la bóveda",
+      "sentence": "Reanudar la estrategia {Strategy} en la bóveda (solicitado por {Account})"
+    },
+    "Take tokens from an account": {
+      "title": "Tomar tokens de una cuenta",
+      "sentence": "Tomar {Amount} de {Pays from} y enviarlo a {Recipient}"
+    },
+    "Change spending limits": {
+      "title": "Cambiar los límites de gasto",
+      "sentence": "Cambiar los límites de gasto de {Account}: hasta {Limit for each period} en {Period}, y hasta {Limit for each payment} en un pago"
+    },
+    "Deposit into a lending vault": {
+      "title": "Depositar en una bóveda de préstamos",
+      "sentence": "Depositar {Tokens (raw units)} unidades sin escala de un token en una bóveda de préstamos para {Account}"
+    },
+    "Withdraw from a lending vault": {
+      "title": "Retirar de una bóveda de préstamos",
+      "sentence": "Retirar hasta {Max. tokens (raw units)} unidades sin escala de un token de una bóveda de préstamos para {Account}"
+    },
+    "Update a vault report": {
+      "title": "Actualizar el informe de una bóveda",
+      "sentence": "Actualizar las ganancias y pérdidas que registra una bóveda"
+    },
+    "Lock vault fees": {
+      "title": "Bloquear las comisiones de una bóveda"
     }
   },
   "labels": {
@@ -207,7 +254,27 @@
     "Round 11": "Ronda 11",
     "Round 12": "Ronda 12",
     "Round 13": "Ronda 13",
-    "Round 14": "Ronda 14"
+    "Round 14": "Ronda 14",
+    "Vault shares": "Participaciones de la bóveda",
+    "Strategy": "Estrategia",
+    "Invest right away": "Invertir de inmediato",
+    "Desired token 1 (raw units)": "Token 1 deseado (unidades sin escala)",
+    "Desired token 2 (raw units)": "Token 2 deseado (unidades sin escala)",
+    "Desired token 3 (raw units)": "Token 3 deseado (unidades sin escala)",
+    "Desired token 4 (raw units)": "Token 4 deseado (unidades sin escala)",
+    "Min. token 1 (raw units)": "Mín. del token 1 (unidades sin escala)",
+    "Min. token 2 (raw units)": "Mín. del token 2 (unidades sin escala)",
+    "Min. token 3 (raw units)": "Mín. del token 3 (unidades sin escala)",
+    "Min. token 4 (raw units)": "Mín. del token 4 (unidades sin escala)",
+    "Requested by": "Solicitado por",
+    "Issuer ID": "ID del emisor",
+    "Payment ID": "ID del pago",
+    "Limit for each period": "Límite por período",
+    "Period": "Período",
+    "Limit for each payment": "Límite por pago",
+    "Max. tokens (raw units)": "Máx. de tokens (unidades sin escala)",
+    "New vault fee (basis points)": "Nueva comisión de la bóveda (puntos básicos)",
+    "Token": "Token"
   },
   "reasons": {
     "no_descriptor": "Ningún archivo de etiquetas describe esta llamada. Solo se muestra la llamada original.",

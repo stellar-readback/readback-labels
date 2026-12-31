@@ -2,7 +2,7 @@
 
 ## 0.1.0 (not released)
 
-- 19 draft label files for mainnet contracts, with a review file for each one.
+- 22 draft label files for mainnet contracts, with a review file for each one.
 - Phrases in English, Spanish and French. No person has reviewed them.
 - 6 known tokens.
 - `npm run check` refuses two fields with the same label in one function.
@@ -23,3 +23,7 @@
 - Spanish now says "préstamo flash" for a flash loan. "Préstamo instantáneo" is a common name for a fast personal loan.
 - Five new draft label files: KaleFail tractor, three Aquarius pools and the Spiko Euro token, each with a recorded mainnet transaction.
 - The sentence of a lending pool call shows all actions. `npm run check` compares the repeated text between languages.
+- Added `scripts/monthly-report.ts` and the first draft report (`reports/2026-12-what-users-sign.md`) from 280 mainnet ledgers. It has totals only, and no account addresses.
+- Added a draft label file, review file, spec, phrase translations, and recorded mainnet transaction for the DeFindex vault (`ae3409a4…`), with the functions `report` and `lock_fees`.
+- Added `scripts/export-reviewed.ts` (strictly refuses drafts) and draft `REVIEW_POLICY.md`.
+- Two new draft label files: Blend fee vault, and a payment issuer contract whose name is not known.

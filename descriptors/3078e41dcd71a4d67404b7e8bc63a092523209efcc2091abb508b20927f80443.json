@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "3078e41dcd71a4d67404b7e8bc63a092523209efcc2091abb508b20927f80443"
+  ],
+  "functions": {
+    "transfer_to_destination": {
+      "intent": "Take tokens from an account",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token"
+            ]
+          }
+        },
+        {
+          "path": [
+            "account"
+          ],
+          "label": "Pays from"
+        },
+        {
+          "path": [
+            "destination"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "debitor"
+          ],
+          "label": "Requested by"
+        },
+        {
+          "path": [
+            "issuer_id"
+          ],
+          "label": "Issuer ID"
+        },
+        {
+          "path": [
+            "uuid"
+          ],
+          "label": "Payment ID"
+        },
+        {
+          "path": [
+            "token"
+          ],
+          "label": "Token"
+        }
+      ]
+    },
+    "update_user_velocity": {
+      "intent": "Change spending limits",
+      "fields": [
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "period_spend_limit"
+          ],
+          "label": "Limit for each period",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token"
+            ]
+          }
+        },
+        {
+          "path": [
+            "period_duration_seconds"
+          ],
+          "label": "Period",
+          "format": "duration"
+        },
+        {
+          "path": [
+            "per_transaction_spend_limit"
+          ],
+          "label": "Limit for each payment",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token"
+            ]
+          }
+        },
+        {
+          "path": [
+            "issuer_id"
+          ],
+          "label": "Issuer ID"
+        },
+        {
+          "path": [
+            "token"
+          ],
+          "label": "Token"
+        }
+      ]
+    }
+  }
+}

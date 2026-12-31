@@ -1,0 +1,25 @@
+{
+  "transaction_hash": "60b99398aa8848290b1fb39f295763c5c194d9ffebab5869768810f2eb89cdff",
+  "wasm_hash": "ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b",
+  "function": "lock_fees",
+  "ledger": 66281070,
+  "envelope": "AAAAAgAAAAAe1rNYz1T/lFf5GkXGhKfTmMu5ja174wDcvGhe9GL+fAAAHO4DuEPAAAIe6QAAAAEAAAAAAAAAAAAAAABrNfDTAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABLxXR0kfGvcsNzbtDRQ+rYqVLM7b66/R2VmSePKSoNVIAAAAJbG9ja19mZWVzAAAAAAAAAQAAAAEAAAABAAAAAAAAAAAAAAABLxXR0kfGvcsNzbtDRQ+rYqVLM7b66/R2VmSePKSoNVIAAAAJbG9ja19mZWVzAAAAAAAAAQAAAAEAAAAAAAAAAQAAAAAAAAADAAAABgAAAAEvFdHSR8a9yw3Nu0NFD6tipUsztvrr9HZWZJ48pKg1UgAAABAAAAABAAAAAgAAAA8AAAAGUmVwb3J0AAAAAAASAAAAAeQqpOm1MwZH3C1Vu7Gj61Um/zranxEdRT1M4iQ2fU/QAAAAAQAAAAYAAAABLxXR0kfGvcsNzbtDRQ+rYqVLM7b66/R2VmSePKSoNVIAAAAUAAAAAQAAAAeuNAmkCQvAh7hrTptETSuAF8zZe5CwadRNAFq5+OFGiwAAAAAAEFZ3AAAAAAAAAAAAAAAAAAAcigAAAAH0Yv58AAAAQNxG3T2TTa2OaZMM96s0O37qO4rs08QnAwlIaJb9Zm36MvfQqByVGoWSWdIQnmCZ4NnwMB433EEKygsP//oDLQg=",
+  "contracts": [
+    {
+      "id": "CAXRLUOSI7DL3SYNZW5UGRIPVNRKKSZTW35OX5DWKZSJ4PFEVA2VEFCQ",
+      "kind": "wasm",
+      "wasm_hash": "ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b"
+    }
+  ],
+  "tokens": [],
+  "expected": {
+    "sentence": "Lock vault fees",
+    "fields": [
+      {
+        "label": "New vault fee (basis points)",
+        "value": "\"void\""
+      }
+    ]
+  },
+  "compared": "Horizon shows no balance change. The call has no new fee, and the sentence shows none."
+}

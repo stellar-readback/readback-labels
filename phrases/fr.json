@@ -113,6 +113,53 @@
       "title": "Récolter des jetons de plusieurs tours de la ferme",
       "sentence": "Récolter les jetons de la ferme pour {Farmer}, tours : {Round 1}",
       "more": ", {Round #}"
+    },
+    "Deposit into a vault": {
+      "title": "Déposer dans un coffre",
+      "sentence": "Déposer dans un coffre pour {Account}"
+    },
+    "Withdraw from a vault": {
+      "title": "Retirer d’un coffre",
+      "sentence": "Retirer {Vault shares} d’un coffre pour {Account}"
+    },
+    "Distribute vault fees": {
+      "title": "Distribuer les frais du coffre",
+      "sentence": "Distribuer les frais bloqués du coffre (demandé par {Account})"
+    },
+    "Rescue funds from a vault strategy": {
+      "title": "Récupérer les fonds d’une stratégie du coffre",
+      "sentence": "Ramener les fonds de la stratégie {Strategy} dans le coffre et la mettre en pause (demandé par {Account})"
+    },
+    "Pause a vault strategy": {
+      "title": "Mettre en pause une stratégie du coffre",
+      "sentence": "Mettre en pause la stratégie {Strategy} dans le coffre (demandé par {Account})"
+    },
+    "Unpause a vault strategy": {
+      "title": "Reprendre une stratégie du coffre",
+      "sentence": "Reprendre la stratégie {Strategy} dans le coffre (demandé par {Account})"
+    },
+    "Take tokens from an account": {
+      "title": "Prélever des jetons sur un compte",
+      "sentence": "Prélever {Amount} sur {Pays from} et l’envoyer à {Recipient}"
+    },
+    "Change spending limits": {
+      "title": "Modifier les limites de dépenses",
+      "sentence": "Modifier les limites de dépenses de {Account} : jusqu’à {Limit for each period} en {Period}, et jusqu’à {Limit for each payment} par paiement"
+    },
+    "Deposit into a lending vault": {
+      "title": "Déposer dans un coffre de prêt",
+      "sentence": "Déposer {Tokens (raw units)} unités brutes d’un jeton dans un coffre de prêt pour {Account}"
+    },
+    "Withdraw from a lending vault": {
+      "title": "Retirer d’un coffre de prêt",
+      "sentence": "Retirer jusqu’à {Max. tokens (raw units)} unités brutes d’un jeton d’un coffre de prêt pour {Account}"
+    },
+    "Update a vault report": {
+      "title": "Mettre à jour le rapport d’un coffre",
+      "sentence": "Mettre à jour les gains et pertes enregistrés par un coffre"
+    },
+    "Lock vault fees": {
+      "title": "Bloquer les frais d’un coffre"
     }
   },
   "labels": {
@@ -207,7 +254,27 @@
     "Round 11": "Tour 11",
     "Round 12": "Tour 12",
     "Round 13": "Tour 13",
-    "Round 14": "Tour 14"
+    "Round 14": "Tour 14",
+    "Vault shares": "Parts du coffre",
+    "Strategy": "Stratégie",
+    "Invest right away": "Investir immédiatement",
+    "Desired token 1 (raw units)": "Jeton 1 souhaité (unités brutes)",
+    "Desired token 2 (raw units)": "Jeton 2 souhaité (unités brutes)",
+    "Desired token 3 (raw units)": "Jeton 3 souhaité (unités brutes)",
+    "Desired token 4 (raw units)": "Jeton 4 souhaité (unités brutes)",
+    "Min. token 1 (raw units)": "Min. du jeton 1 (unités brutes)",
+    "Min. token 2 (raw units)": "Min. du jeton 2 (unités brutes)",
+    "Min. token 3 (raw units)": "Min. du jeton 3 (unités brutes)",
+    "Min. token 4 (raw units)": "Min. du jeton 4 (unités brutes)",
+    "Requested by": "Demandé par",
+    "Issuer ID": "ID de l’émetteur",
+    "Payment ID": "ID du paiement",
+    "Limit for each period": "Limite par période",
+    "Period": "Période",
+    "Limit for each payment": "Limite par paiement",
+    "Max. tokens (raw units)": "Max. de jetons (unités brutes)",
+    "New vault fee (basis points)": "Nouveaux frais du coffre (points de base)",
+    "Token": "Jeton"
   },
   "reasons": {
     "no_descriptor": "Aucun fichier d’étiquettes ne décrit cet appel. Seul l’appel brut est affiché.",
