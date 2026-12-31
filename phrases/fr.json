@@ -191,6 +191,7 @@
     "not_authorizer": "Le compte dans cet appel n’est pas le compte qui donne la permission.",
     "legacy_root_not_described": "Le premier appel de cette permission n’est pas expliqué, donc les appels qui en dépendent ne le sont pas non plus.",
     "legacy_preimage": "C’est un ancien type de permission qui ne nomme pas le compte, donc il n’est pas expliqué.",
-    "unsupported_credentials": "Readback ne connaît pas ce type de permission."
+    "unsupported_credentials": "Readback ne connaît pas ce type de permission.",
+    "too_many_contracts": "Cette transaction appelle plus de contrats que Readback n’en lit à la fois, donc cet appel est affiché brut."
   }
 }
