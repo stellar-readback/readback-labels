@@ -11,9 +11,21 @@
   "source": {
     "url": "https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/contracts/router/src/lib.rs",
     "evidence": {
-      "kind": "listed_by_project",
-      "url": "https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/public/mainnet.contracts.json",
-      "note": "The repository of the project lists this Wasm hash. There is no build proof."
+      "kind": "reproduced_build",
+      "url": "https://github.com/soroswap/core/tree/6438eb78a5470a82bb857ab029fa5da58135b6dd",
+      "note": "A build of this commit on x86_64 Linux gives the exact hash of the Wasm on mainnet. One person or agent did the build one time. Repeat it before you mark this file as reviewed.",
+      "build": {
+        "commit": "6438eb78a5470a82bb857ab029fa5da58135b6dd",
+        "rust": "1.75.0, host x86_64-unknown-linux-gnu, target wasm32-unknown-unknown",
+        "stellar_cli": "20.3.0",
+        "commands": [
+          "make -C contracts/factory build",
+          "cd contracts/router",
+          "cargo build --locked --target wasm32-unknown-unknown --release",
+          "soroban contract optimize --wasm target/wasm32-unknown-unknown/release/soroswap_router.wasm"
+        ],
+        "wasm_hash": "4c3db3ebd2d6a2ab23de1f622eaabb39501539b4611b68622ec4e47f76c4ba07"
+      }
     }
   },
   "spec_check": {
@@ -32,6 +44,7 @@
     "2026-12-31, check by an agent, not a review: `to` pays, receives, and is the only address that must approve, in all four functions: https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/contracts/router/src/lib.rs#L434, #L507, #L589 and #L658.",
     "2026-12-31, check by an agent, not a review: \"Min.\" and \"Max.\" are on the correct side in all four functions. In remove_liquidity, the two minimums are amounts that the account receives.",
     "2026-12-31, check by an agent, not a review: `deadline` is compared with the time of the ledger, which is in seconds: https://github.com/soroswap/core/blob/6438eb78a5470a82bb857ab029fa5da58135b6dd/contracts/router/src/lib.rs#L32-L34.",
-    "2026-12-31, check by an agent, not a review: the Wasm on mainnet says Rust 1.75.0 and soroban-sdk 20.2.0. No build was done with these versions yet."
+    "2026-12-31, check by an agent, not a review: the Wasm on mainnet says Rust 1.75.0 and soroban-sdk 20.2.0.",
+    "2026-12-31, build by an agent, not a review: the type of the build computer changes the hash. With Rust 1.75.0 (image rust:1.75.0-slim-bookworm), x86_64 Linux gives 4c3db3ebd2d6a2ab23de1f622eaabb39501539b4611b68622ec4e47f76c4ba07 (34,253 B), the hash on mainnet. The same steps give other hashes on aarch64 Linux (0d400c11...), aarch64 macOS (17d4de64...) and x86_64 macOS (276abbf9...). The router needs the factory Wasm for its build: that file was built on macOS, and has the hash of the mainnet factory (5db738b0...). The optimize step also ran on macOS. No file was changed after the build."
   ]
 }

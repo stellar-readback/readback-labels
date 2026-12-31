@@ -30,6 +30,7 @@
   "no_auth_note": null,
   "notes": [
     "The functions deposit, swap, withdraw and skim are for the router. They have no labels.",
-    "2026-12-31: No mainnet transaction calling a labelled function directly was found within the Soroban RPC event retention window."
+    "2026-12-31: No mainnet transaction calling a labelled function directly was found within the Soroban RPC event retention window.",
+    "2026-12-31, build by an agent, not a review: no build gave the hash on mainnet. The same commit with Rust 1.75.0 and soroban-cli 20.3.0 gives 27,410 B with these hashes: 35b522a2... (x86_64 Linux), 1d48652d... (aarch64 Linux), 6255eaa4... (aarch64 macOS) and fcf5eca7... (x86_64 macOS). The evidence stays the list by the project."
   ]
 }
