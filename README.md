@@ -1,8 +1,22 @@
 # readback-labels
 
+[![CI](https://github.com/stellar-readback/readback-labels/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/stellar-readback/readback-labels/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Open the page](https://img.shields.io/badge/open-the_page-17529c.svg)](https://stellar-readback.vercel.app)
+
 This repo is a dictionary for Stellar contracts. Each file gives plain names to the values of one contract. Readback uses the files to turn a contract call into a sentence such as "Swap 100 XLM for at least 24 USDC".
 
 You can help and write no code: correct a word, or improve a translation.
+
+Without a label file, a person sees the first form. With it, they see the second:
+
+```text
+swap_exact_tokens_for_tokens(1000000000, 240000000, ["CAS3J7GY…", "CCW67TSZ…"], …)
+```
+
+```text
+Swap 100 XLM for at least 24 USDC
+```
 
 ## What a label means
 
@@ -59,14 +73,22 @@ cd readback-labels && npm ci && npm run build
 
 More documents: [roadmap](ROADMAP.md), [project structure](docs/project_structure.md), [constraints for AI agents](docs/Constraints.md), [architecture](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md), [data flow](https://github.com/stellar-readback/readback-core/blob/main/docs/FLOW.md) and [decisions](https://github.com/stellar-readback/readback-core/blob/main/docs/Decision.md).
 
+## Help
+
+You can help with code, labels or words. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup in one block, and the [open issues](https://github.com/stellar-readback/readback-labels/issues) say what is necessary.
+
+| Maintainer | Questions | Security problems |
+|---|---|---|
+| [@Teescom](https://github.com/Teescom) | [Open an issue](https://github.com/stellar-readback/readback-labels/issues/new/choose) | [Report in private](https://github.com/stellar-readback/readback-labels/security/advisories/new) |
+
 ## The four repos
 
 | Repo | What it is |
 |---|---|
-| `readback-core` | The library that reads a call and explains it |
-| `readback-cli` | The command line tool to write, check and use label files |
-| `readback-labels` | The label files, with the evidence for each one |
-| `readback-web` | The web page for everybody |
+| [`readback-core`](https://github.com/stellar-readback/readback-core) | The library that reads a call and explains it |
+| [`readback-cli`](https://github.com/stellar-readback/readback-cli) | The command line tool to write, check and use label files |
+| [`readback-labels`](https://github.com/stellar-readback/readback-labels) | The label files, with the evidence for each one |
+| [`readback-web`](https://github.com/stellar-readback/readback-web) | The web page for everybody |
 
 ## License
 
