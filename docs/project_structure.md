@@ -41,8 +41,7 @@ This repo is data with scripts that check it. It is not an npm package for other
 │   ├── review.schema.json
 │   ├── spec.schema.json
 │   ├── tokens.schema.json
-│   ├── recording.schema.json  Form of a recorded transaction
-│   └── drafts/                Scaffold: proposals for a change of a schema
+│   └── recording.schema.json  Form of a recorded transaction
 ├── scripts/
 │   ├── bundle.ts              Makes dist/bundle.json
 │   ├── check.ts               Checks all files. --online also uses mainnet
@@ -100,7 +99,6 @@ Use these steps to start such a task:
 | Path | Task | State |
 |---|---|---|
 | `scripts/upgrades.ts`, `tests/unit/upgrades.test.ts` | LABELS-16 | scaffold |
-| `schema/drafts/` | LABELS-6, LABELS-7 | scaffold |
 
 ### Tasks with no new file
 

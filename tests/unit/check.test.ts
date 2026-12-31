@@ -79,6 +79,25 @@ describe("auth needs source code that was read (PRD R24, S11)", () => {
     expect(result.output).toMatch(message);
   });
 
+  describe("a build that a person can repeat (D30)", () => {
+    const built = jsonFiles("reviews").find((name) =>
+      (json("reviews", name) as { source: { evidence: { kind: string } } }).source.evidence.kind === "reproduced_build") ?? "";
+    const change = (edits: (evidence: Json) => void) => edit(`reviews/${built}`, (value) => { edits((value["source"] as Json)["evidence"] as Json); });
+
+    it.each<[string, (root: string) => void, RegExp]>([
+      ["has no facts about the build", change((value) => { Reflect.deleteProperty(value, "build"); }), /build/],
+      ["gives another hash", change((value) => { (value["build"] as Json)["wasm_hash"] = "ab".repeat(32); }), /another Wasm hash/],
+      ["is of another commit than the source link", change((value) => { (value["build"] as Json)["commit"] = "ab".repeat(20); }), /commit of the build/],
+      ["is beside another evidence kind", change((value) => { value["kind"] = "listed_by_project"; }), /build/],
+    ])("the check fails when it %s", (_name, damage, message) => {
+      const root = copyRepo();
+      damage(root);
+      const result = run("check", root);
+      expect(result.code).not.toBe(0);
+      expect(result.output).toMatch(message);
+    });
+  });
+
   it("no file of this repo sets auth without proof", () => {
     const names = jsonFiles("descriptors").filter((name) => {
       const { source } = json("reviews", name) as { source: { evidence: { kind: string } } };

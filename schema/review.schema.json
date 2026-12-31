@@ -60,6 +60,7 @@
               "enum": [
                 "attestation",
                 "listed_by_project",
+                "reproduced_build",
                 "not_proven",
                 "no_public_source"
               ]
@@ -74,6 +75,44 @@
             "note": {
               "type": "string",
               "minLength": 1
+            },
+            "build": {
+              "description": "The facts that another person needs to repeat the build.",
+              "type": "object",
+              "properties": {
+                "commit": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "rust": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stellar_cli": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "commands": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "wasm_hash": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "commit",
+                "rust",
+                "stellar_cli",
+                "commands",
+                "wasm_hash"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -81,7 +120,24 @@
             "url",
             "note"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "reproduced_build"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "build"
+            ]
+          },
+          "else": {
+            "properties": {
+              "build": false
+            }
+          }
         }
       },
       "required": [

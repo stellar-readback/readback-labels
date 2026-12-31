@@ -6,6 +6,9 @@
   "functions": {
     "plant": {
       "intent": "Stake tokens in a farm",
+      "auth": [
+        "farmer"
+      ],
       "fields": [
         {
           "path": [

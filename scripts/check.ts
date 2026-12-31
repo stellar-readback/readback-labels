@@ -55,6 +55,9 @@ for (const name of descriptors) {
     if (review.wasm_hash !== hash) fail(`reviews/${name}`, "wasm_hash is not the hash in the file name.");
     if (review.status === "reviewed" && review.reviewers.length === 0) fail(`reviews/${name}`, "a reviewed file needs the name of a reviewer.");
     for (const id of review.contracts) if (!StrKey.isValidContract(id)) fail(`reviews/${name}`, `${id} is not a contract ID.`);
+    const { build } = review.source.evidence;
+    if (build && build.wasm_hash !== hash) fail(`reviews/${name}`, "the build gives another Wasm hash, so it is not evidence.");
+    if (build && !review.source.url?.includes(`/${build.commit}/`)) fail(`reviews/${name}`, "source.url does not link to the commit of the build.");
     for (const [fn, rule] of Object.entries(document.functions)) {
       if (!Object.hasOwn(rule, "auth")) continue;
       if (review.source.url === null) fail(`reviews/${name}`, `${fn} sets auth, so the review needs a link to the source code.`);

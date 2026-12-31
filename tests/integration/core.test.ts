@@ -1,8 +1,9 @@
 // The bundle of this repo in readback-core: each label file must describe a call to its own contract (PRD R3, R16, R25)
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as xdr from "@stellar/stellar-sdk/xdr";
-import { type PhrasePack, readInvocation, toSentence, validateDescriptor, parseDescriptor } from "stellar-readback";
+import { type PhrasePack, readAuthPreimage, readInvocation, toSentence, validateDescriptor, parseDescriptor } from "stellar-readback";
 import { afterAll, describe, expect, it } from "vitest";
 import { copyRepo, jsonFiles, run } from "../helpers/repo.ts";
 import { sampleArgs } from "../helpers/sample.ts";
@@ -101,5 +102,55 @@ describe("LABELS-2: lending pool borrow and supply give different sentences", ()
       expect(supplyText, locale).toContain("10 USDC");
       expect(borrowText, locale).toContain("10 USDC");
     }
+  });
+});
+
+describe("LABELS-6: a permission of the KALE farm", () => {
+  const KALE_HASH = "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627";
+  const PASSPHRASE = "Public Global Stellar Network ; September 2015";
+  const FARM = "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA";
+  const TOKEN = "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV";
+  const FARMER = "GA67XL6BKALWWXL6HKA2Q63C5IUJ4E4NQVMJ5NGMSVXQ2BBSCI3OQJ3U";
+  const OTHER = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
+
+  const permission = async (signer: string, functionName: string, args: object[]) => {
+    const found = bundle.labels[KALE_HASH];
+    if (!found) throw new Error("the KALE farm is missing from the bundle");
+    const spec = found.spec.map((entry) => xdr.ScSpecEntry.fromXdr(entry, "base64") as xdr.ScSpecEntry);
+    const call = (contract: string, name: string, values: object[], children: object[]) => ({
+      function: { contract_fn: { contract_address: contract, function_name: name, args: values } }, sub_invocations: children,
+    });
+    const preimage = xdr.HashIdPreimage.fromJson({
+      soroban_authorization_with_address: {
+        network_id: createHash("sha256").update(PASSPHRASE).digest("hex"), nonce: "8913952744489202997", signature_expiration_ledger: 65551358,
+        address: signer, invocation: call(FARM, functionName, args, [call(TOKEN, "burn", [{ address: FARMER }, { i128: "6408734" }], [])]),
+      },
+    } as never);
+    return readAuthPreimage(preimage.toXdr("base64"), {
+      networkPassphrase: PASSPHRASE,
+      resolver: {
+        contract: async (id) => (id === FARM ? { kind: "wasm", wasmHash: KALE_HASH, spec } : { kind: "unresolved", reason: "no_descriptor" }),
+        token: async () => [],
+      },
+      descriptors: { find: async (wanted) => (wanted === KALE_HASH ? JSON.stringify(found.descriptor) : null) },
+    });
+  };
+
+  // The values of plant are from a real mainnet permission.
+  it("plant has labels when the farmer signs", async () => {
+    const { root: { invocation: call } } = await permission(FARMER, "plant", [{ address: FARMER }, { i128: "6408734" }]);
+    if (!("intent" in call)) throw new Error("the call is raw");
+    expect(call.intent).toBe("Stake tokens in a farm");
+    expect(call.fields.map(({ label }) => label)).toEqual(["Stake (raw units)", "Farmer"]);
+  });
+
+  it("plant is raw when a different account signs", async () => {
+    const { root: { invocation: call } } = await permission(OTHER, "plant", [{ address: FARMER }, { i128: "6408734" }]);
+    expect(call).toMatchObject({ described: false });
+  });
+
+  it("harvest is raw, because the farm does not ask the farmer", async () => {
+    const { root: { invocation: call } } = await permission(FARMER, "harvest", [{ address: FARMER }, { u32: 1 }]);
+    expect(call).toMatchObject({ described: false, reason: "no_auth_path" });
   });
 });

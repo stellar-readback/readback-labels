@@ -15,6 +15,8 @@ export interface Pack {
   labels: Record<string, string>;
   reasons: Record<string, string>;
 }
+/** The facts that another person needs to repeat a build. Only the evidence kind `reproduced_build` has them. */
+export interface Build { commit: string; rust: string; stellar_cli: string; commands: string[]; wasm_hash: string }
 export interface Review {
   wasm_hash: string;
   name: string;
@@ -23,7 +25,7 @@ export interface Review {
   status: "draft" | "reviewed";
   reviewers: string[];
   date: string;
-  source: { url: string | null; evidence: { kind: string; url: string | null; note: string } };
+  source: { url: string | null; evidence: { kind: string; url: string | null; note: string; build?: Build } };
   auth_notes: Record<string, string>;
   no_auth_note: string | null;
   notes: string[];
