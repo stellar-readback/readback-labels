@@ -32,7 +32,7 @@
       "sentence": "Usar un fondo de préstamos. Acción 1: {Action 1} {Amount 1}"
     },
     "Take a flash loan": {
-      "title": "Pedir un préstamo instantáneo",
+      "title": "Pedir un préstamo flash",
       "sentence": "Pedir prestado {Flash loan} y enviarlo a {Loan goes to}. La parte que no se devuelve queda como deuda"
     },
     "Claim lending rewards": {
@@ -131,7 +131,7 @@
     "Amount 8": "Cantidad 8",
     "Pays from": "Paga desde",
     "Sends to": "Envía a",
-    "Flash loan": "Préstamo instantáneo",
+    "Flash loan": "Préstamo flash",
     "Loan goes to": "El préstamo va a",
     "Tokens (raw units)": "Tokens (unidades sin escala)",
     "Lending pool": "Fondo de préstamos",

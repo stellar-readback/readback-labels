@@ -19,3 +19,5 @@
 - The sentence for a lending pool now says that it shows action 1. The reward sentence of the Blend backstop now says that the rewards go into the backstop.
 - Nine sentences in each language now say "raw units" beside a raw amount. Before, 88176386464658 raw units looked like that number of shares.
 - Corrected "Spender" in French, and a missing "backstop" in one Spanish and one French sentence.
+- The Soroswap router has the evidence kind `reproduced_build`: a build on x86_64 Linux gives the exact hash on mainnet. The build of the Soroswap pair token does not match yet.
+- Spanish now says "préstamo flash" for a flash loan. "Préstamo instantáneo" is a common name for a fast personal loan.
