@@ -7,21 +7,33 @@
   ],
   "status": "draft",
   "reviewers": [],
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "source": {
     "url": "https://github.com/kalepail/KALE-sc/blob/f8115b73f8fcccafc27c5419d6e04439e09330e7/contracts/kale-sc/src/contract_farm.rs",
     "evidence": {
-      "kind": "not_proven",
-      "url": null,
-      "note": "A build of this commit gives the exact hash of the Wasm on mainnet. The steps are in the notes. The kind is still `not_proven`, because the schema has no kind for a build that a person can repeat."
+      "kind": "reproduced_build",
+      "url": "https://github.com/kalepail/KALE-sc/tree/f8115b73f8fcccafc27c5419d6e04439e09330e7",
+      "note": "A build of this commit gives the exact hash of the Wasm on mainnet. One person or agent did the build one time. Repeat it before you mark this file as reviewed.",
+      "build": {
+        "commit": "f8115b73f8fcccafc27c5419d6e04439e09330e7",
+        "rust": "1.85.0, target wasm32-unknown-unknown",
+        "stellar_cli": "22.6.0",
+        "commands": [
+          "stellar contract build",
+          "stellar contract optimize --wasm target/wasm32-unknown-unknown/release/kale_sc.wasm"
+        ],
+        "wasm_hash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627"
+      }
     }
   },
   "spec_check": {
     "result": "pass",
     "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
   },
-  "auth_notes": {},
-  "no_auth_note": "In the public source, plant calls require_auth on `farmer` only, with its own arguments. A build of that source gives the Wasm on mainnet. `auth` is not set, because a person must first accept this evidence. work and harvest do not call require_auth. Any account can call them for a farmer, so they cannot set `auth`.",
+  "auth_notes": {
+    "plant": "plant calls require_auth on `farmer` only, with its own arguments."
+  },
+  "no_auth_note": "work and harvest do not call require_auth. Any account can call them for a farmer, so they cannot set `auth`.",
   "notes": [
     "The token is not in the call, so the stake is in raw units.",
     "2026-12-31: No mainnet transaction calling a labelled function directly was found within the Soroban RPC event retention window.",

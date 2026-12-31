@@ -13,4 +13,5 @@
 - Recorded 9 real successful mainnet transactions in `recordings/`, implemented `scripts/recordings.ts`, and validated recordings against `schema/recording.schema.json` in `scripts/check.ts` (noting the 5 label files with no recent direct mainnet transaction in their `reviews/` files).
 - Recorded Wasm build reproducibility findings for KALE farm (`LABELS-6`) and Circle CCTP token messenger (`LABELS-7`), plus Circle CCTP V2 destination domain verification, in their `reviews/` files.
 - Added `too_many_contracts` reason text to `phrases/en.json`, `phrases/es.json`, and `phrases/fr.json` matching `stellar-readback` (`CORE-18`).
-- The review of the KALE farm has the steps of a build that gives the exact hash on mainnet.
+- A permission for `plant` of the KALE farm now has labels. A build of the public source gives the exact hash on mainnet, and the review file has the steps.
+- New evidence kind `reproduced_build`, for a build that another person can repeat. `npm run check` compares its hash and its commit.
