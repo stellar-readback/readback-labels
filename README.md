@@ -71,12 +71,6 @@ cd readback-labels && npm ci && npm run build
 | `npm run lint` | Checks the code style |
 | `npm test` | Runs the unit and integration tests |
 
-Four scripts (`scripts/check.ts --online`, `scripts/make-spec.ts`, `scripts/recordings.ts`, and `scripts/monthly-report.ts`) read the optional `READBACK_RPC_URL` environment variable. If unset, they use `https://mainnet.sorobanrpc.com`. Any custom RPC server must serve **mainnet**.
-
-```sh
-READBACK_RPC_URL=https://mainnet.sorobanrpc.com npm run check -- --online
-```
-
 More documents: [roadmap](ROADMAP.md), [project structure](docs/project_structure.md), [constraints for AI agents](docs/Constraints.md), [architecture](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md), [data flow](https://github.com/stellar-readback/readback-core/blob/main/docs/FLOW.md) and [decisions](https://github.com/stellar-readback/readback-core/blob/main/docs/Decision.md).
 
 ## Help
