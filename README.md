@@ -58,6 +58,14 @@ This is version 0.1.0. It follows a **draft** standard, the Stellar proposal "Co
 
 You need Node 22.18 or later. This repo uses `readback-core` through `file:../readback-core`. Put the two repos in one parent folder. CI does the same: it checks out `readback-core` from the same GitHub owner into a folder beside this one.
 
+When you use `npm run check -- --online`, the scripts query Stellar mainnet through `READBACK_RPC_URL`. The default is `https://mainnet.sorobanrpc.com`; use another mainnet RPC endpoint when the public server is busy:
+
+```sh
+READBACK_RPC_URL=https://your-mainnet-rpc.example npm run check -- --online
+```
+
+The endpoint must serve Stellar mainnet. Offline checks do not need this variable.
+
 ```sh
 # in the parent folder of the repos
 cd readback-core && npm ci && npm run build && cd ..
