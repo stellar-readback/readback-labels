@@ -64,6 +64,18 @@ cd readback-core && npm ci && npm run build && cd ..
 cd readback-labels && npm ci && npm run build
 ```
 
+### Mainnet RPC server
+
+The scripts use the Soroban mainnet RPC server by default. Set `READBACK_RPC_URL` when you
+need another mainnet endpoint, for example:
+
+```sh
+READBACK_RPC_URL=https://mainnet.sorobanrpc.com npm run check -- --online
+```
+
+Use a server for the Stellar public mainnet. The URL is read by the build, check, recording and
+monthly-report scripts.
+
 | Command | What it does |
 |---|---|
 | `npm run build` | Makes `dist/bundle.json` |
