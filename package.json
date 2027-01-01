@@ -4,6 +4,12 @@
   "private": true,
   "description": "Label files for Stellar contracts, with the evidence for each one.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stellar-readback/readback-labels.git"
+  },
+  "homepage": "https://stellar-readback.vercel.app",
+  "bugs": "https://github.com/stellar-readback/readback-labels/issues",
   "author": "readback contributors",
   "type": "module",
   "engines": {

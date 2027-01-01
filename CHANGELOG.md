@@ -27,3 +27,4 @@
 - Added a draft label file, review file, spec, phrase translations, and recorded mainnet transaction for the DeFindex vault (`ae3409a4…`), with the functions `report` and `lock_fees`.
 - Added `scripts/export-reviewed.ts` (strictly refuses drafts) and draft `REVIEW_POLICY.md`.
 - Two new draft label files: Blend fee vault, and a payment issuer contract whose name is not known.
+- Simpler rules for contributors: one block of setup commands, and no change of `ROADMAP.md` in a pull request.

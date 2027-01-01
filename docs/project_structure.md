@@ -20,7 +20,7 @@ This repo is data with scripts that check it. It is not an npm package for other
 ├── LICENSE                    Apache-2.0
 ├── NOTICE                     Copyright, and the license of words from the public test cases
 ├── README.md                  What a label means, and what is in the repo
-├── ROADMAP.md                 Remaining tasks. Every contribution updates it
+├── ROADMAP.md                 Remaining tasks. A maintainer updates it
 ├── SECURITY.md                How to report a security problem
 ├── descriptors/<hash>.json    22 label files, in the form of the SEP
 ├── docs/
