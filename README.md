@@ -50,6 +50,18 @@ npm run check -- --online  # also compares the interfaces with mainnet
 
 To add a contract, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+### Use another RPC server
+
+The scripts use `https://mainnet.sorobanrpc.com` by default. Set `READBACK_RPC_URL` when you
+need a proxy, a local Soroban RPC server or a different endpoint:
+
+```sh
+READBACK_RPC_URL=https://my-rpc.example npm run check -- --online
+READBACK_RPC_URL=http://127.0.0.1:8000 npm run build
+```
+
+The variable is read by the online checker, spec generator, recording tools and monthly report.
+
 ## Status
 
 This is version 0.1.0. It follows a **draft** standard, the Stellar proposal "Contract Display Descriptors", at commit `19e64bc5f3f48b5ee204181e1745c24640f58653`. The draft can change. Nobody outside the project has audited this code.
