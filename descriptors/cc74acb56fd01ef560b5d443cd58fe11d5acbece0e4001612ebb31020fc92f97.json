@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "cc74acb56fd01ef560b5d443cd58fe11d5acbece0e4001612ebb31020fc92f97"
+  ],
+  "functions": {
+    "deposit": {
+      "intent": "Deposit to a receiver ID",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token"
+            ]
+          }
+        },
+        {
+          "path": [
+            "receiver_id"
+          ],
+          "label": "Receiver ID (raw bytes)"
+        },
+        {
+          "path": [
+            "sender_id"
+          ],
+          "label": "From"
+        }
+      ]
+    },
+    "withdraw": {
+      "intent": "Withdraw deposited tokens",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token"
+            ]
+          }
+        },
+        {
+          "path": [
+            "receiver"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "nonce"
+          ],
+          "label": "Nonce"
+        }
+      ]
+    }
+  }
+}

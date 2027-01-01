@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "54a9fb1e87c3cca99adc13d525dffa1367d19bc5d1a62a966a9195afb0df83a2"
+  ],
+  "functions": {
+    "deposit": {
+      "intent": "Deposit into a prepaid account",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount (raw units)"
+        },
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "withdraw": {
+      "intent": "Withdraw from a prepaid account",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount (raw units)"
+        },
+        {
+          "path": [
+            "destination"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "authorize_recurring": {
+      "intent": "Authorize recurring charges",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount (raw units)"
+        },
+        {
+          "path": [
+            "period_secs"
+          ],
+          "label": "Period",
+          "format": "duration"
+        },
+        {
+          "path": [
+            "cycles"
+          ],
+          "label": "Cycles"
+        },
+        {
+          "path": [
+            "live_until"
+          ],
+          "label": "Expires (ledger)"
+        },
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "revoke_recurring": {
+      "intent": "Revoke recurring charges",
+      "fields": [
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "set_cap": {
+      "intent": "Set spending cap",
+      "fields": [
+        {
+          "path": [
+            "cap"
+          ],
+          "label": "Cap (raw units)"
+        },
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "request_exit": {
+      "intent": "Request prepaid account exit",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount (raw units)"
+        },
+        {
+          "path": [
+            "destination"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}

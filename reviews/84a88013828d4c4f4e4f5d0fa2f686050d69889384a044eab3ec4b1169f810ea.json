@@ -1,0 +1,28 @@
+{
+  "wasm_hash": "84a88013828d4c4f4e4f5d0fa2f686050d69889384a044eab3ec4b1169f810ea",
+  "name": "SoroCredit coordinator",
+  "network": "mainnet",
+  "contracts": [
+    "CCG5EWFY2KCWWYYEIUMIRG6WSAQFLDR5QE5FMCWY25N36XA5GYTCPQWR"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2027-01-01",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because the source code was not found in public. Permissions for this contract are shown raw.",
+  "notes": [
+    "Checked GitHub for SoroCredit coordinator source; no public repository matching Wasm 84a88013... was found."
+  ]
+}

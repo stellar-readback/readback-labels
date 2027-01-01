@@ -1,0 +1,29 @@
+{
+  "wasm_hash": "54a9fb1e87c3cca99adc13d525dffa1367d19bc5d1a62a966a9195afb0df83a2",
+  "name": "Prepaid recurring-charge account",
+  "network": "mainnet",
+  "contracts": [
+    "CCM5AWFXC3CBQQHLMVHSBSJRWIWSOZ5XZE2CTHFQGUKLCGQ3VLOUUTEC"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2027-01-01",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because the source code was not found in public. Permissions for this contract are shown raw.",
+  "notes": [
+    "Amounts and caps are labelled in raw units because the call arguments do not pass a token address.",
+    "2027-01-01: No recent mainnet transaction calling a labelled user function was found within the Soroban RPC event retention window (observed transactions called seller batch function charge_batch)."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "wasm_hash": "8abc28913035c07411ed5d134e6bfeab4723d97ddd4d1a22a0605d35c94d1a36",
+  "name": "Comet BLND:USDC pool",
+  "network": "mainnet",
+  "contracts": [
+    "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2027-01-01",
+  "source": {
+    "url": "https://github.com/CometDEX/comet-contracts-v1",
+    "evidence": {
+      "kind": "not_proven",
+      "url": null,
+      "note": "The source repository is public, but no build proof or GitHub attestation links this mainnet Wasm hash to a commit."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because the Wasm hash was not reproduced from source. Permissions for this contract are shown raw.",
+  "notes": [
+    "Pool contract CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM is listed in blend-utils mainnet.contracts.json.",
+    "join_pool and exit_pool do not pass the two pool token addresses in their call arguments, so their token bounds and pool share amounts are labelled in raw units.",
+    "2027-01-01: No recent mainnet transaction calling a labelled function was found within the Soroban RPC event retention window."
+  ]
+}

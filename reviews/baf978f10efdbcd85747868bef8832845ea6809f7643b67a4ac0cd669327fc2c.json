@@ -1,0 +1,30 @@
+{
+  "wasm_hash": "baf978f10efdbcd85747868bef8832845ea6809f7643b67a4ac0cd669327fc2c",
+  "name": "Blend lending pool v1",
+  "network": "mainnet",
+  "contracts": [
+    "CDVQVKOY2YSXS2IC7KN6MNASSHPAO7UN2UR2ON4OI2SKMFJNVAMDX6DP",
+    "CBP7NO6F7FRDHSOFQBT2L2UWYIZ2PU76JKVRYAQTG3KZSQLYAOKIF2WB"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2027-01-01",
+  "source": {
+    "url": "https://github.com/blend-capital/blend-contracts",
+    "evidence": {
+      "kind": "not_proven",
+      "url": null,
+      "note": "Request types 0 to 5 were compared against pool/src/pool/actions.rs in blend-capital/blend-contracts. No build proof links this Wasm hash to a commit."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because the Wasm hash was not reproduced from source. Permissions for this contract are shown raw.",
+  "notes": [
+    "Compared with Blend v2: v1 has submit and claim (no flash_loan or submit_with_allowance in this interface). RequestType 0..5 match pool/src/pool/actions.rs (Supply, Withdraw, SupplyCollateral, WithdrawCollateral, Borrow, Repay); auction types 6..9 are omitted.",
+    "Covers Fixed pool CDVQVKOY2YSXS2IC7KN6MNASSHPAO7UN2UR2ON4OI2SKMFJNVAMDX6DP and YieldBlox pool CBP7NO6F7FRDHSOFQBT2L2UWYIZ2PU76JKVRYAQTG3KZSQLYAOKIF2WB."
+  ]
+}

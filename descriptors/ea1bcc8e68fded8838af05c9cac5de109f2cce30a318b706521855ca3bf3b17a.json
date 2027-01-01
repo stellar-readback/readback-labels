@@ -84,6 +84,126 @@
           "label": "Account"
         }
       ]
+    },
+    "deposit_position": {
+      "intent": "Add liquidity",
+      "fields": [
+        {
+          "path": [
+            "desired_amounts",
+            0
+          ],
+          "label": "Desired token 1 (raw units)"
+        },
+        {
+          "path": [
+            "desired_amounts",
+            1
+          ],
+          "label": "Desired token 2 (raw units)"
+        },
+        {
+          "path": [
+            "min_liquidity"
+          ],
+          "label": "Min. liquidity (raw units)"
+        },
+        {
+          "path": [
+            "tick_lower"
+          ],
+          "label": "Lower price tick"
+        },
+        {
+          "path": [
+            "tick_upper"
+          ],
+          "label": "Upper price tick"
+        },
+        {
+          "path": [
+            "sender"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "withdraw_position": {
+      "intent": "Remove liquidity",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Pool shares (raw units)"
+        },
+        {
+          "path": [
+            "min_amounts",
+            0
+          ],
+          "label": "Min. token 1 (raw units)"
+        },
+        {
+          "path": [
+            "min_amounts",
+            1
+          ],
+          "label": "Min. token 2 (raw units)"
+        },
+        {
+          "path": [
+            "tick_lower"
+          ],
+          "label": "Lower price tick"
+        },
+        {
+          "path": [
+            "tick_upper"
+          ],
+          "label": "Upper price tick"
+        },
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "claim_position_fees": {
+      "intent": "Claim pool rewards",
+      "fields": [
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "tick_lower"
+          ],
+          "label": "Lower price tick"
+        },
+        {
+          "path": [
+            "tick_upper"
+          ],
+          "label": "Upper price tick"
+        }
+      ]
+    },
+    "claim_all_position_fees": {
+      "intent": "Claim pool rewards",
+      "fields": [
+        {
+          "path": [
+            "owner"
+          ],
+          "label": "Account"
+        }
+      ]
     }
   }
 }

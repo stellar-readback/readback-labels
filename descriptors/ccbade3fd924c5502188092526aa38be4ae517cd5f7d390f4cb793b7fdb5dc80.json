@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "ccbade3fd924c5502188092526aa38be4ae517cd5f7d390f4cb793b7fdb5dc80"
+  ],
+  "functions": {
+    "claim_withdrawal": {
+      "intent": "Claim a withdrawal",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "expires_at"
+          ],
+          "label": "Valid until",
+          "format": "timestamp"
+        },
+        {
+          "path": [
+            "nonce"
+          ],
+          "label": "Nonce"
+        }
+      ]
+    },
+    "tip": {
+      "intent": "Send a tip",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount (raw units)"
+        },
+        {
+          "path": [
+            "fee"
+          ],
+          "label": "Fee (raw units)"
+        },
+        {
+          "path": [
+            "recipient"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "sender"
+          ],
+          "label": "From"
+        }
+      ]
+    }
+  }
+}

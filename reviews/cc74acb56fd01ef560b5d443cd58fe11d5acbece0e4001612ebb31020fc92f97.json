@@ -1,0 +1,28 @@
+{
+  "wasm_hash": "cc74acb56fd01ef560b5d443cd58fe11d5acbece0e4001612ebb31020fc92f97",
+  "name": "Deposit contract with receiver IDs",
+  "network": "mainnet",
+  "contracts": [
+    "CCLWL5NYSV2WJQ3VBU44AMDHEVKEPA45N2QP2LL62O3JVKPGWWAQUVAG"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2027-01-01",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because the source code was not found in public. Permissions for this contract are shown raw.",
+  "notes": [
+    "deposit passes a 32-byte receiver_id that is not a Stellar address, so it is shown as raw bytes."
+  ]
+}

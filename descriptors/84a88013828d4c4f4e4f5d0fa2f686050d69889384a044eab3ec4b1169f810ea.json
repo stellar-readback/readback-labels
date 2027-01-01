@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "84a88013828d4c4f4e4f5d0fa2f686050d69889384a044eab3ec4b1169f810ea"
+  ],
+  "functions": {
+    "withdraw_assets": {
+      "intent": "Withdraw collateral assets",
+      "fields": [
+        {
+          "path": [
+            "amount"
+          ],
+          "label": "Amount",
+          "format": "amount",
+          "token": {
+            "path": [
+              "asset"
+            ]
+          }
+        },
+        {
+          "path": [
+            "collateral"
+          ],
+          "label": "Collateral"
+        },
+        {
+          "path": [
+            "recipient"
+          ],
+          "label": "Recipient"
+        },
+        {
+          "path": [
+            "caller"
+          ],
+          "label": "Account"
+        },
+        {
+          "path": [
+            "expires_at"
+          ],
+          "label": "Valid until",
+          "format": "timestamp"
+        }
+      ]
+    },
+    "create_collateral": {
+      "intent": "Create a collateral account",
+      "fields": [
+        {
+          "path": [
+            "name"
+          ],
+          "label": "Name"
+        },
+        {
+          "path": [
+            "admin"
+          ],
+          "label": "Admin"
+        }
+      ]
+    },
+    "liquidate_asset": {
+      "intent": "Liquidate collateral assets",
+      "fields": [
+        {
+          "path": [
+            "executor"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "publish_statements": {
+      "intent": "Publish account statements",
+      "fields": [
+        {
+          "path": [
+            "publisher"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}
