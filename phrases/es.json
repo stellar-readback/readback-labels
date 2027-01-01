@@ -160,6 +160,62 @@
     },
     "Lock vault fees": {
       "title": "Bloquear las comisiones de una bóveda"
+    },
+    "Withdraw collateral assets": {
+      "title": "Retirar activos de garantía",
+      "sentence": "Retirar {Amount} de la garantía {Collateral} hacia {Recipient}"
+    },
+    "Create a collateral account": {
+      "title": "Crear una cuenta de garantía",
+      "sentence": "Crear una cuenta de garantía con administrador {Admin}"
+    },
+    "Liquidate collateral assets": {
+      "title": "Liquidar activos de garantía",
+      "sentence": "Liquidar activos de garantía (solicitado por {Account})"
+    },
+    "Publish account statements": {
+      "title": "Publicar estados de cuenta",
+      "sentence": "Publicar estados de cuenta (por {Account})"
+    },
+    "Claim a withdrawal": {
+      "title": "Cobrar un retiro",
+      "sentence": "Cobrar el retiro de {Amount (raw units)} unidades sin escala para {Account}"
+    },
+    "Send a tip": {
+      "title": "Enviar una propina",
+      "sentence": "Enviar una propina de {Amount (raw units)} unidades sin escala a {Recipient}"
+    },
+    "Deposit into a prepaid account": {
+      "title": "Depositar en una cuenta prepaga",
+      "sentence": "Depositar {Amount (raw units)} unidades sin escala en la cuenta prepaga de {Account}"
+    },
+    "Withdraw from a prepaid account": {
+      "title": "Retirar de una cuenta prepaga",
+      "sentence": "Retirar {Amount (raw units)} unidades sin escala de la cuenta prepaga hacia {Recipient}"
+    },
+    "Authorize recurring charges": {
+      "title": "Autorizar cobros recurrentes",
+      "sentence": "Permitir cobros recurrentes de {Amount (raw units)} unidades sin escala cada {Period} durante {Cycles} ciclos desde {Account}"
+    },
+    "Revoke recurring charges": {
+      "title": "Revocar cobros recurrentes",
+      "sentence": "Detener los cobros recurrentes de {Account}"
+    },
+    "Set daily spending cap": {
+      "title": "Fijar límite de gasto diario",
+      "sentence": "Fijar límite de gasto en {Cap (raw units)} unidades sin escala por día para {Account}"
+    },
+    "Request prepaid account exit": {
+      "title": "Solicitar salida de cuenta prepaga",
+      "sentence": "Solicitar el retiro de {Amount (raw units)} unidades sin escala de la cuenta prepaga hacia {Recipient}"
+    },
+    "Deposit to a receiver ID": {
+      "title": "Depositar a un ID receptor",
+      "sentence": "Depositar {Amount} desde {From}"
+    },
+    "Withdraw deposited tokens": {
+      "title": "Retirar tokens depositados",
+      "sentence": "Retirar {Amount} hacia {Recipient}"
     }
   },
   "labels": {
@@ -274,7 +330,23 @@
     "Limit for each payment": "Límite por pago",
     "Max. tokens (raw units)": "Máx. de tokens (unidades sin escala)",
     "New vault fee (basis points)": "Nueva comisión de la bóveda (puntos básicos)",
-    "Token": "Token"
+    "Token": "Token",
+    "Min. liquidity (raw units)": "Liquidez mín. (unidades sin escala)",
+    "Lower price tick": "Límite inferior de precio",
+    "Upper price tick": "Límite superior de precio",
+    "Max. token 1 (raw units)": "Máx. del token 1 (unidades sin escala)",
+    "Max. token 2 (raw units)": "Máx. del token 2 (unidades sin escala)",
+    "Max. price (raw units)": "Precio máx. (unidades sin escala)",
+    "Max. pool shares (raw units)": "Máx. de participaciones (unidades sin escala)",
+    "Collateral": "Garantía",
+    "Name": "Nombre",
+    "Admin": "Administrador",
+    "Amount (raw units)": "Cantidad (unidades sin escala)",
+    "Fee (raw units)": "Comisión (unidades sin escala)",
+    "Nonce": "Nonce",
+    "Cycles": "Ciclos",
+    "Cap (raw units)": "Límite (unidades sin escala)",
+    "Receiver ID (raw bytes)": "ID receptor (bytes sin formato)"
   },
   "reasons": {
     "no_descriptor": "Ningún archivo de etiquetas describe esta llamada. Solo se muestra la llamada original.",

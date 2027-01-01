@@ -4,7 +4,8 @@
   "network": "mainnet",
   "contracts": [
     "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
-    "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO"
+    "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO",
+    "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS"
   ],
   "status": "draft",
   "reviewers": [],
@@ -33,6 +34,7 @@
     "2026-12-31, check by an agent, not a review: submit and submit_with_allowance ask `spender`, and `from` if it is different: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/contract.rs#L460-L463 and #L476-L479. flash_loan (#L491) and claim (#L541) ask only `from`.",
     "2026-12-31, check by an agent, not a review: flash_loan adds a debt to `from` before the other requests: https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/submit.rs. The debt stays if the requests do not repay it and the account has sufficient collateral. The sentence was corrected for this reason.",
     "2026-12-31, check by an agent, not a review: for Withdraw, Withdraw collateral and Repay, the amount is a maximum. The pool uses less if the position is smaller. The labels do not say this.",
-    "2026-12-31, check by an agent, not a review: the GitHub attestation of the file pool_v2.0.0.wasm has this Wasm hash and this commit."
+    "2026-12-31, check by an agent, not a review: the GitHub attestation of the file pool_v2.0.0.wasm has this Wasm hash and this commit.",
+    "YieldBloxV2 pool CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS is listed in https://github.com/blend-capital/blend-utils/blob/d5bfbaf4fec4df66b35ff52b98b3b2db38a83c9d/mainnet.contracts.json."
   ]
 }

@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "8abc28913035c07411ed5d134e6bfeab4723d97ddd4d1a22a0605d35c94d1a36"
+  ],
+  "functions": {
+    "join_pool": {
+      "intent": "Add liquidity",
+      "fields": [
+        {
+          "path": [
+            "pool_amount_out"
+          ],
+          "label": "Pool shares (raw units)"
+        },
+        {
+          "path": [
+            "max_amounts_in",
+            0
+          ],
+          "label": "Max. token 1 (raw units)"
+        },
+        {
+          "path": [
+            "max_amounts_in",
+            1
+          ],
+          "label": "Max. token 2 (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "exit_pool": {
+      "intent": "Remove liquidity",
+      "fields": [
+        {
+          "path": [
+            "pool_amount_in"
+          ],
+          "label": "Pool shares (raw units)"
+        },
+        {
+          "path": [
+            "min_amounts_out",
+            0
+          ],
+          "label": "Min. token 1 (raw units)"
+        },
+        {
+          "path": [
+            "min_amounts_out",
+            1
+          ],
+          "label": "Min. token 2 (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "swap_exact_amount_in": {
+      "intent": "Swap tokens",
+      "fields": [
+        {
+          "path": [
+            "token_amount_in"
+          ],
+          "label": "You pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "min_amount_out"
+          ],
+          "label": "Min. received",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_out"
+            ]
+          }
+        },
+        {
+          "path": [
+            "max_price"
+          ],
+          "label": "Max. price (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "swap_exact_amount_out": {
+      "intent": "Swap for an exact amount",
+      "fields": [
+        {
+          "path": [
+            "max_amount_in"
+          ],
+          "label": "Max. you pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "token_amount_out"
+          ],
+          "label": "You receive",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_out"
+            ]
+          }
+        },
+        {
+          "path": [
+            "max_price"
+          ],
+          "label": "Max. price (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "dep_tokn_amt_in_get_lp_tokns_out": {
+      "intent": "Add liquidity",
+      "fields": [
+        {
+          "path": [
+            "token_amount_in"
+          ],
+          "label": "You pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "min_pool_amount_out"
+          ],
+          "label": "Min. pool shares (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "dep_lp_tokn_amt_out_get_tokn_in": {
+      "intent": "Add liquidity",
+      "fields": [
+        {
+          "path": [
+            "max_amount_in"
+          ],
+          "label": "Max. you pay",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_in"
+            ]
+          }
+        },
+        {
+          "path": [
+            "pool_amount_out"
+          ],
+          "label": "Pool shares (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "wdr_tokn_amt_in_get_lp_tokns_out": {
+      "intent": "Remove liquidity",
+      "fields": [
+        {
+          "path": [
+            "pool_amount_in"
+          ],
+          "label": "Pool shares (raw units)"
+        },
+        {
+          "path": [
+            "min_amount_out"
+          ],
+          "label": "Min. received",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_out"
+            ]
+          }
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    },
+    "wdr_tokn_amt_out_get_lp_tokns_in": {
+      "intent": "Remove liquidity",
+      "fields": [
+        {
+          "path": [
+            "token_amount_out"
+          ],
+          "label": "You receive",
+          "format": "amount",
+          "token": {
+            "path": [
+              "token_out"
+            ]
+          }
+        },
+        {
+          "path": [
+            "max_pool_amount_in"
+          ],
+          "label": "Max. pool shares (raw units)"
+        },
+        {
+          "path": [
+            "user"
+          ],
+          "label": "Account"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "wasm_hash": "ccbade3fd924c5502188092526aa38be4ae517cd5f7d390f4cb793b7fdb5dc80",
+  "name": "Tipping contract",
+  "network": "mainnet",
+  "contracts": [
+    "CCTRZALXT26HD52TSOVQ7LTP7QC5WRZ4QKTLYSMEQ4GVO77AHGDD24LF"
+  ],
+  "status": "draft",
+  "reviewers": [],
+  "date": "2027-01-01",
+  "source": {
+    "url": null,
+    "evidence": {
+      "kind": "no_public_source",
+      "url": null,
+      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface. Search on 2027-01-01: GitHub code search for the contract ID, the Wasm hash and function names. The results were only lists of contracts. The Wasm has no source_repo and source_rev in its metadata (stellar-experimental/contract-verifications)."
+    }
+  },
+  "spec_check": {
+    "result": "pass",
+    "method": "The interface comes from the Wasm on mainnet. `npm run check` compares each label path with it."
+  },
+  "auth_notes": {},
+  "no_auth_note": "No function sets `auth`, because the source code was not found in public. Permissions for this contract are shown raw.",
+  "notes": [
+    "The call arguments do not name a token contract, so amount and fee are labelled in raw units."
+  ]
+}

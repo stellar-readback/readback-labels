@@ -160,6 +160,62 @@
     },
     "Lock vault fees": {
       "title": "Bloquer les frais d’un coffre"
+    },
+    "Withdraw collateral assets": {
+      "title": "Retirer des actifs en garantie",
+      "sentence": "Retirer {Amount} de la garantie {Collateral} vers {Recipient}"
+    },
+    "Create a collateral account": {
+      "title": "Créer un compte de garantie",
+      "sentence": "Créer un compte de garantie avec administrateur {Admin}"
+    },
+    "Liquidate collateral assets": {
+      "title": "Liquider des actifs en garantie",
+      "sentence": "Liquider des actifs en garantie (demandé par {Account})"
+    },
+    "Publish account statements": {
+      "title": "Publier des relevés de compte",
+      "sentence": "Publier des relevés de compte (par {Account})"
+    },
+    "Claim a withdrawal": {
+      "title": "Récupérer un retrait",
+      "sentence": "Récupérer un retrait de {Amount (raw units)} unités brutes pour {Account}"
+    },
+    "Send a tip": {
+      "title": "Envoyer un pourboire",
+      "sentence": "Envoyer un pourboire de {Amount (raw units)} unités brutes à {Recipient}"
+    },
+    "Deposit into a prepaid account": {
+      "title": "Déposer sur un compte prépayé",
+      "sentence": "Déposer {Amount (raw units)} unités brutes sur le compte prépayé de {Account}"
+    },
+    "Withdraw from a prepaid account": {
+      "title": "Retirer d’un compte prépayé",
+      "sentence": "Retirer {Amount (raw units)} unités brutes du compte prépayé vers {Recipient}"
+    },
+    "Authorize recurring charges": {
+      "title": "Autoriser des prélèvements récurrents",
+      "sentence": "Autoriser des prélèvements récurrents de {Amount (raw units)} unités brutes chaque {Period} pendant {Cycles} cycles depuis {Account}"
+    },
+    "Revoke recurring charges": {
+      "title": "Arrêter les prélèvements récurrents",
+      "sentence": "Arrêter les prélèvements récurrents pour {Account}"
+    },
+    "Set daily spending cap": {
+      "title": "Définir un plafond de dépense par jour",
+      "sentence": "Définir le plafond de dépense à {Cap (raw units)} unités brutes par jour pour {Account}"
+    },
+    "Request prepaid account exit": {
+      "title": "Demander la sortie du compte prépayé",
+      "sentence": "Demander le retrait de {Amount (raw units)} unités brutes du compte prépayé vers {Recipient}"
+    },
+    "Deposit to a receiver ID": {
+      "title": "Déposer vers un identifiant destinataire",
+      "sentence": "Déposer {Amount} depuis {From}"
+    },
+    "Withdraw deposited tokens": {
+      "title": "Retirer des jetons déposés",
+      "sentence": "Retirer {Amount} vers {Recipient}"
     }
   },
   "labels": {
@@ -274,7 +330,23 @@
     "Limit for each payment": "Limite par paiement",
     "Max. tokens (raw units)": "Max. de jetons (unités brutes)",
     "New vault fee (basis points)": "Nouveaux frais du coffre (points de base)",
-    "Token": "Jeton"
+    "Token": "Jeton",
+    "Min. liquidity (raw units)": "Liquidité min. (unités brutes)",
+    "Lower price tick": "Borne basse de prix",
+    "Upper price tick": "Borne haute de prix",
+    "Max. token 1 (raw units)": "Max. du jeton 1 (unités brutes)",
+    "Max. token 2 (raw units)": "Max. du jeton 2 (unités brutes)",
+    "Max. price (raw units)": "Prix max. (unités brutes)",
+    "Max. pool shares (raw units)": "Max. de parts (unités brutes)",
+    "Collateral": "Garantie",
+    "Name": "Nom",
+    "Admin": "Administrateur",
+    "Amount (raw units)": "Montant (unités brutes)",
+    "Fee (raw units)": "Frais (unités brutes)",
+    "Nonce": "Nonce",
+    "Cycles": "Cycles",
+    "Cap (raw units)": "Plafond (unités brutes)",
+    "Receiver ID (raw bytes)": "ID destinataire (octets bruts)"
   },
   "reasons": {
     "no_descriptor": "Aucun fichier d’étiquettes ne décrit cet appel. Seul l’appel brut est affiché.",

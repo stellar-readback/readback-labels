@@ -160,6 +160,62 @@
     },
     "Lock vault fees": {
       "title": "Lock vault fees"
+    },
+    "Withdraw collateral assets": {
+      "title": "Withdraw collateral assets",
+      "sentence": "Withdraw {Amount} from collateral {Collateral} to {Recipient}"
+    },
+    "Create a collateral account": {
+      "title": "Create a collateral account",
+      "sentence": "Create a collateral account with admin {Admin}"
+    },
+    "Liquidate collateral assets": {
+      "title": "Liquidate collateral assets",
+      "sentence": "Liquidate collateral assets (requested by {Account})"
+    },
+    "Publish account statements": {
+      "title": "Publish account statements",
+      "sentence": "Publish account statements (by {Account})"
+    },
+    "Claim a withdrawal": {
+      "title": "Claim a withdrawal",
+      "sentence": "Claim withdrawal of {Amount (raw units)} raw units for {Account}"
+    },
+    "Send a tip": {
+      "title": "Send a tip",
+      "sentence": "Send tip of {Amount (raw units)} raw units to {Recipient}"
+    },
+    "Deposit into a prepaid account": {
+      "title": "Deposit into a prepaid account",
+      "sentence": "Deposit {Amount (raw units)} raw units into prepaid account for {Account}"
+    },
+    "Withdraw from a prepaid account": {
+      "title": "Withdraw from a prepaid account",
+      "sentence": "Withdraw {Amount (raw units)} raw units from prepaid account to {Recipient}"
+    },
+    "Authorize recurring charges": {
+      "title": "Authorize recurring charges",
+      "sentence": "Allow recurring charges of {Amount (raw units)} raw units every {Period} for {Cycles} cycles from {Account}"
+    },
+    "Revoke recurring charges": {
+      "title": "Revoke recurring charges",
+      "sentence": "Stop recurring charges for {Account}"
+    },
+    "Set daily spending cap": {
+      "title": "Set daily spending cap",
+      "sentence": "Set spending cap to {Cap (raw units)} raw units per day for {Account}"
+    },
+    "Request prepaid account exit": {
+      "title": "Request prepaid account exit",
+      "sentence": "Request withdrawal of {Amount (raw units)} raw units from prepaid account to {Recipient}"
+    },
+    "Deposit to a receiver ID": {
+      "title": "Deposit to a receiver ID",
+      "sentence": "Deposit {Amount} from {From}"
+    },
+    "Withdraw deposited tokens": {
+      "title": "Withdraw deposited tokens",
+      "sentence": "Withdraw {Amount} to {Recipient}"
     }
   },
   "labels": {
@@ -274,7 +330,23 @@
     "Limit for each payment": "Limit for each payment",
     "Max. tokens (raw units)": "Max. tokens (raw units)",
     "New vault fee (basis points)": "New vault fee (basis points)",
-    "Token": "Token"
+    "Token": "Token",
+    "Min. liquidity (raw units)": "Min. liquidity (raw units)",
+    "Lower price tick": "Lower price tick",
+    "Upper price tick": "Upper price tick",
+    "Max. token 1 (raw units)": "Max. token 1 (raw units)",
+    "Max. token 2 (raw units)": "Max. token 2 (raw units)",
+    "Max. price (raw units)": "Max. price (raw units)",
+    "Max. pool shares (raw units)": "Max. pool shares (raw units)",
+    "Collateral": "Collateral",
+    "Name": "Name",
+    "Admin": "Admin",
+    "Amount (raw units)": "Amount (raw units)",
+    "Fee (raw units)": "Fee (raw units)",
+    "Nonce": "Nonce",
+    "Cycles": "Cycles",
+    "Cap (raw units)": "Cap (raw units)",
+    "Receiver ID (raw bytes)": "Receiver ID (raw bytes)"
   },
   "reasons": {
     "no_descriptor": "No label file describes this call. Only the raw call is shown.",

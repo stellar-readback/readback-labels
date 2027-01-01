@@ -2,10 +2,11 @@
 import { StrKey } from "@stellar/stellar-sdk";
 import * as xdr from "@stellar/stellar-sdk/xdr";
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { assetContractId, en, parseDescriptor, specFromWasm, validateDescriptor, wasmHash } from "stellar-readback";
+import { assetContractId, en, parseDescriptor, validateDescriptor } from "stellar-readback";
 import { createRpcResolver, fetchWasm } from "stellar-readback/rpc";
 import { list, type Pack, read, type Review, type Spec, type TokenList } from "./data.ts";
 import { envelopeHash, type Recording } from "./recordings.ts";
+import { checkUpgrades } from "./upgrades.ts";
 
 const MAINNET = { rpcUrl: process.env["READBACK_RPC_URL"] ?? "https://mainnet.sorobanrpc.com", networkPassphrase: "Public Global Stellar Network ; September 2015" };
 const FORBIDDEN = /\bsafe(ly)?\b|\btrusted\b|\bverified contract\b/i;
@@ -158,19 +159,27 @@ for (const name of list("recordings")) {
 
 if (process.argv.includes("--online")) {
   const resolver = createRpcResolver(MAINNET);
-  for (const [hash, review] of reviews) {
-    const code = await fetchWasm(MAINNET, hash);
-    if (!code) {
-      warnings.push(`reviews/${hash}.json: mainnet does not have this Wasm now.`);
-      continue;
+  const report = await checkUpgrades(reviews, {
+    fetchWasm: (hash) => fetchWasm(MAINNET, hash),
+    contract: (id) => resolver.contract(id),
+    readSpec: (hash) => JSON.parse(read("specs", `${hash}.json`)) as Spec,
+  });
+  for (const diff of report.differences) {
+    switch (diff.kind) {
+      case "wasm_not_found":
+        warnings.push(`reviews/${diff.reviewed_wasm_hash}.json: mainnet does not have this Wasm now.`);
+        break;
+      case "interface_changed":
+        fail(`specs/${diff.reviewed_wasm_hash}.json`, "it is not the interface that mainnet has.");
+        break;
+      case "upgraded":
+      case "contract_not_found":
+        warnings.push(`reviews/${diff.reviewed_wasm_hash}.json: ${diff.contract} does not use this Wasm now. An upgrade is possible.`);
+        break;
     }
-    const stored = JSON.parse(read("specs", `${hash}.json`)) as Spec;
-    const live = specFromWasm(code)?.map((entry) => entry.toXdr("base64"));
-    if (wasmHash(code) !== hash || JSON.stringify(live) !== JSON.stringify(stored.entries)) fail(`specs/${hash}.json`, "it is not the interface that mainnet has.");
-    for (const id of review.contracts) {
-      const info = await resolver.contract(id);
-      if (info.kind !== "wasm" || info.wasmHash !== hash) warnings.push(`reviews/${hash}.json: ${id} does not use this Wasm now. An upgrade is possible.`);
-    }
+  }
+  if (report.failed_requests > 0) {
+    errors.push(`${report.failed_requests} requests to the RPC server failed, so the comparison with mainnet is not complete.`);
   }
 }
 
