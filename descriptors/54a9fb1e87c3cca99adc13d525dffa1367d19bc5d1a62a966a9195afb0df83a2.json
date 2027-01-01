@@ -92,7 +92,7 @@
       ]
     },
     "set_cap": {
-      "intent": "Set spending cap",
+      "intent": "Set daily spending cap",
       "fields": [
         {
           "path": [

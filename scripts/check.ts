@@ -179,7 +179,7 @@ if (process.argv.includes("--online")) {
     }
   }
   if (report.failed_requests > 0) {
-    warnings.push(`${report.failed_requests} online upgrade check request(s) failed.`);
+    errors.push(`${report.failed_requests} requests to the RPC server failed, so the comparison with mainnet is not complete.`);
   }
 }
 

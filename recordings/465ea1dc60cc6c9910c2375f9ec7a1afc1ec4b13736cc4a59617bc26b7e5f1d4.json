@@ -34,5 +34,5 @@
       }
     ]
   },
-  "compared": "Compared the decoded deposit arguments on mainnet (sender, token, amount, receiver_id bytes) against the generated sentence and balance transfer."
+  "compared": "2027-01-01, check by an agent: Horizon shows a successful call of withdraw, and a transfer of 90.5923451 XLM from the contract to the recipient in the sentence. The amount and the recipient agree."
 }

@@ -25,6 +25,6 @@
   "notes": [
     "Pool contract CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM is listed in blend-utils mainnet.contracts.json.",
     "join_pool and exit_pool do not pass the two pool token addresses in their call arguments, so their token bounds and pool share amounts are labelled in raw units.",
-    "2027-01-01: No recent mainnet transaction calling a labelled function was found within the Soroban RPC event retention window."
+    "2027-01-01: No recording. In ledgers 66170052 to 66303615, 9 transactions had events of this contract. None of them called a labelled function directly."
   ]
 }

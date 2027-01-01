@@ -13,7 +13,7 @@
     "evidence": {
       "kind": "no_public_source",
       "url": null,
-      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface."
+      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface. Search on 2027-01-01: GitHub code search for the contract ID, the Wasm hash and function names. The results were lists of contracts and client code that uses the contract. The Wasm has no source_repo and source_rev in its metadata (stellar-experimental/contract-verifications)."
     }
   },
   "spec_check": {
@@ -23,6 +23,7 @@
   "auth_notes": {},
   "no_auth_note": "No function sets `auth`, because the source code was not found in public. Permissions for this contract are shown raw.",
   "notes": [
-    "deposit passes a 32-byte receiver_id that is not a Stellar address, so it is shown as raw bytes."
+    "deposit passes a 32-byte receiver_id that is not a Stellar address, so it is shown as raw bytes.",
+    "The public directory of stellar.expert gives this contract the name HOT Bridge Treasury. Nobody confirmed this name."
   ]
 }

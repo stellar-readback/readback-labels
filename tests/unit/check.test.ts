@@ -1,8 +1,9 @@
 // PRD R24, R25, S11: `npm run check` finds each type of error, and `npm run bundle` makes one file
+import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { copyRepo, json, jsonFiles, run } from "../helpers/repo.ts";
+import { copyRepo, json, jsonFiles, ROOT, run } from "../helpers/repo.ts";
 
 const FIRST = jsonFiles("descriptors")[0] ?? "";
 type Json = Record<string, unknown>;
@@ -15,6 +16,15 @@ function edit(file: string, change: (value: Json) => void): (root: string) => vo
   };
 }
 const firstFunction = (value: Json): Json => Object.values(value["functions"] as Record<string, Json>)[0] as Json;
+
+it("the online check fails when the RPC server does not answer", () => {
+  const result = spawnSync(process.execPath, ["scripts/check.ts", "--online"], {
+    cwd: ROOT, encoding: "utf8", timeout: 25_000, env: { ...process.env, READBACK_RPC_URL: "http://127.0.0.1:1" },
+  });
+  expect(result.status).toBe(1);
+  expect(result.stderr).toMatch(/requests to the RPC server failed/);
+  expect(result.stdout).not.toMatch(/are correct/);
+});
 
 it("the repo passes its own check", () => {
   expect(run("check", copyRepo())).toMatchObject({ code: 0 });

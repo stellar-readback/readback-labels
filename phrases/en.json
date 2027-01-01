@@ -201,9 +201,9 @@
       "title": "Revoke recurring charges",
       "sentence": "Stop recurring charges for {Account}"
     },
-    "Set spending cap": {
-      "title": "Set spending cap",
-      "sentence": "Set spending cap to {Cap (raw units)} raw units for {Account}"
+    "Set daily spending cap": {
+      "title": "Set daily spending cap",
+      "sentence": "Set spending cap to {Cap (raw units)} raw units per day for {Account}"
     },
     "Request prepaid account exit": {
       "title": "Request prepaid account exit",

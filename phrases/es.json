@@ -201,9 +201,9 @@
       "title": "Revocar cobros recurrentes",
       "sentence": "Detener los cobros recurrentes de {Account}"
     },
-    "Set spending cap": {
-      "title": "Fijar límite de gasto",
-      "sentence": "Fijar límite de gasto en {Cap (raw units)} unidades sin escala para {Account}"
+    "Set daily spending cap": {
+      "title": "Fijar límite de gasto diario",
+      "sentence": "Fijar límite de gasto en {Cap (raw units)} unidades sin escala por día para {Account}"
     },
     "Request prepaid account exit": {
       "title": "Solicitar salida de cuenta prepaga",

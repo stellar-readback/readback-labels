@@ -201,9 +201,9 @@
       "title": "Arrêter les prélèvements récurrents",
       "sentence": "Arrêter les prélèvements récurrents pour {Account}"
     },
-    "Set spending cap": {
-      "title": "Définir un plafond de dépense",
-      "sentence": "Définir le plafond de dépense à {Cap (raw units)} unités brutes pour {Account}"
+    "Set daily spending cap": {
+      "title": "Définir un plafond de dépense par jour",
+      "sentence": "Définir le plafond de dépense à {Cap (raw units)} unités brutes par jour pour {Account}"
     },
     "Request prepaid account exit": {
       "title": "Demander la sortie du compte prépayé",

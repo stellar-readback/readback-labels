@@ -13,7 +13,7 @@
     "evidence": {
       "kind": "no_public_source",
       "url": null,
-      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface."
+      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface. Search on 2027-01-01: GitHub code search for the contract ID, the Wasm hash and function names. The results were only lists of contracts."
     }
   },
   "spec_check": {
@@ -23,7 +23,8 @@
   "auth_notes": {},
   "no_auth_note": "No function sets `auth`, because the source code was not found in public. Permissions for this contract are shown raw.",
   "notes": [
-    "Amounts and caps are labelled in raw units because the call arguments do not pass a token address.",
-    "2027-01-01: No recent mainnet transaction calling a labelled user function was found within the Soroban RPC event retention window (observed transactions called seller batch function charge_batch)."
+    "Amounts and caps are labelled in raw units because the call arguments do not pass a token address. The interface text says USDC, and the two recorded transactions moved USDC.",
+    "The interface text of set_cap says that the cap is the most that the seller can charge per day, and that a lower cap applies only after a notice time.",
+    "deposit can also set this cap with its argument cap. The labels do not include that argument, so the reader shows it as a value with no label."
   ]
 }

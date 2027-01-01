@@ -13,7 +13,7 @@
     "evidence": {
       "kind": "no_public_source",
       "url": null,
-      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface."
+      "note": "No public source repository was found for this contract. Labels are derived from the mainnet contract interface. Search on 2027-01-01: GitHub code search for the contract ID, the Wasm hash and function names. The results were only lists of contracts. The Wasm has no source_repo and source_rev in its metadata (stellar-experimental/contract-verifications)."
     }
   },
   "spec_check": {
