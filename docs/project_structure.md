@@ -9,7 +9,9 @@ This repo is data with scripts that check it. It is not an npm package for other
 ├── .github/
 │   ├── ISSUE_TEMPLATE/        Forms for a problem and an idea
 │   ├── pull_request_template.md
-│   └── workflows/ci.yml       Builds core, then bundle, types, lint, tests and check
+│   └── workflows/
+│       ├── ci.yml             Builds core, then bundle, types, lint, tests and check
+│       └── malware.yml        Starts the malware check of readback-core for a pull request and each week
 ├── .editorconfig              Text format: UTF-8, LF, two spaces
 ├── .gitignore                 Files that git ignores
 ├── AGENTS.md                  Instructions for coding agents
