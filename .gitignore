@@ -4,3 +4,10 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 .env*
+
+# Files of an editor or a contract build
+.idea/
+.vscode/
+build/
+target/
+*.wasm
