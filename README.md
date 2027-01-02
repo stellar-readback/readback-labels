@@ -40,6 +40,8 @@ Each label file has a review file that says where the evidence is. **All files a
 
 There are 28 draft label files (0 reviewed). In 9 of them, some functions set `auth`, because the source code was read and evidence links the mainnet Wasm to that source (5 GitHub build attestations, 2 reproduced builds, and 2 project-listed hashes). Across the 28 files: 5 use `attestation`, 2 use `reproduced_build`, 4 use `listed_by_project`, 4 have public source without build proof (`not_proven`), and 13 have no public source found (`no_public_source`). Files without build proof or source code set no `auth`, so Readback shows their permissions raw.
 
+For KALE, a build of the public source gives the exact contract on the network. The review file has the steps, so you can repeat it. Two files with a project-listed contract also set no `auth`: nobody made the Wasm of the DeFindex vault from its source, and the KaleFail tractor asks for no approval.
+
 The Spanish and French phrases need a check by a person who speaks the language.
 
 ## Check your change
@@ -72,7 +74,7 @@ cd readback-labels && npm ci && npm run build
 | `npm run lint` | Checks the code style |
 | `npm test` | Runs the unit and integration tests |
 | `node scripts/monthly-report.ts` | Samples mainnet ledgers and prints a totals-only signing report |
-| `node scripts/export-reviewed.ts` | Exports only human-reviewed label files and refuses drafts |
+| `node scripts/export-reviewed.ts` | Exports the label files that a person reviewed. It skips drafts, and refuses a draft that you name with `--hashes` |
 
 Four scripts (`scripts/check.ts`, `scripts/make-spec.ts`, `scripts/recordings.ts`, and `scripts/monthly-report.ts`) read `READBACK_RPC_URL`. The default server is `https://mainnet.sorobanrpc.com`. Set `READBACK_RPC_URL` to another Stellar RPC server for mainnet if the default server is busy.
 
