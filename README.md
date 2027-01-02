@@ -71,6 +71,15 @@ cd readback-labels && npm ci && npm run build
 | `npm run lint` | Checks the code style |
 | `npm test` | Runs the unit and integration tests |
 
+The scripts use the public Stellar mainnet RPC by default. Override it with `READBACK_RPC_URL` when you need another mainnet-compatible endpoint:
+
+```sh
+READBACK_RPC_URL=https://your-mainnet-rpc.example npm run build
+READBACK_RPC_URL=https://your-mainnet-rpc.example npm run report
+```
+
+Use a mainnet RPC endpoint for production data. The override is read by `scripts/check.ts`, `scripts/make-spec.ts`, `scripts/recordings.ts`, and `scripts/monthly-report.ts`.
+
 More documents: [roadmap](ROADMAP.md), [project structure](docs/project_structure.md), [constraints for AI agents](docs/Constraints.md), [architecture](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md), [data flow](https://github.com/stellar-readback/readback-core/blob/main/docs/FLOW.md) and [decisions](https://github.com/stellar-readback/readback-core/blob/main/docs/Decision.md).
 
 ## Help
