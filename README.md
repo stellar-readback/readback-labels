@@ -31,13 +31,16 @@ Each label file has a review file that says where the evidence is. **All files a
 | `descriptors/` | One label file for each version of a contract. The name is the hash of its code |
 | `reviews/` | The contract IDs, a link to the source code, the evidence and the status |
 | `specs/` | The public interface of the contract, from mainnet |
+| `recordings/` | 30 real mainnet transactions that replay offline as tests |
+| `reports/` | Draft monthly reports of what Stellar users sign (totals only, no account addresses) |
 | `phrases/` | The sentences and labels in English, Spanish and French |
-| `tokens.json` | Some known tokens, with a public source for each one |
+| `tokens.json` | 6 known tokens, with a public source for each one |
 | `schema/` | The format of each file |
+| `REVIEW_POLICY.md` | Draft rules for human label reviews and revocation |
 
-There are 22 label files. In 9 of them, some functions have an `auth` statement, because the source code was read and there is evidence that the contract on the network was made from it. For 9 files (six from Aquarius, the SolvBTC tokens, the Spiko Euro token and a payment contract), no public source code was found. Those have labels but no `auth`, so Readback shows their permissions raw. The DeFindex vault and the Blend fee vault have public source code, but nobody made the Wasm from it, so they also have no `auth`. The KaleFail tractor has public source code, but it asks for no approval, so it also has no `auth`.
+There are 28 draft label files (0 reviewed). In 9 of them, some functions set `auth`, because the source code was read and evidence links the mainnet Wasm to that source (5 GitHub build attestations, 2 reproduced builds, and 2 project-listed hashes). Across the 28 files: 5 use `attestation`, 2 use `reproduced_build`, 4 use `listed_by_project`, 4 have public source without build proof (`not_proven`), and 13 have no public source found (`no_public_source`). Files without build proof or source code set no `auth`, so Readback shows their permissions raw.
 
-For Circle, the source code was read, but there is no proof that the contract on the network was made from that code. Thus this file also has no `auth`. For KALE, a build of the public source gives the exact contract on the network. The review file has the steps, so you can repeat it.
+For KALE, a build of the public source gives the exact contract on the network. The review file has the steps, so you can repeat it. Two files with a project-listed contract also set no `auth`: nobody made the Wasm of the DeFindex vault from its source, and the KaleFail tractor asks for no approval.
 
 The Spanish and French phrases need a check by a person who speaks the language.
 
@@ -70,6 +73,8 @@ cd readback-labels && npm ci && npm run build
 | `npm run typecheck` | Checks the types |
 | `npm run lint` | Checks the code style |
 | `npm test` | Runs the unit and integration tests |
+| `node scripts/monthly-report.ts` | Samples mainnet ledgers and prints a totals-only signing report |
+| `node scripts/export-reviewed.ts` | Exports the label files that a person reviewed. It skips drafts, and refuses a draft that you name with `--hashes` |
 
 Four scripts (`scripts/check.ts`, `scripts/make-spec.ts`, `scripts/recordings.ts`, and `scripts/monthly-report.ts`) read `READBACK_RPC_URL`. The default server is `https://mainnet.sorobanrpc.com`. Set `READBACK_RPC_URL` to another Stellar RPC server for mainnet if the default server is busy.
 
