@@ -4,6 +4,7 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 .env*
+!.env.example
 
 # Files of an editor or a contract build
 .idea/

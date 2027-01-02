@@ -65,7 +65,7 @@ describe("tokens.json", () => {
     expect(list?.length).toBeGreaterThan(0);
   });
 
-  it("gives a contract, a scale, a printable symbol and a source for each token", () => {
+  it("gives a contract, a scale, a readable symbol and a source for each token", () => {
     for (const token of list ?? []) {
       expect(StrKey.isValidContract(String(token["contract"]))).toBe(true);
       expect(Number.isInteger(token["decimals"]) && Number(token["decimals"]) >= 0 && Number(token["decimals"]) <= 38).toBe(true);
