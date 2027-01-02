@@ -1,105 +1,123 @@
 # readback-labels
 
 [![CI](https://github.com/stellar-readback/readback-labels/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/stellar-readback/readback-labels/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/stellar-readback/readback-labels/badge)](https://scorecard.dev/viewer/?uri=github.com/stellar-readback/readback-labels)
+[![Docs](https://img.shields.io/badge/docs-readback--docs-0f172a.svg)](https://stellar-readback.github.io/readback-docs/)
 [![Open the page](https://img.shields.io/badge/open-the_page-17529c.svg)](https://stellar-readback.vercel.app)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-This repo is a dictionary for Stellar contracts. Each file gives plain names to the values of one contract. Readback uses the files to turn a contract call into a sentence such as "Swap 100 XLM for at least 24 USDC".
+`readback-labels` is the open, evidence-backed dictionary of **Contract Display Descriptors** for Stellar and Soroban contracts. Each descriptor maps one exact contract Wasm hash to plain-language labels so `readback-core`, `readback-cli`, `readback-web`, and Stellar wallets can turn opaque calls into clear sentences.
 
-You can help and write no code: correct a word, or improve a translation.
-
-Without a label file, a person sees the first form. With it, they see the second:
+Without a label file:
 
 ```text
 swap_exact_tokens_for_tokens(1000000000, 240000000, ["CAS3J7GY…", "CCW67TSZ…"], …)
 ```
 
+With a label file:
+
 ```text
 Swap 100 XLM for at least 24 USDC
 ```
 
-## What a label means
+You can contribute without writing code by improving labels, reviewing source evidence, or checking Spanish and French translations. Full schema reference: <https://stellar-readback.github.io/readback-docs/#/descriptor-spec>.
 
-A label is a statement by the person who wrote it. It does not show that a contract is honest.
+---
 
-Each label file has a review file that says where the evidence is. **All files are drafts now. No person has reviewed them.** Only a person can change the status to `reviewed`.
+## What a label means (and does not mean)
 
-## What is in the repo
+- A label is a statement by its author describing what a contract's parameters mean. It is **not** a security audit, endorsement, or guarantee that a contract is honest.
+- Every label file has a companion review file documenting contract IDs, source URL, build evidence, and status (`draft` or `reviewed`).
+- **All 28 label files and all translations are currently drafts (0 reviewed).** Only an independent human reviewer may change `status` to `"reviewed"` or `reviewed` to `true` (see [REVIEW_POLICY.md](REVIEW_POLICY.md)).
 
-| Folder | Contents |
+---
+
+## Repository structure
+
+| Path | Contents |
 |---|---|
-| `descriptors/` | One label file for each version of a contract. The name is the hash of its code |
-| `reviews/` | The contract IDs, a link to the source code, the evidence and the status |
-| `specs/` | The public interface of the contract, from mainnet |
-| `recordings/` | 30 real mainnet transactions that replay offline as tests |
-| `reports/` | Draft monthly reports of what Stellar users sign (totals only, no account addresses) |
-| `phrases/` | The sentences and labels in English, Spanish and French |
-| `tokens.json` | 6 known tokens, with a public source for each one |
-| `schema/` | The format of each file |
-| `REVIEW_POLICY.md` | Draft rules for human label reviews and revocation |
+| `descriptors/<wasm-hash>.json` | 28 draft Contract Display Descriptors (one per 64-hex SHA-256 Wasm hash) |
+| `reviews/<wasm-hash>.json` | Companion review records: contract IDs, source link, evidence kind, `auth_notes`, and review status |
+| `specs/<wasm-hash>.json` | Public `contractspecv0` interfaces fetched from mainnet for offline validation |
+| `recordings/` | 30 real mainnet transactions replayed offline in integration tests |
+| `phrases/{en,es,fr}.json` | Phrase packs (intents, field labels, and reason codes) in English, Spanish, and French |
+| `tokens.json` | 6 known mainnet Stellar asset tokens with contract IDs, decimals, and public sources |
+| `schema/` | JSON Schemas for descriptors, reviews, specs, phrases, and tokens |
+| `reports/` | Draft monthly signing reports (totals only, zero account addresses) |
+| `REVIEW_POLICY.md` | Rules for human reviews, `auth` verification, revocation, and reviewed-only exports |
 
-There are 28 draft label files (0 reviewed). In 9 of them, some functions set `auth`, because the source code was read and evidence links the mainnet Wasm to that source (5 GitHub build attestations, 2 reproduced builds, and 2 project-listed hashes). Across the 28 files: 5 use `attestation`, 2 use `reproduced_build`, 4 use `listed_by_project`, 4 have public source without build proof (`not_proven`), and 13 have no public source found (`no_public_source`). Files without build proof or source code set no `auth`, so Readback shows their permissions raw.
+### Evidence breakdown across the 28 draft files
 
-For KALE, a build of the public source gives the exact contract on the network. The review file has the steps, so you can repeat it. Two files with a project-listed contract also set no `auth`: nobody made the Wasm of the DeFindex vault from its source, and the KaleFail tractor asks for no approval.
+Automated checks refuse `auth` on any function unless `source.evidence.kind` links the mainnet Wasm to public source code:
 
-The Spanish and French phrases need a check by a person who speaks the language.
+| `source.evidence.kind` | Permits `auth`? | Current count | Notes |
+|---|---|---|---|
+| `attestation` | Yes | 5 | GitHub build attestation |
+| `reproduced_build` | Yes | 2 | Reproducible build steps recorded (e.g., KALE) |
+| `listed_by_project` | Yes | 4 | Hash published by the project (2 of 4 set `auth`) |
+| `not_proven` | No | 4 | Public source exists, no build proof yet |
+| `no_public_source` | No | 13 | No public source located |
 
-## Check your change
+In total, 9 of the 28 files set `auth` on verified functions; the other 19 keep authorization entries raw.
 
-```sh
-npm run check              # checks each file
-npm run check -- --online  # also compares the interfaces with mainnet
-```
+---
 
-To add a contract, see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Status
-
-This is version 0.1.0. It follows a **draft** standard, the Stellar proposal "Contract Display Descriptors", at commit `19e64bc5f3f48b5ee204181e1745c24640f58653`. The draft can change. Nobody outside the project has audited this code.
-
-## For developers
-
-You need Node 22.18 or later. This repo uses `readback-core` through `file:../readback-core`. Put the two repos in one parent folder. CI does the same: it checks out `readback-core` from the same GitHub owner into a folder beside this one.
-
-```sh
-# in the parent folder of the repos
-cd readback-core && npm ci && npm run build && cd ..
-cd readback-labels && npm ci && npm run build
-```
+## Validation and maintenance scripts
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Makes `dist/bundle.json` |
-| `npm run typecheck` | Checks the types |
-| `npm run lint` | Checks the code style |
-| `npm test` | Runs the unit and integration tests |
+| `npm run check` | Validates all descriptors, reviews, specs, phrase parity across EN/ES/FR, and review policy rules offline |
+| `npm run check -- --online` | Also compares every spec against live mainnet RPC and detects upgraded contracts |
+| `npm run build` | Builds `dist/bundle.json` consumed by `readback-web` |
+| `npm run typecheck` | Runs `tsc --noEmit` |
+| `npm run lint` | Runs ESLint |
+| `npm test` | Runs all 344 unit and integration tests (including mainnet recordings) |
+| `node scripts/upgrades.ts` | Checks mainnet contracts for upgraded Wasm hashes |
 | `node scripts/monthly-report.ts` | Samples mainnet ledgers and prints a totals-only signing report |
-| `node scripts/export-reviewed.ts` | Exports the label files that a person reviewed. It skips drafts, and refuses a draft that you name with `--hashes` |
+| `node scripts/export-reviewed.ts` | Exports only `status === "reviewed"` descriptors (skips drafts and refuses draft hashes) |
 
-Four scripts (`scripts/check.ts`, `scripts/make-spec.ts`, `scripts/recordings.ts`, and `scripts/monthly-report.ts`) read `READBACK_RPC_URL`. The default server is `https://mainnet.sorobanrpc.com`. Set `READBACK_RPC_URL` to another Stellar RPC server for mainnet if the default server is busy.
+### Optional environment variables
+
+Offline checks and builds need no environment variables. Online scripts (`check --online`, `make-spec.ts`, `recordings.ts`, `monthly-report.ts`) optionally read `READBACK_RPC_URL` and `READBACK_HORIZON_URL` (documented in [.env.example](.env.example)):
 
 ```sh
 READBACK_RPC_URL=https://mainnet.sorobanrpc.com npm run check -- --online
 ```
 
-More documents: [roadmap](ROADMAP.md), [project structure](docs/project_structure.md), [constraints for AI agents](docs/Constraints.md), [architecture](https://github.com/stellar-readback/readback-core/blob/main/docs/ARCHITECTURE.md), [data flow](https://github.com/stellar-readback/readback-core/blob/main/docs/FLOW.md) and [decisions](https://github.com/stellar-readback/readback-core/blob/main/docs/Decision.md).
+---
 
-## Help
+## Local setup
 
-You can help with code, labels or words. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup in one block, and the [open issues](https://github.com/stellar-readback/readback-labels/issues) say what is necessary.
+Requirements: Node `22.18+`. This repo links to `readback-core` via `file:../readback-core`, so keep both repositories in one parent folder:
 
-| Maintainer | Questions | Security problems |
+```sh
+cd readback-core && npm ci && npm run build && cd ..
+cd readback-labels && npm ci && npm run check && npm run build && npm test
+```
+
+More documents: [Docs site](https://stellar-readback.github.io/readback-docs/#/descriptor-spec), [architecture](docs/ARCHITECTURE.md), [review policy](REVIEW_POLICY.md), [roadmap](ROADMAP.md), [project structure](docs/project_structure.md), and [constraints for AI agents](docs/Constraints.md).
+
+## Status
+
+Version `0.1.0` following the draft Stellar proposal "Contract Display Descriptors" at commit `19e64bc5f3f48b5ee204181e1745c24640f58653`. Not yet audited outside the project.
+
+## Help and security
+
+| Maintainer | Questions & Issues | Security |
 |---|---|---|
-| [@Teescom](https://github.com/Teescom) | [Open an issue](https://github.com/stellar-readback/readback-labels/issues/new/choose) | [Report in private](https://github.com/stellar-readback/readback-labels/security/advisories/new) |
+| [@Teescom](https://github.com/Teescom) | [Open an issue](https://github.com/stellar-readback/readback-labels/issues/new/choose) | [Report privately](https://github.com/stellar-readback/readback-labels/security/advisories/new) |
 
-## The four repos
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## The five repos
 
 | Repo | What it is |
 |---|---|
 | [`readback-core`](https://github.com/stellar-readback/readback-core) | The library that reads a call and explains it |
-| [`readback-cli`](https://github.com/stellar-readback/readback-cli) | The command line tool to write, check and use label files |
+| [`readback-cli`](https://github.com/stellar-readback/readback-cli) | The command-line tool to write, check, and use label files |
 | [`readback-labels`](https://github.com/stellar-readback/readback-labels) | The label files, with the evidence for each one |
 | [`readback-web`](https://github.com/stellar-readback/readback-web) | The web page for everybody |
+| [`readback-docs`](https://github.com/stellar-readback/readback-docs) | The technical documentation site |
 
 ## License
 
